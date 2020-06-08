@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width">
 
-	<title>{ifset title}{include title|stripHtml} | {/ifset}Nette Web</title>
+	<title>{ifset title}{include title|stripHtml} | {/ifset}{$websiteName}</title>
 
 	<link type="text/css" href="{$basePath}/css/@fortawesome/fontawesome-free/css/all.min.css" rel="stylesheet">
 	<link type="text/css" href="{$basePath}/css/nucleo/css/nucleo.css" rel="stylesheet">
@@ -36,17 +36,25 @@
 						</div>
 					</div>
 					<ul class="navbar-nav navbar-nav-hover justify-content-center">
-						<li class="nav-item"><a href="{$basePath}/" class="nav-link">Nabídky</a></li>
-						<li class="nav-item"><a href="{$basePath}/" class="nav-link">Služby</a></li>
+						<li class="nav-item animate-up-2"><a n:href="Homepage:" class="nav-link">Nabídky</a></li>
+						<li class="nav-item animate-up-2"><a href="{$basePath}/" class="nav-link">Služby</a></li>
 					</ul>
 				</div>
-				<div class="d-none d-lg-block @@cta_button_classes">
-					<a href="https://demos.creative-tim.com/impact-design-system-pro/docs/dashboard/alerts/" class="btn btn-md btn-docs btn-outline-white animate-up-2 mr-3">
+				<div class="d-none d-lg-block @@cta_button_classes" n:if="!$user->isLoggedIn()">
+					<a n:href="Sign:in" class="btn btn-md btn-docs btn-outline-white animate-up-2 mr-3">
 						<i class="fas fa-sign-in-alt mr-2"></i> Přihlásit
 					</a>
-					<a href="https://www.creative-tim.com/product/impact-design-system-pro" target="_blank" class="btn btn-md btn-secondary animate-up-2">
+					<a n:href="Sign:create" class="btn btn-md btn-secondary animate-up-2">
 						<i class="fas fa-plus mr-2"></i> Vložit inzerát
 						<span class="badge badge-white ml-1 text-uppercase">zdarma</span>
+					</a>
+				</div>
+				<div class="d-none d-lg-block" n:if="$user->isLoggedIn()">
+					<a n:href="Sign:dashboard" class="btn btn-md btn-docs btn-outline-white animate-up-2 mr-3">
+						<i class="fa fa-list-alt mr-2"></i> Moje inzeráty
+					</a>
+					<a n:href="Sign:out" class="btn btn-md btn-docs btn-outline-white animate-up-2">
+						<i class="fas fa-sign-out-alt mr-2"></i> Odhlásit
 					</a>
 				</div>
 				<div class="d-flex d-lg-none align-items-center">
@@ -96,7 +104,7 @@
 							the definitive platform for digital design.
 						</p>
 					</div>
-					<div class="col-6 col-sm-3 col-lg-2 mb-4 mb-lg-0"><h6>Themesberg</h6>
+					<div class="col-6 col-sm-3 col-lg-4 mb-4 mb-lg-0 text-center"><h6>Themesberg</h6>
 						<ul class="links-vertical">
 							<li><a target="_blank" href="https://themesberg.com/blog?ref=creativetim">Blog</a></li>
 							<li><a target="_blank" href="https://themesberg.com/themes?ref=creativetim">Themes</a></li>
@@ -104,7 +112,7 @@
 							</li>
 						</ul>
 					</div>
-					<div class="col-6 col-sm-3 col-lg-2 mb-4 mb-lg-0"><h6>Creative Tim</h6>
+					<div class="col-6 col-sm-3 col-lg-4 mb-4 mb-lg-0 text-center"><h6>Creative Tim</h6>
 						<ul class="links-vertical">
 							<li><a target="_blank" href="https://www.creative-tim.com/blog">Blog</a></li>
 							<li><a target="_blank" href="https://www.creative-tim.com/templates">Products</a></li>
@@ -112,29 +120,16 @@
 							<li><a target="_blank" href="https://www.creative-tim.com/license">License</a></li>
 						</ul>
 					</div>
-					<div class="col-12 col-sm-6 col-lg-4"><h6>Subscribe</h6>
-						<p class="font-small">The latest Impact news, articles, and resources, sent straight to your
-							inbox every month.</p>
-						<form action="#">
-							<div class="form-row">
-								<div class="col-8"><input type="email" class="form-control mb-2"
-														  placeholder="Email Address" name="email" required=""></div>
-								<div class="col-4">
-									<button type="submit" class="btn btn-secondary btn-block"><span>Subscribe</span>
-									</button>
-								</div>
-							</div>
-						</form>
-						<small class="mt-2 form-text">We’ll never share your details. See our <a href="#"
-																								 class="font-weight-bold text-underline">Privacy
-								Policy</a></small></div>
+					<div class="col-12 col-sm-6 col-lg-4">
+
+					</div>
 				</div>
 				<hr class="my-4 my-lg-5">
 				<div class="row">
 					<div class="col pb-4 mb-md-0">
 						<div class="d-flex text-center justify-content-center align-items-center">
 							<p class="font-weight-normal mb-0">
-								© PrávníPozice.cz <span class="current-year">2020</span>.
+								© PrávníPozice.cz <span class="current-year">2020</span>
 							</p>
 						</div>
 					</div>
@@ -144,6 +139,10 @@
 	</main>
 
 	<script src="https://nette.github.io/resources/js/3/netteForms.min.js"></script>
+	<script src="{$basePath}/js/jquery.min.js"></script>
+	<script src="{$basePath}/js/bootstrap.bundle.min.js"></script>
+	<script src="{$basePath}/js/js.cookie.js"></script>
+	<script src="{$basePath}/js/dashboard.js?v=1.2.0"></script>
 	{block scripts}
 	{/block}
 </body>
