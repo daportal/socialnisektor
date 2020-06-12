@@ -22,9 +22,13 @@
     box-shadow: none;
     
     &:focus {
-        &:placeholder {
+        &::placeholder {
             color: $input-focus-placeholder-color;
         }
+    }
+
+    &::placeholder {
+        color: $input-placeholder-color;
     }
 }
 

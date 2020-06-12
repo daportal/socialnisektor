@@ -9,6 +9,7 @@ use Nette\Security\IAuthenticator;
 use Nette\Security\Identity;
 use Nette\Security\IIdentity;
 use Nette\Security\Passwords;
+use Nette\Security\User;
 use Nette\SmartObject;
 
 final class Authenticator implements IAuthenticator
@@ -32,7 +33,7 @@ final class Authenticator implements IAuthenticator
      * @return IIdentity
      * @throws AuthenticationException
      */
-    public function authenticate(array $credentials) : IIdentity
+    public function authenticate(array $credentials): IIdentity
     {
         list($email, $password) = $credentials;
 
@@ -58,14 +59,27 @@ final class Authenticator implements IAuthenticator
     /**
      * @param string $email
      * @param string $password
+     * @param string $company
+     * @param string $phone
      * @return int
      * @throws UniqueConstraintViolationException
      */
-    public function createUser(string $email, string $password) : int
+    public function createUser(string $email, string $password, string $company, string $phone): int
     {
         return $this->database->table('users')->insert([
             'email' => $email,
-            'password' => $this->passwords->hash($password)
+            'password' => $this->passwords->hash($password),
+            'company' => $company,
+            'phone' => $phone
         ])->getPrimary();
+    }
+
+    /**
+     * @param int $id
+     * @param string $password
+     */
+    public function changePassword(int $id, string $password) : void
+    {
+        $this->database->table('users')->get($id)->update(['password' => $this->passwords->hash($password)]);
     }
 }

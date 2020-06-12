@@ -13,4 +13,5 @@ session:
 
 services:
 	authenticator: App\Models\Authenticator
+	listings: App\Models\Listings
 	router: App\Router\RouterFactory::createRouter

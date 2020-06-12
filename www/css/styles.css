@@ -2358,7 +2358,7 @@ pre code {
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05), none;
 }
 .form-control::placeholder {
-  color: #506690;
+  color: #b1bcce;
   opacity: 1;
 }
 .form-control:disabled, .form-control[readonly] {
@@ -4873,7 +4873,7 @@ input[type=button].btn-block {
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.5;
-  color: #506690;
+  color: #b1bcce;
   text-align: center;
   white-space: nowrap;
   background-color: #ffffff;
@@ -17154,14 +17154,14 @@ h3 {
   box-shadow: none;
 }
 .bootstrap-tagsinput.form-control input::-moz-placeholder {
-  color: #506690;
+  color: #b1bcce;
   opacity: 1;
 }
 .bootstrap-tagsinput.form-control input::-webkit-input-placeholder {
-  color: #506690;
+  color: #b1bcce;
 }
 .bootstrap-tagsinput.form-control input:-ms-input-placeholder {
-  color: #506690;
+  color: #b1bcce;
 }
 .bootstrap-tagsinput .badge {
   padding: 0.5rem 0.5rem;
@@ -28123,7 +28123,7 @@ button.section-gray-800:focus {
 .custom-file-label {
   border: 0.0625rem solid #eaedf2;
   font-size: 1rem;
-  color: #506690;
+  color: #b1bcce;
   text-align: left;
 }
 .custom-file-label::after {
@@ -28800,8 +28800,11 @@ label {
   border-radius: 0.5rem;
   box-shadow: none;
 }
-.form-control:focus:placeholder {
+.form-control:focus::placeholder {
   color: #506690;
+}
+.form-control::placeholder {
+  color: #b1bcce;
 }
 
 /* Textareas */
@@ -29778,6 +29781,7 @@ textarea[resize=horizontal] {
 .input-group-text {
   font-size: 0.875rem;
   transition: all 0.3s ease-in-out;
+  color: #4A5073;
 }
 
 .input-group-shadow {
