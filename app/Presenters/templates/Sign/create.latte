@@ -20,6 +20,8 @@
             <div class="col-lg-10 col-md-10 col-sm-12">
                 <div class="card bg-soft border border-light">
                     <div class="card-body px-lg-5 py-lg-5">
+                        {include ../parts/flashes.latte}
+
                         {form create}
                             <div class="row">
                                 <div class="col form-group">
@@ -138,4 +140,22 @@
             </div>
         </div>
     </div>
+{/block}
+
+{block scripts}
+    <script src="https://www.google.com/recaptcha/api.js?render={$recaptchaSitekey}"></script>
+    <script>
+        $('#frm-create button[type="submit"]').on('click', function (e) {
+            e.preventDefault();
+
+            if (Nette.validateForm($('#frm-create')[0])) {
+                grecaptcha.ready(function () {
+                    grecaptcha.execute({$recaptchaSitekey}, { action: 'submit' }).then(function (token) {
+                        $('#frm-create input[name="token"]').val(token);
+                        $('#frm-create').submit();
+                    });
+                });
+            }
+        });
+    </script>
 {/block}

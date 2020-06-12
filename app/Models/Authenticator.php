@@ -11,6 +11,7 @@ use Nette\Security\IIdentity;
 use Nette\Security\Passwords;
 use Nette\Security\User;
 use Nette\SmartObject;
+use Nette\Utils\DateTime;
 
 final class Authenticator implements IAuthenticator
 {
@@ -70,7 +71,8 @@ final class Authenticator implements IAuthenticator
             'email' => $email,
             'password' => $this->passwords->hash($password),
             'company' => $company,
-            'phone' => $phone
+            'phone' => $phone,
+            'registered' => new DateTime()
         ])->getPrimary();
     }
 

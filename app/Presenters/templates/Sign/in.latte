@@ -20,9 +20,10 @@
             <div class="col-lg-6 col-md-8">
                 <div class="card bg-soft border border-soft">
                     <div class="card-body px-lg-5 py-lg-5">
-                        <div class="text-center text-muted mb-4">
-                            <small>Or sign up with credentials</small>
+                        <div class="text-center mb-4">
+                            Přihlašte se prostřednictvím svého emailu a hesla
                         </div>
+                        {include ../parts/flashes.latte}
                         {form signIn}
                             <div class="form-group">
                                 <div class="input-group input-group-merge input-group-alternative mb-3">

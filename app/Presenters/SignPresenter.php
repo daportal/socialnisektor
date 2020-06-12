@@ -34,6 +34,7 @@ final class SignPresenter extends BasePresenter
         $form = new Form();
 
         $form->addHidden('id');
+        $form->addHidden('token');
 
         $form->addEmail('email', 'Email')
             ->setHtmlAttribute('placeholder', 'email@priklad.cz')
@@ -81,7 +82,8 @@ final class SignPresenter extends BasePresenter
         $form->addTextArea('content', 'Popis', 10, 10);
 
         $form->addCheckbox('terms')
-            ->setRequired();
+            ->setRequired()
+            ->addRule(Form::EQUAL, 'Bez udělení souhlasu s podmínkami používání a ochrany osobních údajů není možné formulář odeslat.', true);
 
         $form->addUpload('image', 'Obrázek/logo společnosti')
             ->setRequired(false)
@@ -96,16 +98,21 @@ final class SignPresenter extends BasePresenter
 
     public function createSubmitted(Form $form, ArrayHash $values) : void
     {
+        if (!$this->recaptcha->verify($values->token)) {
+            $this->flashMessage('Ověření selhalo, zkuste prosím odeslat formulář znovu.', 'danger');
+            $this->redirect('this');
+        }
+
         try {
             $this->listings->create($values);
         } catch (UniqueConstraintViolationException $ex) {
             $this->flashMessage('Tento email je již přiřazen k uživatelskému účtu, pro vytvoření nového inzerátu se prosím přihlašte.', 'danger');
             $this->redirect('this');
         } catch (MissingPasswordException $ex) {
-            $this->redirect('');
+            $this->redirect('Sign:setup');
         }
 
-        $this->redirect('');
+        $this->redirect('Sign:dashboard');
     }
 
     protected function createComponentSetup() : Form
@@ -142,12 +149,12 @@ final class SignPresenter extends BasePresenter
 
         $form->addEmail('email', 'Email')
             ->setHtmlAttribute('placeholder', 'Email')
-            ->setRequired()
+            ->setRequired('Musíte vyplnit emailovou adresu.')
             ->addRule(Form::EMAIL, 'Musíte zadat platnou emailovou adresu.');
 
         $form->addPassword('password', 'Heslo')
             ->setHtmlAttribute('placeholder', 'Heslo')
-            ->setRequired()
+            ->setRequired('Musíte vyplnit heslo.')
             ->addRule(Form::MIN_LENGTH, 'Heslo musí mít alespoň %d znaků', 6)
             ->addRule(Form::PATTERN, 'Musí obsahovat číslici', '.*[0-9].*');
 
