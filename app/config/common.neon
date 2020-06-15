@@ -15,4 +15,6 @@ services:
 	authenticator: App\Models\Authenticator
 	listings: App\Models\Listings
 	recaptcha: App\Models\Recaptcha
+	thePay: App\Models\ThePay
+	settings: App\Models\Settings
 	router: App\Router\RouterFactory::createRouter
