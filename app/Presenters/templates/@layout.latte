@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="cs">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width">
@@ -38,7 +38,7 @@
 						<li class="nav-item animate-up-2"><a href="{$basePath}/" class="nav-link">Služby</a></li>
 					</ul>
 				</div>
-				<div class="d-none d-lg-block @@cta_button_classes" n:if="!$user->isLoggedIn()">
+				<div class="d-none d-lg-block" n:if="!$user->isLoggedIn()">
 					<a n:href="Sign:in" class="btn btn-md btn-docs btn-outline-white animate-up-2 mr-3">
 						<i class="fas fa-sign-in-alt mr-2"></i> Přihlásit
 					</a>
@@ -82,7 +82,7 @@
 						<a href="#" class="icon icon-lg text-gray"><i class="fab fa-node"></i></a>
 					</div>
 					<div class="col-12 text-center">
-						<a href="" class="btn btn-secondary animate-up-2">
+						<a n:href="Sign:create" class="btn btn-secondary animate-up-2">
 							<span class="mr-2"><i class="fa fa-plus"></i></span> Vložit inzerát
 						</a>
 					</div>
@@ -95,7 +95,7 @@
 				<div class="row">
 					<div class="col-lg-4 mb-4 mb-lg-0">
 						<a class="footer-brand mr-lg-5 d-flex" href="{$basePath}/">
-							<img src="{$basePath}/img/brand/light.png" class="mr-3" alt="PrávníPozice.cz">
+							<img src="{$basePath}/img/brand/light.png" class="mr-3" alt="{$websiteName}">
 						</a>
 						<p class="my-4">
 							Create, prototype, collaborate and turn your ideas into incredible products with
@@ -136,11 +136,31 @@
 		</footer>
 	</main>
 
+	<script src="https://www.gstatic.com/firebasejs/7.15.0/firebase-app.js"></script>
+	<script src="https://www.gstatic.com/firebasejs/7.15.0/firebase-messaging.js"></script>
 	<script src="https://nette.github.io/resources/js/3/netteForms.min.js"></script>
 	<script src="{$basePath}/js/jquery.min.js"></script>
 	<script src="{$basePath}/js/bootstrap.bundle.min.js"></script>
 	<script src="{$basePath}/js/js.cookie.js"></script>
 	<script src="{$basePath}/js/dashboard.js?v=1.2.0"></script>
+
+	<script>
+		var firebaseConfig = {
+			apiKey: "AIzaSyAieh3USwiv_QTscCwnLT-3fpUcMQwmhfg",
+			authDomain: "pravnipozice-cz.firebaseapp.com",
+			databaseURL: "https://pravnipozice-cz.firebaseio.com",
+			projectId: "pravnipozice-cz",
+			storageBucket: "pravnipozice-cz.appspot.com",
+			messagingSenderId: "271058736355",
+			appId: "1:271058736355:web:7566051cc7d1bd388da1d6"
+		};
+
+		firebase.initializeApp(firebaseConfig);
+
+		const messaging = firebase.messaging();
+		messaging.usePublicVapidKey("BOdeFn5thUL0D33-FfetdwLKw7lLuoQ_SNiOKswLBCLRVOLvyFfvkUJ4A3iQJ2MFTVDVTkEADMn5QVY3kPkgjx4");
+	</script>
+
 	{block scripts}
 	{/block}
 </body>

@@ -4,10 +4,12 @@ namespace App\Models;
 
 use GuzzleHttp\Client;
 use Nette\DI\Container;
+use Nette\SmartObject;
 use Nette\Utils\Json;
 
 final class Recaptcha
 {
+    use SmartObject;
 
     /** @var Client */
     private $client;
@@ -24,6 +26,11 @@ final class Recaptcha
         $this->secret = $container->getParameters()['recaptcha']['secretKey'];
     }
 
+    /**
+     * @param string $token
+     * @return bool
+     * @throws \Nette\Utils\JsonException
+     */
     public function verify(string $token) : bool
     {
         $response = $this->client->post('siteverify', [

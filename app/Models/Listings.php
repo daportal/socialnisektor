@@ -29,6 +29,12 @@ final class Listings
         $this->user = $user;
     }
 
+    /**
+     * @param ArrayHash $values
+     * @return int
+     * @throws MissingPasswordException
+     * @throws \Nette\Security\AuthenticationException
+     */
     public function create(ArrayHash $values): int
     {
         if ($this->user->isLoggedIn()) {
@@ -51,6 +57,7 @@ final class Listings
 
         if (!$this->user->isLoggedIn()) {
             $this->user->login($values->email, $password);
+            $this->user->setExpiration('14 days');
             throw new MissingPasswordException();
         }
 

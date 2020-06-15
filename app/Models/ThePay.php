@@ -6,7 +6,6 @@ use Nette\SmartObject;
 
 final class ThePay
 {
-
     use SmartObject;
 
     /** @var Settings */
@@ -24,6 +23,13 @@ final class ThePay
         $this->config->gateUrl = $settings['thePayGateUrl'];
     }
 
+    /**
+     * @param int $user_id
+     * @param string $email
+     * @param float $price
+     * @return \TpPayment
+     * @throws \TpInvalidParameterException
+     */
     public function createPayment(int $user_id, string $email, float $price) : \TpPayment
     {
         $payment = new \TpPayment($this->config);
@@ -43,6 +49,10 @@ final class ThePay
 
     }
 
+    /**
+     * @param \TpPayment $payment
+     * @return string
+     */
     public function render(\TpPayment $payment) : string
     {
         $helper = new \TpDivMerchantHelper($payment);

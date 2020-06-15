@@ -29,6 +29,13 @@ final class SignPresenter extends BasePresenter
         $this->redirect('Homepage:');
     }
 
+    public function actionVerify($id)
+    {
+        $state = $this->authenticator->verify($id);
+
+        $this->template->state = $state;
+    }
+
     protected function createComponentCreate() : Form
     {
         $form = new Form();

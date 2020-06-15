@@ -9,9 +9,9 @@ use Nette\Security\IAuthenticator;
 use Nette\Security\Identity;
 use Nette\Security\IIdentity;
 use Nette\Security\Passwords;
-use Nette\Security\User;
 use Nette\SmartObject;
 use Nette\Utils\DateTime;
+use Nette\Utils\Random;
 
 final class Authenticator implements IAuthenticator
 {
@@ -83,5 +83,34 @@ final class Authenticator implements IAuthenticator
     public function changePassword(int $id, string $password) : void
     {
         $this->database->table('users')->get($id)->update(['password' => $this->passwords->hash($password)]);
+    }
+
+    public function createVerification(int $user_id) : string
+    {
+        $token = Random::generate(32);
+
+        while ($this->database->table('users_verification')->where('token', $token)->fetch() !== null) {
+            $token = Random::generate(32);
+        }
+
+        $this->database->table('users_verification')->insert([
+            'user_id' => $user_id,
+            'created' => new DateTime(),
+            'token' => $token
+        ]);
+
+        return $token;
+    }
+
+    public function verify(string $token) : bool
+    {
+        $verification = $this->database->table('users_verification')->where('token', $token)->fetch();
+
+        if ($verification) {
+            $verification->ref('user_id')->update(['verified' => 1]);
+            return true;
+        }
+
+        return false;
     }
 }
