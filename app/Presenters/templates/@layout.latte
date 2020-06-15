@@ -159,6 +159,22 @@
 
 		const messaging = firebase.messaging();
 		messaging.usePublicVapidKey("BOdeFn5thUL0D33-FfetdwLKw7lLuoQ_SNiOKswLBCLRVOLvyFfvkUJ4A3iQJ2MFTVDVTkEADMn5QVY3kPkgjx4");
+
+		function requestPermission() {
+			console.log('Requesting permission...');
+
+			Notification.requestPermission().then((permission) => {
+				if (permission === 'granted') {
+					console.log('Notification permission granted.');
+					// TODO(developer): Retrieve an Instance ID token for use with FCM.
+					messaging.getToken().then((currentToken) => {
+						console.log(currentToken);
+					})
+				} else {
+					console.log('Unable to get permission to notify.');
+				}
+			});
+		}
 	</script>
 
 	{block scripts}
