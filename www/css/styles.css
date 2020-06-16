@@ -26270,6 +26270,13 @@ button.section-gray-800:focus {
   color: rgba(255, 255, 255, 0.9);
 }
 
+.alert-main {
+  z-index: 100;
+  top: 90px;
+  width: 100%;
+  border-radius: 0;
+}
+
 .alert-primary {
   color: #ffffff;
   background-color: #3872d0;

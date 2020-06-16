@@ -13,7 +13,7 @@
 </head>
 
 <body>
-	<header class="header-global">
+	<header class="header-global position-relative">
 		<nav id="navbar-main" class="navbar navbar-main navbar-expand-lg headroom py-lg-3 px-lg-6 navbar-dark navbar-theme-primary">
 			<div class="container">
 				<a class="navbar-brand" href="{$basePath}/">
@@ -35,7 +35,7 @@
 					</div>
 					<ul class="navbar-nav navbar-nav-hover justify-content-center">
 						<li class="nav-item animate-up-2"><a n:href="Homepage:" class="nav-link">Nabídky</a></li>
-						<li class="nav-item animate-up-2"><a href="{$basePath}/" class="nav-link">Služby</a></li>
+						<li class="nav-item animate-up-2"><a n:href="Homepage:pricing" class="nav-link">Služby</a></li>
 					</ul>
 				</div>
 				<div class="d-none d-lg-block" n:if="!$user->isLoggedIn()">
@@ -62,6 +62,12 @@
 				</div>
 			</div>
 		</nav>
+
+		{if $user->isLoggedIn() && !$user->getIdentity()->verified}
+			<div class="alert alert-warning alert-main mb-0 position-absolute text-center font-weight-bold">
+				Váš email nebyl doposud ověřen, pokud tak neučiníte prostřednictví odkazu zaslaného na email, Vaše inzeráty nebudou aktivovány.
+			</div>
+		{/if}
 	</header>
 
 	<main>

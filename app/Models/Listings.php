@@ -22,11 +22,19 @@ final class Listings
     /** @var User */
     private $user;
 
-    public function __construct(Context $database, Authenticator $authenticator, User $user)
+    /** @var Mailer */
+    private $mailer;
+
+    /** @var Settings */
+    private $settings;
+
+    public function __construct(Context $database, Authenticator $authenticator, User $user, Mailer $mailer, Settings $settings)
     {
         $this->database = $database;
         $this->authenticator = $authenticator;
         $this->user = $user;
+        $this->mailer = $mailer;
+        $this->settings = $settings;
     }
 
     /**
@@ -59,6 +67,12 @@ final class Listings
             $this->user->login($values->email, $password);
             $this->user->setExpiration('14 days');
             throw new MissingPasswordException();
+        }
+
+        if (!$this->user->getIdentity()->verified) {
+            $token = $this->authenticator->createVerification($this->user->getId());
+
+            $this->mailer->sendEmail($this->user->getIdentity()->email, $this->settings['verificationEmail'], ['token' => $token]);
         }
 
         return $id;

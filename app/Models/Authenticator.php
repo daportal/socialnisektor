@@ -15,6 +15,7 @@ use Nette\Utils\Random;
 
 final class Authenticator implements IAuthenticator
 {
+
     use SmartObject;
 
     /** @var Context */
@@ -113,4 +114,5 @@ final class Authenticator implements IAuthenticator
 
         return false;
     }
+
 }

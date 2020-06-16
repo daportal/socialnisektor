@@ -39,7 +39,7 @@ final class ThePay
         $payment->setCurrency('CZK');
         $payment->setDescription($this->settings['websiteName']);
         $payment->setMerchantData($user_id);
-        $payment->setReturnUrl($this->settings['websiteUrl'] . '/'); //TODO
+        $payment->setReturnUrl($this->settings['websiteUrl'] . '/webhooks/payment');
 
         return $payment;
     }
