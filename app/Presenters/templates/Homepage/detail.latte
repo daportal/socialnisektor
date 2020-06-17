@@ -1,0 +1,18 @@
+{block title}{$listing->title} - {$listing->jobtitle}{/block}
+
+{block content}
+    <section class="section-header bg-primary text-white pb-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-10 text-center">
+                    <h1 class="display-3 mb-3">{$listing->title}</h1>
+                    <p class="lead px-5">
+                        {$listing->jobtitle}<br>
+                        {$listing->user->company}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+{/block}

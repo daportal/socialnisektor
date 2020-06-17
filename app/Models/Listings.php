@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Nette\Database\Context;
+use Nette\Database\Table\ActiveRow;
+use Nette\Database\Table\Selection;
 use Nette\Security\User;
 use Nette\SmartObject;
 use Nette\Utils\ArrayHash;
@@ -76,6 +78,16 @@ final class Listings
         }
 
         return $id;
+    }
+
+    public function getList() : Selection
+    {
+        return $this->database->table('listings')->order('inserted DESC');
+    }
+
+    public function get(int $id) : ?ActiveRow
+    {
+        return $this->database->table('listings')->get($id);
     }
 
 }

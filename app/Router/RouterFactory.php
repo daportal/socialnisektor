@@ -4,19 +4,28 @@ declare(strict_types=1);
 
 namespace App\Router;
 
-use Nette;
 use Nette\Application\Routers\RouteList;
-
+use Nette\Routing\Route;
+use Nette\StaticClass;
 
 final class RouterFactory
 {
-	use Nette\StaticClass;
+	use StaticClass;
 
 	public static function createRouter(): RouteList
 	{
 		$router = new RouteList;
 
 		$router->addRoute('/pricing', 'Homepage:pricing');
+        $router->addRoute('/terms', 'Homepage:terms');
+        $router->addRoute('/privacy-policy', 'Homepage:privacyPolicy');
+        $router->addRoute('/detail/<slug>/<id>', [
+            'presenter' => 'Homepage',
+            'action' => 'detail',
+            'slug' => [
+                Route::FILTER_OUT => 'Nette\Utils\Strings::webalize'
+            ]
+        ]);
 		$router->addRoute('<presenter>/<action>[/<id>]', 'Homepage:default');
 
 		return $router;

@@ -125,13 +125,13 @@
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fa fa-align-left"></i></span>
                                     </div>
-                                    {input content, class => 'form-control'}
+                                    {input content, class => 'form-control editor'}
                                 </div>
                                 <small class="form-text text-muted">Dlouhý popis inzerátu a pracovní nabídky. Zobrazuje se v detailu inzerátů.</small>
                             </div>
                             <div class="form-group form-check mt-3 text-center">
                                 <input type="checkbox" class="form-check-input" n:name="terms">
-                                <label class="form-check-label form-check-sign-white" n:name="terms">Souhlasím s podmínkami používání a zásadami zpracování osobních údajů</label>
+                                <label class="form-check-label form-check-sign-white" n:name="terms">Souhlasím s <a target="_blank" n:href="Homepage:terms">podmínkami používání</a> a <a target="_blank" n:href="Homepage:privacyPolicy">zásadami zpracování osobních údajů</a></label>
                             </div>
                             <p class="text-center mb-0"><button type="submit" class="btn btn-secondary"><i class="fa fa-plus mr-2"></i> Vložit</button></p>
                         {/form}
@@ -145,6 +145,9 @@
 {block scripts}
     <script src="https://www.google.com/recaptcha/api.js?render={$recaptchaSitekey}"></script>
     <script>
+        $(function () {
+        });
+
         $('#frm-create button[type="submit"]').on('click', function (e) {
             e.preventDefault();
 
