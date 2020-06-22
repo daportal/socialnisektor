@@ -1,0 +1,193 @@
+{block title}Můj profil{/block}
+
+{block content}
+    <section class="section-header bg-primary text-white pb-4">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-10 text-center">
+                    <h1 class="display-3 mb-3">Můj profil</h1>
+                    <p class="lead px-5">
+                        Správa a nastavení uživatelského profilu
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-lg bg-white line-bottom-light py-5">
+        <div class="container">
+            {include ../parts/flashes.latte}
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card bg-soft border-light p-3 mb-4">
+                        <div class="card-body p-1">
+                            <h5>Základní údaje</h5>
+
+                            {form info}
+                                <div class="row">
+                                    <div class="col-md-7">
+                                        <div class="form-group">
+                                            {label company /}
+                                            <div class="input-group input-group-merge input-group-alternative">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text"><i class="fa fa-building"></i></span>
+                                                </div>
+                                                {input company, class => 'form-control'}
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            {label phone /}
+                                            <div class="input-group input-group-merge input-group-alternative">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text"><i class="fa fa-phone"></i></span>
+                                                </div>
+                                                {input phone, class => 'form-control'}
+                                            </div>
+                                            <small class="form-text text-muted">Tento telefon bude uveden jako kontaktní v inzerátu.</small>
+                                        </div>
+                                        <div class="form-group">
+                                            {label ic /}
+                                            <div class="input-group input-group-merge input-group-alternative">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text"><i class="fa fa-id-card"></i></span>
+                                                </div>
+                                                {input ic, class => 'form-control'}
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            {label street /}
+                                            <div class="input-group input-group-merge input-group-alternative">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text"><i class="fa fa-map-marked-alt"></i></span>
+                                                </div>
+                                                {input street, class => 'form-control'}
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-8 form-group">
+                                                {label city /}
+                                                <div class="input-group input-group-merge input-group-alternative">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text"><i class="fa fa-map-marked-alt"></i></span>
+                                                    </div>
+                                                    {input city, class => 'form-control'}
+                                                </div>
+                                            </div>
+                                            <div class="col-4 form-group">
+                                                {label zip /}
+                                                <div class="input-group input-group-merge input-group-alternative">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text"><i class="fa fa-mail-bulk"></i></span>
+                                                    </div>
+                                                    {input zip, class => 'form-control'}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <div class="form-group">
+                                            <i class="fa fa-lock text-warning mr-2" data-toggle="tooltip" title="Tato položka se zobrazuje pouze u placených plánů. Pro více informací, klikněte."></i> {label image /}
+                                            <div class="custom-file">
+                                                <input type="file" class="custom-file-input" n:name="image">
+                                                <label class="custom-file-label" n:name="image">Vyberte obrázek</label>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <i class="fa fa-lock text-warning mr-2" data-toggle="tooltip" title="Tato položka se zobrazuje pouze u placených plánů. Pro více informací, klikněte."></i> {label desc /}
+                                            <div class="input-group input-group-merge input-group-alternative">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text"><i class="fa fa-align-left"></i></span>
+                                                </div>
+                                                {input desc, class => 'form-control'}
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <i class="fa fa-lock text-warning mr-2" data-toggle="tooltip" title="Tato položka se zobrazuje pouze u placených plánů. Pro více informací, klikněte."></i> {label web /}
+                                            <div class="input-group input-group-merge input-group-alternative">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text"><i class="fa fa-globe"></i></span>
+                                                </div>
+                                                {input web, class => 'form-control'}
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <i class="fa fa-lock text-warning mr-2" data-toggle="tooltip" title="Tato položka se zobrazuje pouze u placených plánů. Pro více informací, klikněte."></i> {label linkedin /}
+                                            <div class="input-group input-group-merge input-group-alternative">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text"><i class="fab fa-linkedin"></i></span>
+                                                </div>
+                                                {input linkedin, class => 'form-control'}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-center">
+                                    <button type="submit" n:name="save" class="btn btn-primary animate-up-2"><i class="fa fa-save mr-2"></i> Uložit</button>
+                                </div>
+                            {/form}
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card bg-soft border-light p-3 mb-4">
+                        <div class="card-body p-1">
+                            <h5>Změna hesla</h5>
+
+                            {form setup}
+                                <div class="form-group">
+                                    {label password /}
+                                    <div class="input-group input-group-merge input-group-alternative mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fa fa-lock mr-2"></i></span>
+                                        </div>
+                                        {input password, class => 'form-control'}
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    {label password_check /}
+                                    <div class="input-group input-group-merge input-group-alternative">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fa fa-lock mr-2"></i></span>
+                                        </div>
+                                        {input password_check, class => 'form-control'}
+                                    </div>
+                                </div>
+                                <div class="text-center">
+                                    <button type="submit" n:name="submit" class="btn btn-primary animate-up-2"><i class="fa fa-save mr-2"></i> Uložit</button>
+                                </div>
+                            {/form}
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card bg-soft border-light px-3 pt-3 pb-0 mb-4">
+                        <div class="card-body p-0">
+                            <h5>Faktury</h5>
+                        </div>
+                        <div class="list-group list-group-flush">
+                            {foreach $invoices as $invoice}
+                                <a n:href="Sign:invoice $invoice->id" class="list-group-item list-group-item-action">
+                                    <i class="fa fa-file-invoice mr-2"></i> Faktura #{$invoice->id|padLeft:6:0} - {$invoice->created|date:'d. m. Y'}
+                                </a>
+                            {/foreach}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{/block}
+
+{block scripts}
+    <script src="https://cdn.jsdelivr.net/npm/bs-custom-file-input/dist/bs-custom-file-input.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            bsCustomFileInput.init()
+        });
+
+        $('[data-toggle="tooltip"]').on('click', function (e) {
+            window.location = {link Homepage:pricing};
+        });
+    </script>
+{/block}

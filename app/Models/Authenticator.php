@@ -10,6 +10,7 @@ use Nette\Security\Identity;
 use Nette\Security\IIdentity;
 use Nette\Security\Passwords;
 use Nette\SmartObject;
+use Nette\Utils\ArrayHash;
 use Nette\Utils\DateTime;
 use Nette\Utils\Random;
 
@@ -115,4 +116,43 @@ final class Authenticator implements IAuthenticator
         return false;
     }
 
+    public function updateUser(int $id, ArrayHash $values) : Identity
+    {
+        foreach ($values as $key => $value) {
+            if ($value === '') {
+                $values->{$key} = null;
+            }
+        }
+
+        $row = $this->database->table('users')->get($id);
+
+        $row->update($values);
+
+        $identity = $row->toArray();
+        unset($identity['password']);
+        return new Identity($row->id, 0, $identity);
+    }
+
+    public function checkEmail(string $email) : bool
+    {
+        return $this->database->table('users')->where('email', $email)->fetch() ? true : false;
+    }
+
+    public function saveNotificationsToken(string $token, ?int $district) : void
+    {
+        $this->database->table('notifications')->insert([
+            'token' => $token,
+            'district' => $district
+        ]);
+    }
+
+    public function deleteNotificationsToken(string $token) : void
+    {
+        $this->database->table('notifications')->where('token', $token)->delete();
+    }
+
+    public function checkNotificationsToken(string $token) : bool
+    {
+        return $this->database->table('notifications')->where('token', $token)->fetch() ? true : false;
+    }
 }

@@ -23,7 +23,7 @@
                         {include ../parts/flashes.latte}
 
                         {form create}
-                            <div class="row">
+                            <div class="row" n:if="!$user->isLoggedIn()">
                                 <div class="col form-group">
                                     {label email /}
                                     <div class="input-group input-group-merge input-group-alternative">
@@ -45,7 +45,7 @@
                                     <small class="form-text text-muted">Tento telefon bude uveden jako kontaktní v inzerátu.</small>
                                 </div>
                             </div>
-                            <div class="form-group">
+                            <div class="form-group" n:if="!$user->isLoggedIn()">
                                 {label company /}
                                 <div class="input-group input-group-merge input-group-alternative">
                                     <div class="input-group-prepend">
@@ -129,7 +129,7 @@
                                 </div>
                                 <small class="form-text text-muted">Dlouhý popis inzerátu a pracovní nabídky. Zobrazuje se v detailu inzerátů.</small>
                             </div>
-                            <div class="form-group form-check mt-3 text-center">
+                            <div class="form-group form-check mt-3 text-center" n:if="!$user->isLoggedIn()">
                                 <input type="checkbox" class="form-check-input" n:name="terms">
                                 <label class="form-check-label form-check-sign-white" n:name="terms">Souhlasím s <a target="_blank" n:href="Homepage:terms">podmínkami používání</a> a <a target="_blank" n:href="Homepage:privacyPolicy">zásadami zpracování osobních údajů</a></label>
                             </div>
@@ -146,6 +146,21 @@
     <script src="https://www.google.com/recaptcha/api.js?render={$recaptchaSitekey}"></script>
     <script>
         $(function () {
+        });
+
+        $('#frm-create-email').on('change', function (e) {
+            var value = $(this).val();
+            var input = $(this);
+
+            $.get({link checkEmail!} + '&email=' + value, function (data) {
+                if (data.status) {
+                    $('#frm-create button[type="submit"]').addClass('disabled').prop('disabled', true);
+                    $('<div></div>').addClass('alert alert-danger font-weight-bold d-flex align-items-center justify-content-between').html('Tento email je již registrován, pokud chcete vložit další inzerát, prosím přihlašte se. <a class="btn btn-outline-white btn-sm" href="' + {link Sign:in} + '">Přihlášení</a>').insertAfter(input.parent().parent().parent());
+                } else {
+                    $('#frm-create button[type="submit"]').removeClass('disabled').prop('disabled', false);
+                    $('.alert-danger').remove();
+                }
+            });
         });
 
         $('#frm-create button[type="submit"]').on('click', function (e) {

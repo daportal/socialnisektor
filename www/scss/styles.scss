@@ -48,3 +48,52 @@
 .mt--9, .my--9 {
   margin-top: -14rem!important;
 }
+
+#thepay-method-box {
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+
+    li {
+      display: block;
+      flex: 0 0 20%;
+      text-align: center;
+
+      a {
+        margin-bottom: 20px;
+        display: block;
+
+        img {
+          border-radius: $border-radius;
+          border: 1px solid $light;
+          box-shadow: none !important;
+          transition: all .25s ease-in-out;
+        }
+
+        span {
+          margin-top: 5px;
+          display: inline-block;
+          font-size: $font-size-sm;
+        }
+
+        &:hover {
+          img {
+            box-shadow: $box-shadow !important;
+          }
+        }
+      }
+    }
+  }
+}
+
+.print-none {
+  @media print {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}

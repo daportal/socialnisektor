@@ -1,0 +1,37 @@
+{block title}Objednávka služeb{/block}
+
+{block content}
+    <section class="section-header bg-gradient-primary text-white py-5">
+    </section>
+    <section class="section bg-soft section-lg pt-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-10">
+                    <h3 class="text-center mb-4">Zvolte si prosím platební metodu</h3>
+                    {$gate|noescape}
+                    <hr>
+                </div>
+
+                <div class="col-md-6 text-center">
+                    <p>Platební bránu poskytuje společnost:</p>
+                    <img src="{$basePath}/img/brand/thepay.png" alt="ThePay" width="135">
+
+                    <div class="row align-items-center justify-content-center mt-4">
+                        <div class="col-2">
+                            <img src="{$basePath}/img/brand/visa_fc.png" alt="ThePay">
+                        </div>
+                        <div class="col-2">
+                            <img src="{$basePath}/img/brand/Verified_by_Visa.png" alt="ThePay">
+                        </div>
+                        <div class="col-2">
+                            <img src="{$basePath}/img/brand/mc_vrt_opt_pos_73_3x.png" alt="ThePay">
+                        </div>
+                        <div class="col-2">
+                            <img src="{$basePath}/img/brand/mc_securecode_156px_width.png" alt="ThePay">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{/block}

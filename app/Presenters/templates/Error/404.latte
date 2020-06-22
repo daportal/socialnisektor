@@ -1,8 +1,21 @@
+{block title}404 Stránka nenalezena{/block}
+
 {block content}
-<h1 n:block=title>Page Not Found</h1>
-
-<p>The page you requested could not be found. It is possible that the address is
-incorrect, or that the page no longer exists. Please use a search engine to find
-what you are looking for.</p>
-
-<p><small>error 404</small></p>
+<section class="vh-100 d-flex align-items-center justify-content-center">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center d-flex align-items-center justify-content-center">
+                <div>
+                    <a href="{$basePath}/">
+                        <img class="img-fluid w-75" src="{$basePath}img/illustrations/404.svg" alt="404 stránka nenalezena">
+                    </a>
+                    <h1 class="mt-5">Stránka <span class="font-weight-bolder text-primary">nenalezena</span></h1>
+                    <p class="lead my-4">
+                        Jejda! Vypadá to, že tato stránka již neexistuje nebo již není veřejná.
+                    </p>
+                    <a class="btn btn-primary animate-hover" href="{$basePath}/"><i class="fas fa-chevron-left mr-3 pl-2 animate-left-3"></i>Zpět na úvodní stránku</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -30,7 +30,26 @@ abstract class BasePresenter extends Presenter
         parent::beforeRender();
 
         $this->template->websiteName = $this->settings['websiteName'];
+        $this->template->websiteEmail = $this->settings['websiteEmail'];
         $this->template->recaptchaSitekey = $this->context->getParameters()['recaptcha']['siteKey'];
+    }
+
+    public function handleSaveToken()
+    {
+        $this->authenticator->saveNotificationsToken($this->getRequest()->getPost('token'), null);
+        $this->sendJson([]);
+    }
+
+    public function handleDeleteToken()
+    {
+        $this->authenticator->deleteNotificationsToken($this->getRequest()->getPost('token'));
+        $this->sendJson([]);
+    }
+
+    public function handleCheckToken()
+    {
+        $result = $this->authenticator->checkNotificationsToken($this->getRequest()->getPost('token'));
+        $this->sendJson(['status' => $result]);
     }
 
 }

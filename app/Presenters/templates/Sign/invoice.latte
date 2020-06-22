@@ -1,0 +1,117 @@
+{block title}Faktura #{$invoice->id|padLeft:6:0}{/block}
+
+{block content}
+    <section class="section-header bg-gradient-primary text-white py-5 d-print-none">
+    </section>
+
+    <section class="section bg-soft section-lg pt-5 print-none">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-10">
+                    <div class="card shadow-soft border-light p-4 p-md-5 position-relative print-none">
+                        <div class="d-flex justify-content-between pb-4 pb-md-5 mb-4 mb-md-5 border-bottom border-light">
+                            <img src="{$basePath}/img/brand/dark.png" height="45" alt="{$websiteName}">
+                            <div>
+                                <h4>Testamentor s.r.o.</h4>
+                                <ul class="list-group simple-list">
+                                    <li class="list-group-item font-weight-normal">IČ: 03247368</li>
+                                    <li class="list-group-item font-weight-normal">Kaprova 42/14, Staré Město, 110 00 Praha</li>
+                                    <li class="list-group-item font-weight-normal">
+                                        <a class="font-weight-bold text-primary" href="mailto:{$websiteEmail}">{$websiteEmail}</a>
+                                    </li>
+                                    <li class="list-group-item font-weight-normal font-small">
+                                        Nejsme plátci DPH<br>
+                                        Společnost zapsaná u Městského soudu v Praze,<br>spisová značka C 229398/MSPH
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="mb-6 d-flex align-items-center justify-content-center">
+                            <h2 class="h1 mb-0">Faktura #{$invoice->id|padLeft:6:0}</h2> <span class="badge badge-xl badge-success ml-2">Zaplaceno</span>
+                        </div>
+                        <div class="row justify-content-between mb-4 mb-md-5">
+                            <div class="col-sm">
+                                <h5>Odběratel:</h5>
+                                <div>
+                                    <ul class="list-group simple-list">
+                                        <li class="list-group-item font-weight-normal">{$user->getIdentity()->company}</li>
+                                        <li class="list-group-item font-weight-normal">IČ: {$user->getIdentity()->ic}</li>
+                                        <li class="list-group-item font-weight-normal">
+                                            {$user->getIdentity()->street}, {$user->getIdentity()->city} {$user->getIdentity()->zip}
+                                        </li>
+                                        <li class="list-group-item font-weight-normal">
+                                            <a class="font-weight-bold text-primary" href="#">{$user->getIdentity()->email}</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-sm col-lg-5">
+                                <dl class="row text-sm-right">
+                                    <dt class="col-6"><strong>Číslo dokladu:</strong></dt>
+                                    <dd class="col-6">{$invoice->id|padLeft:6:0}</dd>
+                                    <dt class="col-6"><strong>Datum vystavení:</strong></dt>
+                                    <dd class="col-6">{$invoice->created|date:'d. m. Y'}</dd>
+                                    <dt class="col-6"><strong>Datum splatnosti:</strong></dt>
+                                    <dd class="col-6">{$invoice->created->add(new \DateInterval('P14D'))|date:'d. m. Y'}</dd>
+                                </dl>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="table-responsive">
+                                    <table class="table mb-0">
+                                        <thead class="bg-light border-top">
+                                            <tr>
+                                                <th scope="row" class="border-0 text-left">Položka</th>
+                                                {*}<th scope="row" class="border-0 text-right">Cena bez DPH</th>
+                                                <th scope="row" class="border-0">DPH</th>{*}
+                                                <th scope="row" class="border-0 text-right">Cena</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <th scope="row" class="text-left font-weight-bold h6">
+                                                    {if $invoice->plan == 1}
+                                                        Promování inzerátů
+                                                    {else}
+                                                        Premium propagace
+                                                    {/if}
+                                                </th>
+                                                {*}<td class="text-right">7 999,00 Kč</td>
+                                                <td>21%</td>{*}
+                                                <td class="text-right">{$invoice->price|number:2:',':' '} Kč</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="d-flex justify-content-end text-right mb-4 py-4">
+                                    <div class="mt-4">
+                                        <table class="table table-clear">
+                                            <tbody>
+                                            {*}<tr>
+                                                <td class="left"><strong>Celkem bez DPH</strong></td>
+                                                <td class="right">7 999,00 Kč</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="left"><strong>DPH (21%)</strong></td>
+                                                <td class="right">2 000,00 Kč</td>
+                                            </tr>{*}
+                                            <tr>
+                                                <td class="left"><strong>Cena celkem</strong></td>
+                                                <td class="right"><strong>{$invoice->price|number:2:',':' '} Kč</strong></td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-center mt-5 d-print-none">
+                        <a href="#" onclick="window.print()" class="btn btn-outline-primary"><i class="fa fa-print mr-2"></i> Tisk</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+{/block}

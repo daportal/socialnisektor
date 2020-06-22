@@ -2,7 +2,11 @@
 
 namespace App\Models;
 
+use Nette\Database\Context;
+use Nette\Database\Table\ActiveRow;
+use Nette\Database\UniqueConstraintViolationException;
 use Nette\SmartObject;
+use Nette\Utils\DateTime;
 
 final class ThePay
 {
@@ -14,13 +18,19 @@ final class ThePay
     /** @var \TpMerchantConfig */
     private $config;
 
-    public function __construct(Settings $settings)
+    /** @var Context */
+    private $database;
+
+    public function __construct(Settings $settings, Context $database)
     {
         $this->config = new \TpMerchantConfig();
         $this->config->merchantId = $settings['thePayMerchantId'];
         $this->config->accountId = $settings['thePayAccountId'];
         $this->config->password = $settings['thePayPassword'];
         $this->config->gateUrl = $settings['thePayGateUrl'];
+
+        $this->settings = $settings;
+        $this->database = $database;
     }
 
     /**
@@ -39,14 +49,55 @@ final class ThePay
         $payment->setCurrency('CZK');
         $payment->setDescription($this->settings['websiteName']);
         $payment->setMerchantData($user_id);
-        $payment->setReturnUrl($this->settings['websiteUrl'] . '/webhooks/payment');
+        $payment->setReturnUrl($this->settings['websiteUrl'] . '/sign/payment');
 
         return $payment;
     }
 
-    public function process()
+    public function process(array $payload) : bool
     {
+        $stateCheck = new \TpReturnedPayment($this->config, $payload);
 
+        if ($stateCheck->verifySignature()) {
+            switch ($stateCheck->getStatus()) {
+                case \TpReturnedPayment::STATUS_OK:
+                case \TpReturnedPayment::STATUS_CARD_DEPOSIT:
+                    try {
+                        $this->database->table('invoices')->insert([
+                            'user_id' => $stateCheck->getMerchantData(),
+                            'created' => new DateTime(),
+                            'plan' => $stateCheck->getValue() == 999 ? 1 : 2,
+                            'price' => $stateCheck->getValue(),
+                            'payment_id' => $stateCheck->getPaymentId()
+                        ]);
+                    } catch (UniqueConstraintViolationException $ex) {
+
+                    }
+
+                    return true;
+                    break;
+                case \TpReturnedPayment::STATUS_UNDERPAID:
+                    throw new PaymentResultException('Zaplacená částka je nižší, než předepsaná platba.');
+                    break;
+                case \TpReturnedPayment::STATUS_ERROR:
+                case \TpReturnedPayment::STATUS_CANCELED:
+                    throw new PaymentResultException('Platba neproběhla v pořádku, zkuste to prosím znovu, případně kontaktujte podporu.');
+                    break;
+                case \TpReturnedPayment::STATUS_WAITING:
+                    throw new PaymentResultException('Platba čeká na zpracování, pokud chcete aktivovat služby bez čekání, prosím kontaktujte podporu s potvrzením o zaplacení.');
+                    break;
+            }
+        }
+    }
+
+    public function getInvoices(int $user_id) : array
+    {
+        return $this->database->table('invoices')->where('user_id', $user_id)->order('created DESC')->fetchAll();
+    }
+
+    public function getInvoice(int $id) : ?ActiveRow
+    {
+        return $this->database->table('invoices')->get($id);
     }
 
     /**
@@ -56,7 +107,7 @@ final class ThePay
     public function render(\TpPayment $payment) : string
     {
         $helper = new \TpDivMerchantHelper($payment);
-
+        $helper->disableButtonCss();
         return $helper->render();
     }
 

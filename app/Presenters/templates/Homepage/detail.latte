@@ -1,7 +1,7 @@
 {block title}{$listing->title} - {$listing->jobtitle}{/block}
 
 {block content}
-    <section class="section-header bg-primary text-white pb-5">
+    <section class="section-header bg-primary text-white pb-4">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-12 col-md-10 text-center">
@@ -15,4 +15,64 @@
         </div>
     </section>
 
+    <section class="section section-lg bg-white line-bottom-light py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="row">
+                        <div class="col-12 mb-3">
+                            {$listing->content|noescape}
+                            <hr class="w-100">
+                        </div>
+                        <div class="col-md-6">
+                            <p>
+                                <strong><i class="fa fa-map-marker mr-1"></i> Místo výkonu práce:</strong><br>{$listing->place}
+                            </p>
+
+                            <p>
+                                <strong><i class="fa fa-money-bill mr-1"></i> Platové rozpětí:</strong><br>{$listing->salary_from|number:0,',',' '} - {$listing->salary_to|number:0,',',' '} Kč
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Kontaktní údaje:</strong><br>
+                            <i class="fa fa-envelope mr-1"></i> <a href="#" data-to="{$listing->user->email}" data-subject="{$listing->title}" class="reply-btn">{$listing->user->email}</a><br>
+                            <i class="fa fa-phone mr-1"></i> {$listing->user->phone}
+                        </div>
+                        {if $listing->user->paid != 0}
+                            <div class="col-md-12">
+                                <hr class="w-100">
+
+                                <div class="row align-items-center">
+                                    <div class="col-md-4">
+                                        <img class="rounded img-fluid" src="{$basePath}/img/logos/{$listing->user_id}.png" alt="{$listing->user->company}">
+                                    </div>
+                                    <div class="col-md-8">
+                                        <h4>{$listing->user->company}</h4>
+                                        <p>
+                                            {$listing->user->desc}
+                                        </p>
+                                        <a n:if="$listing->user->web" href="{$listing->user->web}" class="btn btn-outline-secondary btn-sm"><i class="fa fa-globe mr-2"></i> Web společnosti</a>
+                                        <a n:if="$listing->user->linkedin" href="{$listing->user->linkedin}" class="btn btn-outline-primary btn-sm"><i class="fab fa-linkedin mr-2"></i> LinkedIn společnosti</a>
+                                    </div>
+                                </div>
+                            </div>
+                        {/if}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{/block}
+
+{block scripts}
+    <script>
+        $('.reply-btn').on('click', function (e) {
+            e.preventDefault();
+
+            var to = $(this).data('to');
+            var subject = $(this).data('subject');
+
+            window.open('mailto:' + to + '?subject=Odpověď na inzerát na portálu PrávníPozice.cz - ' + subject);
+        });
+    </script>
 {/block}

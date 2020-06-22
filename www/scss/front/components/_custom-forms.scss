@@ -54,11 +54,14 @@
     font-size: $input-font-size;
     color:$input-placeholder-color;
     text-align: left;
+    box-shadow: none;
+
     &::after {
         height: 100%;
         background-color: $gray-300;
         font-weight:$font-weight-normal;
         border:0;
+        content: "Vybrat";
     }
 }
 

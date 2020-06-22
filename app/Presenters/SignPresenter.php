@@ -2,18 +2,51 @@
 
 namespace App\Presenters;
 
+use App\Models\Listings;
 use App\Models\MissingPasswordException;
+use App\Models\PaymentResultException;
+use App\Models\ThePay;
 use Nette\Application\UI\Form;
 use Nette\Database\UniqueConstraintViolationException;
+use Nette\Http\IResponse;
 use Nette\Security\AuthenticationException;
 use Nette\Utils\ArrayHash;
+use Nette\Utils\Image;
 
 final class SignPresenter extends BasePresenter
 {
 
-    public function renderIn()
-    {
+    /** @var ThePay @inject */
+    public $thePay;
 
+    public function renderProfile()
+    {
+        if (!$this->getUser()->isLoggedIn()) {
+            $this->redirect('Sign:in');
+        }
+
+        $this->template->invoices = $this->thePay->getInvoices($this->getUser()->getId());
+    }
+
+    public function renderDashboard()
+    {
+        if (!$this->getUser()->isLoggedIn()) {
+            $this->redirect('Sign:in');
+        }
+
+        $this->template->listings = $this->listings->getUserListings();
+    }
+
+    public function handleDelete(int $id)
+    {
+        if (!$this->getUser()->isLoggedIn()) {
+            $this->redirect('Sign:in');
+        }
+
+        $this->listings->delete($id);
+
+        $this->flashMessage('Inzerát byl odstraněn', 'info');
+        $this->redirect('this');
     }
 
     public function actionSetup()
@@ -34,6 +67,70 @@ final class SignPresenter extends BasePresenter
         $state = $this->authenticator->verify($id);
 
         $this->template->state = $state;
+    }
+
+    public function renderPay(int $id)
+    {
+        if (!$this->getUser()->isLoggedIn()) {
+            $this->redirect('Sign:in');
+        }
+
+        if ($this->getUser()->getIdentity()->company == '' || $this->getUser()->getIdentity()->ic == null || $this->getUser()->getIdentity()->street == null || $this->getUser()->getIdentity()->city == null || $this->getUser()->getIdentity()->zip == null) {
+            $this->flashMessage('Fakturační údaje jsou nekompletní, prosím doplňte je před tím, než budete pokračovat na objednávku.', 'danger');
+            $this->redirect('Sign:profile');
+        }
+
+        switch ($id) {
+            case 1:
+                $price = 999;
+                break;
+            case 2:
+                $price = 9999;
+                break;
+            default:
+                $this->error('Nesprávná hodnota balíčku', IResponse::S400_BAD_REQUEST);
+        }
+
+        $payment = $this->thePay->createPayment($this->getUser()->getId(), $this->getUser()->getIdentity()->email, $price);
+
+        $this->template->gate = $this->thePay->render($payment);
+    }
+
+    public function renderPayment()
+    {
+        if (!$this->getUser()->isLoggedIn()) {
+            $this->redirect('Sign:in');
+        }
+
+        try {
+            $this->thePay->process($_REQUEST);
+
+            $this->flashMessage('Platba byla úspěšně provedena. Doklad o zaplacení naleznete ve svém profilu.', 'success');
+        } catch (\TpInvalidSignatureException $ex) {
+            $this->flashMessage('Platbu se nepodařilo ověřit, kontaktujte prosím podporu.', 'danger');
+        } catch (PaymentResultException $ex) {
+            $this->flashMessage($ex->getMessage(), 'warning');
+        }
+    }
+
+    public function renderInvoice(int $id)
+    {
+        if (!$this->getUser()->isLoggedIn()) {
+            $this->redirect('Sign:in');
+        }
+
+        $this->template->invoice = $invoice = $this->thePay->getInvoice($id);
+
+        if (!$invoice || $invoice->user_id !== $this->getUser()->getId()) {
+            $this->redirect('Homepage:');
+        }
+    }
+
+    public function handleCheckEmail($email)
+    {
+        $this->sendJson([
+            'status' => $this->authenticator->checkEmail($email)
+        ]);
     }
 
     protected function createComponentCreate() : Form
@@ -60,7 +157,7 @@ final class SignPresenter extends BasePresenter
         $form->addText('company', 'Společnost')
             ->setHtmlAttribute('placeholder', 'Firma s.r.o.')
             ->setRequired()
-            ->addRule(Form::MAX_LENGTH, 'Maximální délka popisku je %d znaků.', 140);
+            ->addRule(Form::MAX_LENGTH, 'Maximální délka popisku je %d znaků.', 250);
 
         $form->addText('jobtitle', 'Název pozice')
             ->setHtmlAttribute('placeholder', 'Advokátní koncipient')
@@ -71,7 +168,8 @@ final class SignPresenter extends BasePresenter
             ->setRequired()
             ->addRule(Form::MAX_LENGTH, 'Maximální délka úvodního popisku je %d znaků.', 350);
 
-        $form->addText('place', 'Místo výkonu práce')
+        $form->addSelect('place', 'Místo výkonu práce')
+            ->setItems(Listings::REGIONS, false)
             ->setHtmlAttribute('placeholder', 'Praha')
             ->setRequired()
             ->addRule(Form::MAX_LENGTH, 'Maximální délka místa výkonu práce je %d znaků.', 160);
@@ -98,6 +196,13 @@ final class SignPresenter extends BasePresenter
             ->addRule(Form::MAX_FILE_SIZE, 'Maximální velikost souboru je 32 MB.', 32 * 1024 * 1024);
 
         $form->addSubmit('submit');
+
+        if ($this->getUser()->isLoggedIn()) {
+            $form['email']->setRequired(false);
+            $form['phone']->setRequired(false);
+            $form['company']->setRequired(false);
+            $form['terms']->setRequired(false);
+        }
 
         $form->onSuccess[] = [$this, 'createSubmitted'];
         return $form;
@@ -147,7 +252,73 @@ final class SignPresenter extends BasePresenter
     {
         $this->authenticator->changePassword($this->getUser()->getId(), $values->password);
 
-        $this->redirect('Sign:dashboard');
+        $this->redirect('Sign:profile');
+    }
+
+    protected function createComponentInfo() : Form
+    {
+        $form = new Form();
+
+        $form->addText('company', 'Název společnosti')
+            ->setHtmlAttribute('placeholder', 'Firma s.r.o.')
+            ->setRequired()
+            ->addRule(Form::MAX_LENGTH, 'Maximální délka popisku je %d znaků.', 250);
+
+        $form->addText('phone', 'Telefon')
+            ->setHtmlAttribute('placeholder', '+420 777 888 999')
+            ->setRequired();
+
+        $form->addText('ic', 'IČ')
+            ->setHtmlAttribute('placeholder', '11223344')
+            ->addRule(Form::INTEGER, 'IČ musí být číslo.');
+
+        $form->addText('street', 'Ulice');
+
+        $form->addText('city', 'Město');
+
+        $form->addText('zip', 'PSČ')
+            ->addRule(Form::INTEGER, 'PSČ musí být číslo')
+            ->addRule(Form::LENGTH, 'PSČ musí mít 5 číslic.', 5);
+
+        $form->addUpload('image', 'Obrázek/logo společnosti')
+            ->setRequired(false)
+            ->addRule(Form::IMAGE, 'Obrázek musí být JPEG, PNG nebo GIF.')
+            ->addRule(Form::MAX_FILE_SIZE, 'Maximální velikost souboru je 32 MB.', 32 * 1024 * 1024);
+
+        $form->addTextArea('desc', 'Profil společnosti', 10, 8)
+            ->setHtmlAttribute('placeholder', 'Popište stručně profil Vaší společnosti a představte ji uchazečům o zaměstnání')
+            ->addRule(Form::MAX_LENGTH, 'Profil společnosti může obsahovat maximálně 250 znaků.', 250);
+
+        $form->addText('web', 'Odkaz na web')
+            ->setHtmlAttribute('placeholder', 'https://priklad.cz')
+            ->addRule(Form::URL, 'Web musí být validní URL adresa.');
+
+        $form->addText('linkedin', 'Odkaz na LinkedIn')
+            ->setHtmlAttribute('placeholder', 'https://linkedin.com/priklad.firmy')
+            ->addRule(Form::URL, 'Linkedin musí být validní URL adresa.');
+
+        $form->addSubmit('save');
+
+        $form->setDefaults($this->getUser()->getIdentity()->data);
+        $form->onSuccess[] = [$this, 'infoSubmitted'];
+        return $form;
+    }
+
+    public function infoSubmitted(Form $form, ArrayHash $values) : void
+    {
+        if ($values->image->isOk() && $values->image->isImage()) {
+            $image = $values->image->toImage();
+            $image->resize(400, null, Image::FIT);
+            $image->save('img/logos/' . $this->getUser()->getId() . '.png');
+        }
+
+        unset($values->image);
+        $identity = $this->authenticator->updateUser($this->getUser()->getId(), $values);
+
+        $this->getUser()->getStorage()->setIdentity($identity);
+
+        $this->flashMessage('Uloženo', 'info');
+        $this->redirect('this');
     }
 
     protected function createComponentSignIn() : Form

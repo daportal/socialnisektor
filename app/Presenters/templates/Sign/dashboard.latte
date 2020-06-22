@@ -1,5 +1,173 @@
 {block title}Moje inzeráty{/block}
 
 {block content}
+    <section class="section-header bg-primary text-white pb-4">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-10 text-center">
+                    <h1 class="display-3 mb-3">Moje inzeráty</h1>
+                    <p class="lead px-5">
+                        Správa vložených inzerátů
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <section class="section section-lg bg-white line-bottom-light py-5">
+        <div class="container">
+            {include ../parts/flashes.latte}
+
+            {foreach $listings as $item}
+                <div class="card shadow-pixel bg-white border-light mb-3">
+                    <div class="card-body">
+                        <div class="row justify-content-between">
+                            <div class="col-4">
+                                <h5>{$item->title}<br><small>{$item->jobtitle}</small></h5>
+                                <p class="font-small">Vloženo: {$item->inserted|date:'d. m. Y - H:i'}</p>
+                                <p class="font-small">
+                                    <strong><i class="fa fa-map-marker mr-1"></i> Místo výkonu práce:</strong><br>{$item->place}
+                                </p>
+                                <p class="font-small">
+                                    <strong><i class="fa fa-money-bill mr-1"></i> Platové rozpětí:</strong><br>{$item->salary_from|number:0,',',' '} - {$item->salary_to|number:0,',',' '} Kč
+                                </p>
+                            </div>
+
+                            <div class="col-6">
+                                <ul class="nav nav-pills nav-fill mb-3" role="tablist">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" href="#free{$item->id}" data-toggle="tab">Nyní</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#paid{$item->id}" data-toggle="tab">S placenou propagací</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#premium{$item->id}" data-toggle="tab">S prémiovým balíčkem</a>
+                                    </li>
+                                </ul>
+
+                                <div class="tab-content">
+                                    <div class="tab-pane active" id="free{$item->id}" role="tabpanel">
+                                        <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
+                                            <tr>
+                                                <th><i class="fa fa-clock fa-fw mr-1"></i> Časové období</th>
+                                                <th class="text-center"><i class="fa fa-eye fa-fw mr-1"></i> Zobrazení</th>
+                                                <th class="text-center"><i class="fa fa-mouse-pointer fa-fw mr-1 ml-3"></i> Kliknutí</th>
+                                            </tr>
+                                            <tr>
+                                                <th>24 hodin</th>
+                                                <td class="text-center">{$item->stats['48h'][0]}x</td>
+                                                <td class="text-center">{$item->stats['48h'][1]}x</td>
+                                            </tr>
+                                            <tr>
+                                                <th>3 dny</th>
+                                                <td class="text-center">{$item->stats['3d'][0]}x</td>
+                                                <td class="text-center">{$item->stats['3d'][1]}x</td>
+                                            </tr>
+                                            <tr>
+                                                <th>7 dní</th>
+                                                <td class="text-center">{$item->stats['7d'][0]}x</td>
+                                                <td class="text-center">{$item->stats['7d'][1]}x</td>
+                                            </tr>
+                                            <tr>
+                                                <th>Celkem</th>
+                                                <td class="text-center">{$item->stats['total'][0]}x</td>
+                                                <td class="text-center">{$item->stats['total'][1]}x</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div class="tab-pane" id="paid{$item->id}" role="tabpanel">
+                                        <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
+                                            <tr>
+                                                <th><i class="fa fa-clock fa-fw mr-1"></i> Časové období</th>
+                                                <th class="text-center"><i class="fa fa-eye fa-fw mr-1"></i> Zobrazení</th>
+                                                <th class="text-center"><i class="fa fa-mouse-pointer fa-fw mr-1 ml-3"></i> Kliknutí</th>
+                                            </tr>
+                                            <tr>
+                                                <th>24 hodin</th>
+                                                <td class="text-center"><s class="text-muted">{$item->stats['48h'][0]}x</s> <span class="text-primary">80x</span></td>
+                                                <td class="text-center"><s class="text-muted">{$item->stats['48h'][1]}x</s> <span class="text-primary">40x</span></td>
+                                            </tr>
+                                            <tr>
+                                                <th>3 dny</th>
+                                                <td class="text-center"><s class="text-muted">{$item->stats['3d'][0]}x</s> <span class="text-primary">250x</span></td>
+                                                <td class="text-center"><s class="text-muted">{$item->stats['3d'][1]}x</s> <span class="text-primary">150x</span></td>
+                                            </tr>
+                                            <tr>
+                                                <th>7 dní</th>
+                                                <td class="text-center"><s class="text-muted">{$item->stats['7d'][0]}x</s> <span class="text-primary">700x</span></td>
+                                                <td class="text-center"><s class="text-muted">{$item->stats['7d'][1]}x</s> <span class="text-primary">340x</span></td>
+                                            </tr>
+                                            <tr>
+                                                <th>Celkem</th>
+                                                <td class="text-center">{$item->stats['total'][0]}x</td>
+                                                <td class="text-center">{$item->stats['total'][1]}x</td>
+                                            </tr>
+                                        </table>
+                                        <a href="" class="btn btn-primary btn-sm btn-block mt-2">Zakoupit propagaci <i class="fas fa-arrow-right ml-3"></i></a>
+                                    </div>
+                                    <div class="tab-pane" id="premium{$item->id}" role="tabpanel">
+                                        <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
+                                            <tr>
+                                                <th><i class="fa fa-clock fa-fw mr-1"></i> Časové období</th>
+                                                <th class="text-center"><i class="fa fa-eye fa-fw mr-1"></i> Zobrazení</th>
+                                                <th class="text-center"><i class="fa fa-mouse-pointer fa-fw mr-1 ml-3"></i> Kliknutí</th>
+                                            </tr>
+                                            <tr>
+                                                <th>24 hodin</th>
+                                                <td class="text-center"><s class="text-muted">{$item->stats['48h'][0]}x</s> <span class="text-secondary">100x</span></td>
+                                                <td class="text-center"><s class="text-muted">{$item->stats['48h'][1]}x</s> <span class="text-secondary">50x</span></td>
+                                            </tr>
+                                            <tr>
+                                                <th>3 dny</th>
+                                                <td class="text-center"><s class="text-muted">{$item->stats['3d'][0]}x</s> <span class="text-secondary">350x</span></td>
+                                                <td class="text-center"><s class="text-muted">{$item->stats['3d'][1]}x</s> <span class="text-secondary">175x</span></td>
+                                            </tr>
+                                            <tr>
+                                                <th>7 dní</th>
+                                                <td class="text-center"><s class="text-muted">{$item->stats['7d'][0]}x</s> <span class="text-secondary">1000x</span></td>
+                                                <td class="text-center"><s class="text-muted">{$item->stats['7d'][1]}x</s> <span class="text-secondary">420x</span></td>
+                                            </tr>
+                                            <tr>
+                                                <th>Celkem</th>
+                                                <td class="text-center">{$item->stats['total'][0]}x</td>
+                                                <td class="text-center">{$item->stats['total'][1]}x</td>
+                                            </tr>
+                                        </table>
+                                        <a href="" class="btn btn-secondary btn-sm btn-block mt-2">Zakoupit prémiový balíček <i class="fas fa-arrow-right ml-3"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-2 align-self-center">
+                                <a n:href="Homepage:detail $item->title, $item->id" class="btn btn-outline-gray btn-block"><i class="fa fa-search mr-1"></i> Náhled</a>
+                                <a href="#" class="btn btn-outline-primary btn-block"><i class="fa fa-edit mr-1"></i> Upravit</a>
+                                <a n:href="delete! $item->id" class="btn btn-outline-secondary btn-block confirm"><i class="fa fa-trash mr-1"></i> Odstranit</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {/foreach}
+
+            <div class="text-center mt-4">
+                <a n:href="Sign:create" class="btn btn-secondary animate-up-2">
+                    <span class="mr-2"><i class="fa fa-plus"></i></span> Vložit inzerát
+                </a>
+            </div>
+        </div>
+    </section>
+{/block}
+
+{block scripts}
+    <script>
+        $('.confirm').on('click', function (e) {
+            e.preventDefault();
+
+            var res = confirm('Opravdu chcete smazat vybraný inzerát?');
+
+            if (res) {
+                window.location = $(this).attr('href');
+            }
+        });
+    </script>
 {/block}
