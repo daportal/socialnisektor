@@ -164,6 +164,9 @@
                     <div class="card bg-soft border-light px-3 pt-3 pb-0 mb-4">
                         <div class="card-body p-0">
                             <h5>Faktury</h5>
+                            {if empty($invoices)}
+                                <p>Zde naleznete všechny Vaše faktury za objednávky placených služeb.</p>
+                            {/if}
                         </div>
                         <div class="list-group list-group-flush">
                             {foreach $invoices as $invoice}
