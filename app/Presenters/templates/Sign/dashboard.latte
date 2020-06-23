@@ -36,10 +36,10 @@
                             <div class="col-6">
                                 <ul class="nav nav-pills nav-fill switcher mb-3" role="tablist">
                                     <li class="nav-item">
-                                        <a class="nav-link active" href="#free{$item->id}" data-toggle="tab"><i class="far fa-stop-circle mr-1"></i> Nyní</a>
+                                        <a class="nav-link" href="#free{$item->id}" data-toggle="tab"><i class="far fa-stop-circle mr-1"></i> Nyní</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link" href="#paid{$item->id}" data-toggle="tab"><i class="far fa-arrow-alt-circle-up mr-1"></i> S placenou propagací</a>
+                                        <a class="nav-link active" href="#paid{$item->id}" data-toggle="tab"><i class="far fa-arrow-alt-circle-up mr-1"></i> S placenou propagací</a>
                                     </li>
                                     <li class="nav-item">
                                         <a class="nav-link" href="#premium{$item->id}" data-toggle="tab"><i class="fas fa-arrow-alt-circle-up mr-1"></i> S prémiovým balíčkem</a>
@@ -47,7 +47,7 @@
                                 </ul>
 
                                 <div class="tab-content">
-                                    <div class="tab-pane active" id="free{$item->id}" role="tabpanel">
+                                    <div class="tab-pane" id="free{$item->id}" role="tabpanel">
                                         <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
                                             <tr>
                                                 <th><i class="fa fa-clock fa-fw mr-1"></i> Časové období</th>
@@ -76,7 +76,7 @@
                                             </tr>
                                         </table>
                                     </div>
-                                    <div class="tab-pane" id="paid{$item->id}" role="tabpanel">
+                                    <div class="tab-pane active" id="paid{$item->id}" role="tabpanel">
                                         <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
                                             <tr>
                                                 <th><i class="fa fa-clock fa-fw mr-1"></i> Časové období</th>

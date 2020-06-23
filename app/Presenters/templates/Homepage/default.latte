@@ -69,8 +69,8 @@
                             <div class="card shadow-pixel bg-white border-light animate-up-3 text-gray mb-3">
                                 <div class="card-body py-0 px-3">
                                     <div class="row align-items-center">
-                                        <div class="col-sm-2 position-relative align-self-stretch d-flex" n:if="file_exists('img/logos/' . $item->user_id . '.png')">
-                                            <img class="card-img align-self-center px-2" src="{$basePath}/img/logos/{$item->user_id}.png" alt="{$item->company}">
+                                        <div class="col-sm-2 position-relative align-self-stretch d-flex">
+                                            <img class="card-img align-self-center px-2" src="{$basePath}/img/{if file_exists('img/logos/' . $item->user_id . '.png')}logos/{$item->user_id}{else}brand/dark{/if}.png" alt="{$item->company}">
                                             <span class="badge badge-warning badge-premium badge-md text-uppercase">Premium</span>
                                         </div>
                                         <div class="col-sm-7">
