@@ -96,11 +96,11 @@ final class Listings
             ", new SqlLiteral($order), $limit, $offset)->fetchAll();        }
     }
 
-    public function getTop()
+    public function getTop() : array
     {
         return $this->database->query("
             SELECT listings.*, users.company FROM listings JOIN users ON listings.user_id = users.id WHERE users.paid != 0 ORDER BY RAND() LIMIT 10
-        ");
+        ")->fetchAll();
     }
 
     public function getTotalCount() : int
