@@ -122,17 +122,36 @@ final class Listings
 
         $result = [];
         foreach ($listings as $item) {
-            $result[$item->id] = ArrayHash::from($item->toArray());
+            $result[$item->id] = $item->toArray();
 
             $result[$item->id]['stats'] = [
                 'total' => [$item->related('listings_stats')->sum('views'), $item->related('listings_stats')->sum('clicks')],
                 '48h' => [$item->related('listings_stats')->where('date >= ?', $yesterday->format('Y-m-d'))->sum('views'), $item->related('listings_stats')->where('date >= ?', $yesterday->format('Y-m-d'))->sum('clicks')],
                 '3d' => [$item->related('listings_stats')->where('date >= ?', $three->format('Y-m-d'))->sum('views'), $item->related('listings_stats')->where('date >= ?', $three->format('Y-m-d'))->sum('clicks')],
-                '7d' => [$item->related('listings_stats')->where('date >= ?', $seven->format('Y-m-d'))->sum('views'), $item->related('listings_stats')->where('date >= ?', $seven->format('Y-m-d'))->sum('clicks')]
+                '7d' => [$item->related('listings_stats')->where('date >= ?', $seven->format('Y-m-d'))->sum('views'), $item->related('listings_stats')->where('date >= ?', $seven->format('Y-m-d'))->sum('clicks')],
             ];
+
+            $result[$item->id]['stats']['48hpaid'] = [self::estimate($result[$item->id]['stats']['48h'][0], 1.5, 15), self::estimate($result[$item->id]['stats']['48h'][1], 1.5, 7)];
+            $result[$item->id]['stats']['3dpaid'] = [self::estimate($result[$item->id]['stats']['3d'][0], 2, 45), self::estimate($result[$item->id]['stats']['3d'][1], 2, 21)];
+            $result[$item->id]['stats']['7dpaid'] = [self::estimate($result[$item->id]['stats']['7d'][0], 2.5, 105), self::estimate($result[$item->id]['stats']['7d'][1], 2.5, 49)];
+
+            $result[$item->id]['stats']['48hpremium'] = [self::estimate($result[$item->id]['stats']['48h'][0], 3.5, 15), self::estimate($result[$item->id]['stats']['48h'][1], 3.5, 7)];
+            $result[$item->id]['stats']['3dpremium'] = [self::estimate($result[$item->id]['stats']['3d'][0], 4, 45), self::estimate($result[$item->id]['stats']['3d'][1], 4, 21)];
+            $result[$item->id]['stats']['7dpremium'] = [self::estimate($result[$item->id]['stats']['7d'][0], 4.5, 105), self::estimate($result[$item->id]['stats']['7d'][1], 4.5, 49)];
+
+            $result[$item->id] = ArrayHash::from($result[$item->id]);
         }
 
         return $result;
+    }
+
+    private static function estimate(int $base, float $coef, int $minimum) : int
+    {
+        if ($base <= $minimum) {
+            $base = rand($minimum * 2, $minimum * 5);
+        }
+
+        return round($base * $coef);
     }
 
     public function get(int $id) : ?ActiveRow

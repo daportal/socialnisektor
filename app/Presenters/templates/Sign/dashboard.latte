@@ -34,15 +34,15 @@
                             </div>
 
                             <div class="col-6">
-                                <ul class="nav nav-pills nav-fill mb-3" role="tablist">
+                                <ul class="nav nav-pills nav-fill switcher mb-3" role="tablist">
                                     <li class="nav-item">
-                                        <a class="nav-link active" href="#free{$item->id}" data-toggle="tab">Nyní</a>
+                                        <a class="nav-link active" href="#free{$item->id}" data-toggle="tab"><i class="far fa-stop-circle mr-1"></i> Nyní</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link" href="#paid{$item->id}" data-toggle="tab">S placenou propagací</a>
+                                        <a class="nav-link" href="#paid{$item->id}" data-toggle="tab"><i class="far fa-arrow-alt-circle-up mr-1"></i> S placenou propagací</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link" href="#premium{$item->id}" data-toggle="tab">S prémiovým balíčkem</a>
+                                        <a class="nav-link" href="#premium{$item->id}" data-toggle="tab"><i class="fas fa-arrow-alt-circle-up mr-1"></i> S prémiovým balíčkem</a>
                                     </li>
                                 </ul>
 
@@ -85,18 +85,18 @@
                                             </tr>
                                             <tr>
                                                 <th>24 hodin</th>
-                                                <td class="text-center"><s class="text-muted">{$item->stats['48h'][0]}x</s> <span class="text-primary">80x</span></td>
-                                                <td class="text-center"><s class="text-muted">{$item->stats['48h'][1]}x</s> <span class="text-primary">40x</span></td>
+                                                <td class="text-center"><s class="text-muted">{$item->stats['48h'][0]}x</s> <span class="text-primary">{$item->stats['48hpaid'][0]}x</span></td>
+                                                <td class="text-center"><s class="text-muted">{$item->stats['48h'][1]}x</s> <span class="text-primary">{$item->stats['48hpaid'][1]}x</span></td>
                                             </tr>
                                             <tr>
                                                 <th>3 dny</th>
-                                                <td class="text-center"><s class="text-muted">{$item->stats['3d'][0]}x</s> <span class="text-primary">250x</span></td>
-                                                <td class="text-center"><s class="text-muted">{$item->stats['3d'][1]}x</s> <span class="text-primary">150x</span></td>
+                                                <td class="text-center"><s class="text-muted">{$item->stats['3d'][0]}x</s> <span class="text-primary">{$item->stats['3dpaid'][0]}x</span></td>
+                                                <td class="text-center"><s class="text-muted">{$item->stats['3d'][1]}x</s> <span class="text-primary">{$item->stats['3dpaid'][1]}x</span></td>
                                             </tr>
                                             <tr>
                                                 <th>7 dní</th>
-                                                <td class="text-center"><s class="text-muted">{$item->stats['7d'][0]}x</s> <span class="text-primary">700x</span></td>
-                                                <td class="text-center"><s class="text-muted">{$item->stats['7d'][1]}x</s> <span class="text-primary">340x</span></td>
+                                                <td class="text-center"><s class="text-muted">{$item->stats['7d'][0]}x</s> <span class="text-primary">{$item->stats['7dpaid'][0]}x</span></td>
+                                                <td class="text-center"><s class="text-muted">{$item->stats['7d'][1]}x</s> <span class="text-primary">{$item->stats['7dpaid'][1]}x</span></td>
                                             </tr>
                                             <tr>
                                                 <th>Celkem</th>
@@ -115,18 +115,18 @@
                                             </tr>
                                             <tr>
                                                 <th>24 hodin</th>
-                                                <td class="text-center"><s class="text-muted">{$item->stats['48h'][0]}x</s> <span class="text-secondary">100x</span></td>
-                                                <td class="text-center"><s class="text-muted">{$item->stats['48h'][1]}x</s> <span class="text-secondary">50x</span></td>
+                                                <td class="text-center"><s class="text-muted">{$item->stats['48h'][0]}x</s> <span class="text-secondary">{$item->stats['48hpremium'][0]}x</span></td>
+                                                <td class="text-center"><s class="text-muted">{$item->stats['48h'][1]}x</s> <span class="text-secondary">{$item->stats['48hpremium'][1]}x</span></td>
                                             </tr>
                                             <tr>
                                                 <th>3 dny</th>
-                                                <td class="text-center"><s class="text-muted">{$item->stats['3d'][0]}x</s> <span class="text-secondary">350x</span></td>
-                                                <td class="text-center"><s class="text-muted">{$item->stats['3d'][1]}x</s> <span class="text-secondary">175x</span></td>
+                                                <td class="text-center"><s class="text-muted">{$item->stats['3d'][0]}x</s> <span class="text-secondary">{$item->stats['3dpremium'][0]}x</span></td>
+                                                <td class="text-center"><s class="text-muted">{$item->stats['3d'][1]}x</s> <span class="text-secondary">{$item->stats['3dpremium'][1]}x</span></td>
                                             </tr>
                                             <tr>
                                                 <th>7 dní</th>
-                                                <td class="text-center"><s class="text-muted">{$item->stats['7d'][0]}x</s> <span class="text-secondary">1000x</span></td>
-                                                <td class="text-center"><s class="text-muted">{$item->stats['7d'][1]}x</s> <span class="text-secondary">420x</span></td>
+                                                <td class="text-center"><s class="text-muted">{$item->stats['7d'][0]}x</s> <span class="text-secondary">{$item->stats['7dpremium'][0]}x</span></td>
+                                                <td class="text-center"><s class="text-muted">{$item->stats['7d'][1]}x</s> <span class="text-secondary">{$item->stats['7dpremium'][1]}x</span></td>
                                             </tr>
                                             <tr>
                                                 <th>Celkem</th>
