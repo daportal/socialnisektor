@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Nette\Database\Context;
+use Nette\Database\Table\ActiveRow;
 use Nette\Database\UniqueConstraintViolationException;
 use Nette\Security\AuthenticationException;
 use Nette\Security\IAuthenticator;
@@ -40,7 +41,7 @@ final class Authenticator implements IAuthenticator
     {
         list($email, $password) = $credentials;
 
-        $row = $this->database->table('users')->where('email', $email)->fetch();
+        $row = $this->database->table('users')->where('email', strtolower($email))->fetch();
 
         if (!$row) {
             throw new AuthenticationException('User does not exist.');
@@ -70,7 +71,7 @@ final class Authenticator implements IAuthenticator
     public function createUser(string $email, string $password, string $company, string $phone): int
     {
         return $this->database->table('users')->insert([
-            'email' => $email,
+            'email' => strtolower($email),
             'password' => $this->passwords->hash($password),
             'company' => $company,
             'phone' => $phone,
@@ -154,5 +155,32 @@ final class Authenticator implements IAuthenticator
     public function checkNotificationsToken(string $token) : bool
     {
         return $this->database->table('notifications')->where('token', $token)->fetch() ? true : false;
+    }
+
+    public function createRecovery(string $email) : ?string
+    {
+        $user = $this->database->table('users')->where('email', strtolower($email))->fetch();
+
+        if ($user) {
+            $token = Random::generate(22);
+
+            while ($this->database->table('users_recovery')->where('token', $token)->fetch()) {
+                $token = Random::generate(22);
+            }
+
+            $this->database->table('users_recovery')->insert([
+                'user_id' => $user->id,
+                'token' => $token
+            ]);
+
+            return $token;
+        }
+
+        return null;
+    }
+
+    public function verifyRecovery(string $token) : ?ActiveRow
+    {
+        return $this->database->table('users_recovery')->where('token', $token)->fetch();
     }
 }

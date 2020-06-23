@@ -3,6 +3,7 @@
 namespace App\Presenters;
 
 use App\Models\Listings;
+use App\Models\Mailer;
 use App\Models\MissingPasswordException;
 use App\Models\PaymentResultException;
 use App\Models\ThePay;
@@ -18,6 +19,9 @@ final class SignPresenter extends BasePresenter
 
     /** @var ThePay @inject */
     public $thePay;
+
+    /** @var Mailer @inject */
+    public $mailer;
 
     public function renderProfile()
     {
@@ -124,6 +128,17 @@ final class SignPresenter extends BasePresenter
         if (!$invoice || $invoice->user_id !== $this->getUser()->getId()) {
             $this->redirect('Homepage:');
         }
+    }
+
+    public function renderRecovery(string $id)
+    {
+        $request = $this->authenticator->verifyRecovery($id);
+
+        if (!$request) {
+            $this->error('Nesprávný token.', IResponse::S400_BAD_REQUEST);
+        }
+
+        $this->template->token = $id;
     }
 
     public function handleCheckEmail($email)
@@ -321,6 +336,36 @@ final class SignPresenter extends BasePresenter
         $this->redirect('this');
     }
 
+    protected function createComponentForgotten() : Form
+    {
+        $form = new Form();
+
+        $form->addEmail('email', 'Email')
+            ->setHtmlAttribute('placeholder', 'Email')
+            ->setRequired('Musíte vyplnit emailovou adresu.')
+            ->addRule(Form::EMAIL, 'Musíte zadat platnou emailovou adresu.');
+
+        $form->addSubmit('submit');
+
+        $form->onSuccess[] = [$this, 'forgottenSubmitted'];
+        return $form;
+    }
+
+    public function forgottenSubmitted(Form $form, ArrayHash $values) : void
+    {
+        $token = $this->authenticator->createRecovery($values->email);
+
+        if ($token) {
+            $this->mailer->sendEmail($values->email, $this->settings['forgottenEmail'], [
+                'email' => $values->email,
+                'token' => $token
+            ]);
+        }
+
+        $this->flashMessage('Na zadaný email byl odeslán odkaz pro obnovení hesla.', 'success');
+        $this->redirect('this');
+    }
+
     protected function createComponentSignIn() : Form
     {
         $form = new Form();
@@ -353,6 +398,43 @@ final class SignPresenter extends BasePresenter
         }
 
         $this->redirect('Sign:dashboard');
+    }
+
+    protected function createComponentRecovery() : Form
+    {
+        $form = new Form();
+
+        $form->addHidden('token');
+
+        $form->addPassword('password', 'Zvolte si heslo')
+            ->setHtmlAttribute('placeholder', 'Zvolte si nové heslo')
+            ->setRequired()
+            ->addRule(Form::MIN_LENGTH, 'Heslo musí mít alespoň %d znaků', 6)
+            ->addRule(Form::PATTERN, 'Musí obsahovat číslici', '.*[0-9].*');
+
+        $form->addPassword('password_check', 'Potvrďte heslo')
+            ->setHtmlAttribute('placeholder', 'Potvrďte heslo')
+            ->setRequired()
+            ->addRule(Form::MIN_LENGTH, 'Heslo musí mít alespoň %d znaků', 6)
+            ->addRule(Form::PATTERN, 'Musí obsahovat číslici', '.*[0-9].*')
+            ->addRule(Form::EQUAL, 'Hesla se musí shodovat.', $form['password']);
+
+        $form->addSubmit('submit');
+
+        $form->onSuccess[] = [$this, 'recoverySubmitted'];
+        return $form;
+    }
+
+    public function recoverySubmitted(Form $form, ArrayHash $values) : void
+    {
+        $request = $this->authenticator->verifyRecovery($values->token);
+
+        $this->authenticator->changePassword($request->user_id, $values->password);
+
+        $request->delete();
+
+        $this->flashMessage('Vaše heslo bylo změněno.', 'success');
+        $this->redirect('Sign:in');
     }
 
 }

@@ -1,0 +1,54 @@
+{block title}Přihlášení{/block}
+
+{block content}
+    <section class="section-header pb-8 pb-lg-8 mb-4 mb-lg-6 bg-gradient-primary text-white">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-8 text-center">
+                    <h1 class="display-3 mb-3">{$websiteName}</h1>
+                    <p class="lead">
+                        Pracovní portál pro advokáty, notáře, koncipienty a další profese z oblasti práva
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="pattern bottom"></div>
+    </section>
+
+    <div class="container mt--9 pb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8">
+                <div class="card bg-soft border border-soft">
+                    <div class="card-body px-lg-5 py-lg-5">
+                        <div class="text-center mb-4">
+                            Níže si prosím zvolte nové heslo
+                        </div>
+                        {include ../parts/flashes.latte}
+                        {form recovery}
+                            <div class="form-group">
+                                <div class="input-group input-group-merge input-group-alternative mb-3">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="ni ni-lock-circle-open"></i></span>
+                                    </div>
+                                    {input password, class => 'form-control'}
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="input-group input-group-merge input-group-alternative">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="ni ni-lock-circle-open"></i></span>
+                                    </div>
+                                    {input password_check, class => 'form-control'}
+                                </div>
+                            </div>
+                            {input token, value => $token}
+                            <div class="text-center">
+                                <button type="submit" n:name="submit" class="btn btn-primary animate-up-2"><i class="fa fa-sign-in-alt mr-2"></i> Nastavit</button>
+                            </div>
+                        {/form}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{/block}
