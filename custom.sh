@@ -4,8 +4,9 @@
 
 echo "" > /data/www/default/app/config/local.neon
 echo "parameters:" >> /data/www/default/app/config/local.neon
-echo "  siteKey: '$siteKey'" >> /data/www/default/app/config/local.neon
-echo "  secretKey: '$secretKey'" >> /data/www/default/app/config/local.neon
+echo "  recaptcha:" >> /data/www/default/app/config/local.neon
+echo "    siteKey: '$siteKey'" >> /data/www/default/app/config/local.neon
+echo "    secretKey: '$secretKey'" >> /data/www/default/app/config/local.neon
 echo "" >> /data/www/default/app/config/local.neon
 echo "database:" >> /data/www/default/app/config/local.neon
 echo "  dsn: 'mysql:host=$db_host;dbname=$db_name'" >> /data/www/default/app/config/local.neon
