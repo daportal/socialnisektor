@@ -35,7 +35,7 @@ abstract class BasePresenter extends Presenter
         $this->template->websiteEmail = $this->settings['websiteEmail'];
         $this->template->recaptchaSitekey = $this->context->getParameters()['recaptcha']['siteKey'];
 
-        if ($this->getUser()->getIdentity()->paid != 0 && $this->getUser()->getIdentity()->expiration <= new DateTime()) {
+        if ($this->getUser()->isLoggedIn() && $this->getUser()->getIdentity()->paid != 0 && $this->getUser()->getIdentity()->expiration <= new DateTime()) {
             $identity = $this->authenticator->updateUser($this->getUser()->getId(), ArrayHash::from(['paid' => 0]));
             $this->getUser()->getStorage()->setIdentity($identity);
         }

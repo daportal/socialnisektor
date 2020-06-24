@@ -85,6 +85,9 @@ final class Listings
         return $id;
     }
 
+    /**
+     * @param ArrayHash $values
+     */
     public function edit(ArrayHash $values) : void
     {
         $listing = $this->database->table('listings')->get($values->id);
