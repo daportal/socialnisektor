@@ -6,6 +6,7 @@ namespace App\Presenters;
 
 use App\Models\Authenticator;
 use App\Models\Listings;
+use App\Models\Mailer;
 use App\Models\Recaptcha;
 use App\Models\Settings;
 use Nette\Application\UI\Presenter;
@@ -26,6 +27,9 @@ abstract class BasePresenter extends Presenter
 
     /** @var Settings @inject */
     public $settings;
+
+    /** @var Mailer @inject */
+    public $mailer;
 
     public function beforeRender()
     {
@@ -57,6 +61,15 @@ abstract class BasePresenter extends Presenter
     {
         $result = $this->authenticator->checkNotificationsToken($this->getRequest()->getPost('token'));
         $this->sendJson(['status' => $result]);
+    }
+
+    public function handleResendVerify()
+    {
+        $token = $this->authenticator->createVerification($this->getUser()->getId());
+
+        $this->mailer->sendEmail($this->getUser()->getIdentity()->email, intval($this->settings['verificationEmail']), ['token' => $token]);
+
+        $this->redirect('this');
     }
 
 }

@@ -76,7 +76,7 @@ final class Listings
             if (!$this->user->getIdentity()->verified) {
                 $token = $this->authenticator->createVerification($this->user->getId());
 
-                $this->mailer->sendEmail($this->user->getIdentity()->email, $this->settings['verificationEmail'], ['token' => $token]);
+                $this->mailer->sendEmail($this->user->getIdentity()->email, intval($this->settings['verificationEmail']), ['token' => $token]);
             }
 
             throw new MissingPasswordException();

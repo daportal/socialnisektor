@@ -97,7 +97,7 @@
 
 		{if $user->isLoggedIn() && !$user->getIdentity()->verified}
 			<div class="alert alert-warning alert-main mb-0 position-absolute text-center font-weight-bold">
-				Váš email nebyl doposud ověřen, pokud tak neučiníte prostřednictví odkazu zaslaného na email, Vaše inzeráty nebudou aktivovány.
+				Váš email nebyl doposud ověřen, pokud tak neučiníte prostřednictví odkazu zaslaného na email, Vaše inzeráty nebudou aktivovány. <a n:href="resendVerify!" class="btn btn-outline-white btn-sm ml-2">Poslat ověřovací email znovu</a>
 			</div>
 		{/if}
 	</header>

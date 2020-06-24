@@ -90,6 +90,12 @@ final class Authenticator implements IAuthenticator
 
     public function createVerification(int $user_id) : string
     {
+        $exist = $this->database->table('users_verification')->where('user_id', $user_id)->fetch();
+
+        if ($exist) {
+            return $exist->token;
+        }
+
         $token = Random::generate(32);
 
         while ($this->database->table('users_verification')->where('token', $token)->fetch() !== null) {

@@ -86,6 +86,14 @@ final class SignPresenter extends BasePresenter
         $state = $this->authenticator->verify($id);
 
         $this->template->state = $state;
+
+        if ($this->getUser()->isLoggedIn()) {
+            $identity = $this->authenticator->updateUser($this->getUser()->getId(), ArrayHash::from([]));
+            $this->getUser()->getStorage()->setIdentity($identity);
+        }
+
+        $this->flashMessage('Váš email byl úspěšně ověřen.', 'success');
+        $this->redirect('Sign:dashboard');
     }
 
     public function renderPay(int $id)
@@ -376,7 +384,7 @@ final class SignPresenter extends BasePresenter
         $token = $this->authenticator->createRecovery($values->email);
 
         if ($token) {
-            $this->mailer->sendEmail($values->email, $this->settings['forgottenEmail'], [
+            $this->mailer->sendEmail($values->email, intval($this->settings['forgottenEmail']), [
                 'email' => $values->email,
                 'token' => $token
             ]);
