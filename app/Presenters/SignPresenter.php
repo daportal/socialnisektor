@@ -32,6 +32,21 @@ final class SignPresenter extends BasePresenter
         $this->template->invoices = $this->thePay->getInvoices($this->getUser()->getId());
     }
 
+    public function renderEdit($id)
+    {
+        if (!$this->getUser()->isLoggedIn()) {
+            $this->redirect('Sign:in');
+        }
+
+        $listing = $this->listings->get($id);
+
+        if ($this->getUser()->getId() != $listing->user_id) {
+            $this->redirect('Homepage:');
+        }
+
+        $this['create']->setDefaults($listing);
+    }
+
     public function renderDashboard()
     {
         if (!$this->getUser()->isLoggedIn()) {
@@ -107,7 +122,13 @@ final class SignPresenter extends BasePresenter
         }
 
         try {
-            $this->thePay->process($_REQUEST);
+            $result = $this->thePay->process($_REQUEST);
+
+            if ($result) {
+                $identity = $this->authenticator->updateUser($this->getUser()->getId(), ArrayHash::from([]));
+
+                $this->getUser()->getStorage()->setIdentity($identity);
+            }
 
             $this->flashMessage('Platba byla úspěšně provedena. Doklad o zaplacení naleznete ve svém profilu.', 'success');
         } catch (\TpInvalidSignatureException $ex) {
@@ -205,11 +226,6 @@ final class SignPresenter extends BasePresenter
             ->setRequired()
             ->addRule(Form::EQUAL, 'Bez udělení souhlasu s podmínkami používání a ochrany osobních údajů není možné formulář odeslat.', true);
 
-        $form->addUpload('image', 'Obrázek/logo společnosti')
-            ->setRequired(false)
-            ->addRule(Form::IMAGE, 'Obrázek musí být JPEG, PNG nebo GIF.')
-            ->addRule(Form::MAX_FILE_SIZE, 'Maximální velikost souboru je 32 MB.', 32 * 1024 * 1024);
-
         $form->addSubmit('submit');
 
         if ($this->getUser()->isLoggedIn()) {
@@ -231,7 +247,11 @@ final class SignPresenter extends BasePresenter
         }
 
         try {
-            $this->listings->create($values);
+            if ($this->getUser()->isLoggedIn() && is_numeric($values->id)) {
+                $this->listings->edit($values);
+            } else {
+                $this->listings->create($values);
+            }
         } catch (UniqueConstraintViolationException $ex) {
             $this->flashMessage('Tento email je již přiřazen k uživatelskému účtu, pro vytvoření nového inzerátu se prosím přihlašte.', 'danger');
             $this->redirect('this');

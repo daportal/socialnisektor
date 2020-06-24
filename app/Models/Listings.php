@@ -5,7 +5,7 @@ namespace App\Models;
 use Nette\Database\Context;
 use Nette\Database\SqlLiteral;
 use Nette\Database\Table\ActiveRow;
-use Nette\Database\Table\Selection;
+use Nette\InvalidArgumentException;
 use Nette\Security\User;
 use Nette\SmartObject;
 use Nette\Utils\ArrayHash;
@@ -85,6 +85,32 @@ final class Listings
         return $id;
     }
 
+    public function edit(ArrayHash $values) : void
+    {
+        $listing = $this->database->table('listings')->get($values->id);
+
+        if (!$listing || $this->user->getId() !== $listing->user_id) {
+            throw new InvalidArgumentException();
+        }
+
+        $listing->update([
+            'title' => $values->title,
+            'jobtitle' => $values->jobtitle,
+            'desc' => $values->desc,
+            'place' => $values->place,
+            'salary_from' => $values->salary_from,
+            'salary_to' => $values->salary_to,
+            'content' => $values->content
+        ]);
+    }
+
+    /**
+     * @param int $limit
+     * @param int $offset
+     * @param int|null $region
+     * @param string $order
+     * @return array
+     */
     public function getList(int $limit, int $offset, ?int $region, string $order = 'inserted DESC') : array
     {
         if ($region !== null) {
@@ -97,13 +123,19 @@ final class Listings
             ", new SqlLiteral($order), $limit, $offset)->fetchAll();        }
     }
 
+    /**
+     * @return array
+     */
     public function getTop() : array
     {
         return $this->database->query("
-            SELECT listings.*, users.company FROM listings JOIN users ON listings.user_id = users.id WHERE users.paid != 0 ORDER BY RAND() LIMIT 10
-        ")->fetchAll();
+            SELECT listings.*, users.company FROM listings JOIN users ON listings.user_id = users.id WHERE users.paid != 0 AND users.expiration >= ? ORDER BY RAND() LIMIT 10
+        ", new DateTime())->fetchAll();
     }
 
+    /**
+     * @return int
+     */
     public function getTotalCount() : int
     {
         return $this->database->query("
@@ -111,6 +143,9 @@ final class Listings
         ")->fetchField();
     }
 
+    /**
+     * @return array
+     */
     public function getUserListings() : array
     {
         $listings = $this->database->table('listings')->where('user_id', $this->user->getId())->order('inserted DESC');
@@ -146,6 +181,12 @@ final class Listings
         return $result;
     }
 
+    /**
+     * @param int $base
+     * @param float $coef
+     * @param int $minimum
+     * @return int
+     */
     private static function estimate(int $base, float $coef, int $minimum) : int
     {
         if ($base <= $minimum) {
@@ -155,12 +196,19 @@ final class Listings
         return round($base * $coef);
     }
 
+    /**
+     * @param int $id
+     * @return ActiveRow|null
+     */
     public function get(int $id) : ?ActiveRow
     {
         $this->addClick($id);
         return $this->database->table('listings')->get($id);
     }
 
+    /**
+     * @param int $listing_id
+     */
     public function addView(int $listing_id) : void
     {
         $exists = $this->database->table('listings_stats')->where([
@@ -180,6 +228,9 @@ final class Listings
         }
     }
 
+    /**
+     * @param int $listing_id
+     */
     public function addClick(int $listing_id) : void
     {
         $exists = $this->database->table('listings_stats')->where([
@@ -199,6 +250,9 @@ final class Listings
         }
     }
 
+    /**
+     * @param int $id
+     */
     public function delete(int $id) : void
     {
         $this->database->table('listings')->where([

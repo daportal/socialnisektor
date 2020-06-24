@@ -54,6 +54,13 @@ final class ThePay
         return $payment;
     }
 
+    /**
+     * @param array $payload
+     * @return bool
+     * @throws PaymentResultException
+     * @throws \TpInvalidSignatureException
+     * @throws \TpMissingParameterException
+     */
     public function process(array $payload) : bool
     {
         $stateCheck = new \TpReturnedPayment($this->config, $payload);
@@ -69,6 +76,14 @@ final class ThePay
                             'plan' => $stateCheck->getValue() == 999 ? 1 : 2,
                             'price' => $stateCheck->getValue(),
                             'payment_id' => $stateCheck->getPaymentId()
+                        ]);
+
+                        $expiration = new DateTime();
+                        $expiration->add(new \DateInterval('P1M'));
+
+                        $this->database->table('users')->get($stateCheck->getMerchantData())->update([
+                            'paid' => $stateCheck->getValue() == 999 ? 1 : 2,
+                            'expiration' => $expiration
                         ]);
                     } catch (UniqueConstraintViolationException $ex) {
 
@@ -88,13 +103,23 @@ final class ThePay
                     break;
             }
         }
+
+        return false;
     }
 
+    /**
+     * @param int $user_id
+     * @return array
+     */
     public function getInvoices(int $user_id) : array
     {
         return $this->database->table('invoices')->where('user_id', $user_id)->order('created DESC')->fetchAll();
     }
 
+    /**
+     * @param int $id
+     * @return ActiveRow|null
+     */
     public function getInvoice(int $id) : ?ActiveRow
     {
         return $this->database->table('invoices')->get($id);

@@ -9,6 +9,8 @@ use App\Models\Listings;
 use App\Models\Recaptcha;
 use App\Models\Settings;
 use Nette\Application\UI\Presenter;
+use Nette\Utils\ArrayHash;
+use Nette\Utils\DateTime;
 
 abstract class BasePresenter extends Presenter
 {
@@ -32,6 +34,11 @@ abstract class BasePresenter extends Presenter
         $this->template->websiteName = $this->settings['websiteName'];
         $this->template->websiteEmail = $this->settings['websiteEmail'];
         $this->template->recaptchaSitekey = $this->context->getParameters()['recaptcha']['siteKey'];
+
+        if ($this->getUser()->getIdentity()->paid != 0 && $this->getUser()->getIdentity()->expiration <= new DateTime()) {
+            $identity = $this->authenticator->updateUser($this->getUser()->getId(), ArrayHash::from(['paid' => 0]));
+            $this->getUser()->getStorage()->setIdentity($identity);
+        }
     }
 
     public function handleSaveToken()

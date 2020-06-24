@@ -34,7 +34,7 @@
                             </div>
 
                             <div class="col-6">
-                                <ul class="nav nav-pills nav-fill switcher mb-3" role="tablist">
+                                <ul class="nav nav-pills nav-fill switcher mb-3" role="tablist" n:if="$user->getIdentity()->paid == 0">
                                     <li class="nav-item">
                                         <a class="nav-link" href="#free{$item->id}" data-toggle="tab"><i class="far fa-stop-circle mr-1"></i> Nyní</a>
                                     </li>
@@ -46,8 +46,10 @@
                                     </li>
                                 </ul>
 
+                                <h5 n:if="$user->getIdentity()->paid != 0">Statistiky</h5>
+
                                 <div class="tab-content">
-                                    <div class="tab-pane" id="free{$item->id}" role="tabpanel">
+                                    <div class="tab-pane {if $user->getIdentity()->paid != 0}active{/if}" id="free{$item->id}" role="tabpanel">
                                         <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
                                             <tr>
                                                 <th><i class="fa fa-clock fa-fw mr-1"></i> Časové období</th>
@@ -76,7 +78,7 @@
                                             </tr>
                                         </table>
                                     </div>
-                                    <div class="tab-pane active" id="paid{$item->id}" role="tabpanel">
+                                    <div class="tab-pane {if $user->getIdentity()->paid == 0}active{/if}" id="paid{$item->id}" role="tabpanel">
                                         <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
                                             <tr>
                                                 <th><i class="fa fa-clock fa-fw mr-1"></i> Časové období</th>
@@ -141,7 +143,7 @@
 
                             <div class="col-2 align-self-center">
                                 <a n:href="Homepage:detail $item->title, $item->id" class="btn btn-outline-gray btn-block"><i class="fa fa-search mr-1"></i> Náhled</a>
-                                <a href="#" class="btn btn-outline-primary btn-block"><i class="fa fa-edit mr-1"></i> Upravit</a>
+                                <a n:href="Sign:edit $item->id" class="btn btn-outline-primary btn-block"><i class="fa fa-edit mr-1"></i> Upravit</a>
                                 <a n:href="delete! $item->id" class="btn btn-outline-secondary btn-block confirm"><i class="fa fa-trash mr-1"></i> Odstranit</a>
                             </div>
                         </div>

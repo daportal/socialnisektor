@@ -1,0 +1,179 @@
+{block title}Úprava inzerátu{/block}
+
+{block content}
+    <section class="section-header pb-8 pb-lg-8 mb-4 mb-lg-6 bg-gradient-primary text-white">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-8 text-center">
+                    <h1 class="display-3 mb-3">{$websiteName}</h1>
+                    <p class="lead">
+                        Pracovní portál pro advokáty, notáře, koncipienty a další profese z oblasti práva
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="pattern bottom"></div>
+    </section>
+
+    <div class="container mt--9 pb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-md-10 col-sm-12">
+                <div class="card bg-soft border border-light">
+                    <div class="card-body px-lg-5 py-lg-5">
+                        {include ../parts/flashes.latte}
+
+                        {form create}
+                            <div class="row" n:if="!$user->isLoggedIn()">
+                                <div class="col form-group">
+                                    {label email /}
+                                    <div class="input-group input-group-merge input-group-alternative">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="ni ni-email-83"></i></span>
+                                        </div>
+                                        {input email, class => 'form-control'}
+                                    </div>
+                                    <small class="form-text text-muted">Tento email bude uveden jako kontaktní v inzerátu, dále bude sloužit pro přihlášení do Vašeho uživatelského pro profilu pro správu Vašich inzerátů.</small>
+                                </div>
+                                <div class="col form-group">
+                                    {label phone /}
+                                    <div class="input-group input-group-merge input-group-alternative">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fa fa-phone"></i></span>
+                                        </div>
+                                        {input phone, class => 'form-control'}
+                                    </div>
+                                    <small class="form-text text-muted">Tento telefon bude uveden jako kontaktní v inzerátu.</small>
+                                </div>
+                            </div>
+                            <div class="form-group" n:if="!$user->isLoggedIn()">
+                                {label company /}
+                                <div class="input-group input-group-merge input-group-alternative">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fa fa-building"></i></span>
+                                    </div>
+                                    {input company, class => 'form-control'}
+                                </div>
+                                <small class="form-text text-muted">Název subjektu zaměstnavatele.</small>
+                            </div>
+                            <div class="row">
+                                <div class="col-7 form-group">
+                                    {label title /}
+                                    <div class="input-group input-group-merge input-group-alternative">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fa fa-font"></i></span>
+                                        </div>
+                                        {input title, class => 'form-control'}
+                                    </div>
+                                    <small class="form-text text-muted">Název inzerátu - pro zvětšení šance zaujetí potenciálního uchazeče zkuste být kretativní.</small>
+                                </div>
+                                <div class="col-5 form-group">
+                                    {label jobtitle /}
+                                    <div class="input-group input-group-merge input-group-alternative">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fa fa-briefcase"></i></span>
+                                        </div>
+                                        {input jobtitle, class => 'form-control'}
+                                    </div>
+                                    <small class="form-text text-muted">Název pracovní pozice, vyberte takový, který ji nejlépe charakterizuje.</small>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                {label desc /}
+                                <div class="input-group input-group-merge input-group-alternative">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fa fa-align-left"></i></span>
+                                    </div>
+                                    {input desc, class => 'form-control'}
+                                </div>
+                                <small class="form-text text-muted">Krátký popis inzerátu a pracovní nabídky. Zobrazuje se na úvodní stránce.</small>
+                            </div>
+                            <div class="row">
+                                <div class="col form-group">
+                                    {label salary_from /}
+                                    <div class="input-group input-group-merge input-group-alternative">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fa fa-money-check-alt"></i></span>
+                                        </div>
+                                        {input salary_from, class => 'form-control'}
+                                    </div>
+                                    <small class="form-text text-muted">Spodní hranice rozpětí mzdy.</small>
+                                </div>
+                                <div class="col form-group">
+                                    {label salary_to /}
+                                    <div class="input-group input-group-merge input-group-alternative">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fa fa-money-check-alt"></i></span>
+                                        </div>
+                                        {input salary_to, class => 'form-control'}
+                                    </div>
+                                    <small class="form-text text-muted">Horní hranice rozpětí mzdy.</small>
+                                </div>
+                                <div class="col form-group">
+                                    {label place /}
+                                    <div class="input-group input-group-merge input-group-alternative">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fa fa-map-marker-alt"></i></span>
+                                        </div>
+                                        {input place, class => 'form-control'}
+                                    </div>
+                                    <small class="form-text text-muted">Zadejte město nebo kraj.</small>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                {label content /}
+                                <div class="input-group input-group-merge input-group-alternative">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fa fa-align-left"></i></span>
+                                    </div>
+                                    {input content, class => 'form-control editor'}
+                                </div>
+                                <small class="form-text text-muted">Dlouhý popis inzerátu a pracovní nabídky. Zobrazuje se v detailu inzerátů.</small>
+                            </div>
+                            <div class="form-group form-check mt-3 text-center" n:if="!$user->isLoggedIn()">
+                                <input type="checkbox" class="form-check-input" n:name="terms">
+                                <label class="form-check-label form-check-sign-white" n:name="terms">Souhlasím s <a target="_blank" n:href="Homepage:terms">podmínkami používání</a> a <a target="_blank" n:href="Homepage:privacyPolicy">zásadami zpracování osobních údajů</a></label>
+                            </div>
+                            <p class="text-center mb-0"><button type="submit" class="btn btn-secondary"><i class="fa fa-save mr-2"></i> Uložit</button></p>
+                        {/form}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{/block}
+
+{block scripts}
+    <script src="https://www.google.com/recaptcha/api.js?render={$recaptchaSitekey}"></script>
+    <script>
+        $(function () {
+        });
+
+        $('#frm-create-email').on('change', function (e) {
+            var value = $(this).val();
+            var input = $(this);
+
+            $.get({link checkEmail!} + '&email=' + value, function (data) {
+                if (data.status) {
+                    $('#frm-create button[type="submit"]').addClass('disabled').prop('disabled', true);
+                    $('<div></div>').addClass('alert alert-danger font-weight-bold d-flex align-items-center justify-content-between').html('Tento email je již registrován, pokud chcete vložit další inzerát, prosím přihlašte se. <a class="btn btn-outline-white btn-sm" href="' + {link Sign:in} + '">Přihlášení</a>').insertAfter(input.parent().parent().parent());
+                } else {
+                    $('#frm-create button[type="submit"]').removeClass('disabled').prop('disabled', false);
+                    $('.alert-danger').remove();
+                }
+            });
+        });
+
+        $('#frm-create button[type="submit"]').on('click', function (e) {
+            e.preventDefault();
+
+            if (Nette.validateForm($('#frm-create')[0])) {
+                grecaptcha.ready(function () {
+                    grecaptcha.execute({$recaptchaSitekey}, { action: 'submit' }).then(function (token) {
+                        $('#frm-create input[name="token"]').val(token);
+                        $('#frm-create').submit();
+                    });
+                });
+            }
+        });
+    </script>
+{/block}
