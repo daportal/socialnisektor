@@ -69,15 +69,16 @@ final class Listings
             'content' => $values->content
         ])->getPrimary();
 
-        if (!$this->user->getIdentity()->verified) {
-            $token = $this->authenticator->createVerification($this->user->getId());
-
-            $this->mailer->sendEmail($this->user->getIdentity()->email, $this->settings['verificationEmail'], ['token' => $token]);
-        }
-
         if (!$this->user->isLoggedIn()) {
             $this->user->login($values->email, $password);
             $this->user->setExpiration('14 days');
+
+            if (!$this->user->getIdentity()->verified) {
+                $token = $this->authenticator->createVerification($this->user->getId());
+
+                $this->mailer->sendEmail($this->user->getIdentity()->email, $this->settings['verificationEmail'], ['token' => $token]);
+            }
+
             throw new MissingPasswordException();
         }
 
