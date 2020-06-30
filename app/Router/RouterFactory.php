@@ -18,6 +18,7 @@ final class RouterFactory
 
 		$router->addRoute('/pricing', 'Homepage:pricing');
         $router->addRoute('/terms', 'Homepage:terms');
+        $router->addRoute('/cookies', 'Homepage:cookies');
         $router->addRoute('/privacy-policy', 'Homepage:privacyPolicy');
         $router->addRoute('/detail/<slug>/<id>', [
             'presenter' => 'Homepage',

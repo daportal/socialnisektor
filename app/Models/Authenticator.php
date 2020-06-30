@@ -88,6 +88,10 @@ final class Authenticator implements IAuthenticator
         $this->database->table('users')->get($id)->update(['password' => $this->passwords->hash($password)]);
     }
 
+    /**
+     * @param int $user_id
+     * @return string
+     */
     public function createVerification(int $user_id) : string
     {
         $exist = $this->database->table('users_verification')->where('user_id', $user_id)->fetch();
@@ -111,6 +115,10 @@ final class Authenticator implements IAuthenticator
         return $token;
     }
 
+    /**
+     * @param string $token
+     * @return bool
+     */
     public function verify(string $token) : bool
     {
         $verification = $this->database->table('users_verification')->where('token', $token)->fetch();
@@ -123,6 +131,11 @@ final class Authenticator implements IAuthenticator
         return false;
     }
 
+    /**
+     * @param int $id
+     * @param ArrayHash $values
+     * @return Identity
+     */
     public function updateUser(int $id, ArrayHash $values) : Identity
     {
         foreach ($values as $key => $value) {
@@ -140,11 +153,19 @@ final class Authenticator implements IAuthenticator
         return new Identity($row->id, 0, $identity);
     }
 
+    /**
+     * @param string $email
+     * @return bool
+     */
     public function checkEmail(string $email) : bool
     {
         return $this->database->table('users')->where('email', $email)->fetch() ? true : false;
     }
 
+    /**
+     * @param string $token
+     * @param int|null $district
+     */
     public function saveNotificationsToken(string $token, ?int $district) : void
     {
         $this->database->table('notifications')->insert([
@@ -153,16 +174,27 @@ final class Authenticator implements IAuthenticator
         ]);
     }
 
+    /**
+     * @param string $token
+     */
     public function deleteNotificationsToken(string $token) : void
     {
         $this->database->table('notifications')->where('token', $token)->delete();
     }
 
+    /**
+     * @param string $token
+     * @return bool
+     */
     public function checkNotificationsToken(string $token) : bool
     {
         return $this->database->table('notifications')->where('token', $token)->fetch() ? true : false;
     }
 
+    /**
+     * @param string $email
+     * @return string|null
+     */
     public function createRecovery(string $email) : ?string
     {
         $user = $this->database->table('users')->where('email', strtolower($email))->fetch();
@@ -185,6 +217,10 @@ final class Authenticator implements IAuthenticator
         return null;
     }
 
+    /**
+     * @param string $token
+     * @return ActiveRow|null
+     */
     public function verifyRecovery(string $token) : ?ActiveRow
     {
         return $this->database->table('users_recovery')->where('token', $token)->fetch();
