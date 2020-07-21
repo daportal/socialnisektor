@@ -30,7 +30,6 @@ final class HomepagePresenter extends BasePresenter
                 break;
         }
 
-        $this->template->top = $this->listings->getTop();
         $this->template->listings = $listings = $this->listings->getList($paginator->getLength(), $paginator->getOffset(), $region, $orderBy);
         $this->template->paginator = $paginator;
         $this->template->regions = Listings::REGIONS;

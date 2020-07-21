@@ -118,12 +118,17 @@ final class Listings
     {
         if ($region !== null) {
             return $this->database->query("
-                SELECT listings.* FROM listings JOIN users ON listings.user_id = users.id WHERE users.verified = 1 AND place = ? ORDER BY ? LIMIT ? OFFSET ?
+                SELECT listings.*, users.expiration, users.paid, users.company FROM listings JOIN users ON listings.user_id = users.id 
+                WHERE users.verified = 1 AND place = ? 
+                ORDER BY users.expiration DESC, ? LIMIT ? OFFSET ?
             ", self::REGIONS[$region], new SqlLiteral($order), $limit, $offset)->fetchAll();
         } else {
             return $this->database->query("
-                SELECT listings.* FROM listings JOIN users ON listings.user_id = users.id WHERE users.verified = 1 ORDER BY ? LIMIT ? OFFSET ?
-            ", new SqlLiteral($order), $limit, $offset)->fetchAll();        }
+                SELECT listings.*, users.expiration, users.paid, users.company FROM listings JOIN users ON listings.user_id = users.id 
+                WHERE users.verified = 1 
+                ORDER BY users.expiration DESC, ? LIMIT ? OFFSET ?
+            ", new SqlLiteral($order), $limit, $offset)->fetchAll();
+        }
     }
 
     /**
@@ -132,7 +137,9 @@ final class Listings
     public function getTop() : array
     {
         return $this->database->query("
-            SELECT listings.*, users.company FROM listings JOIN users ON listings.user_id = users.id WHERE users.paid != 0 AND users.expiration >= ? ORDER BY RAND() LIMIT 10
+            SELECT listings.*, users.company FROM listings JOIN users ON listings.user_id = users.id 
+            WHERE users.paid != 0 AND users.expiration >= ? 
+            ORDER BY users.expiration DESC
         ", new DateTime())->fetchAll();
     }
 
