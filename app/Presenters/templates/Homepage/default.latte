@@ -53,7 +53,7 @@
 
         <div class="row justify-content-center">
             {foreach $listings as $item}
-                {if $item->paid == 1 && $item->expiration >= new DateTime()}
+                {if $item->paid !== 0 && $item->expiration >= new DateTime()}
                     <div class="col-12">
                         <div class="card shadow-pixel bg-white border-light animate-up-3 text-gray mb-3">
                             <div class="card-body py-0 px-3">

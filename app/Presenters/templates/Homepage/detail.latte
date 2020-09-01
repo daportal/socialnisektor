@@ -46,7 +46,7 @@
                             <strong>Kontaktní údaje:</strong><br>
                             <i class="fa fa-envelope mr-1"></i> <a href="#" data-to="{$listing->user->email}" data-subject="{$listing->title}" class="reply-btn">{$listing->user->email}</a>
                         </div>
-                        {if $listing->user->paid != 0}
+                        {if $listing->user->paid !== 0}
                             <div class="col-md-12">
                                 <hr class="w-100">
 

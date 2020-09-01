@@ -8,6 +8,9 @@
                     <h1 class="display-3 mb-3">Moje inzeráty</h1>
                     <p class="lead px-5">
                         Správa vložených inzerátů
+                        {if $user->getIdentity()->paid !== 0 && $user->getIdentity()->expiration >= new Nette\Utils\DateTime()}
+                            <br><span class="badge badge-warning">{if $user->getIdentity()->paid == 1}Promování inzerátů{else}Prémiové služby{/if} aktivní do: {$user->getIdentity()->expiration|date:'d.m.Y'}</span>
+                        {/if}
                     </p>
                 </div>
             </div>
@@ -55,7 +58,7 @@
                                     </li>
                                 </ul>
 
-                                <h5 n:if="$user->getIdentity()->paid != 0">Statistiky</h5>
+                                <h5 n:if="$user->getIdentity()->paid != 0 && $user->getIdentity()->expiration >= new Nette\Utils\DateTime()">Statistiky</h5>
 
                                 <div class="tab-content">
                                     <div class="tab-pane {if $user->getIdentity()->paid != 0}active{/if}" id="free{$item->id}" role="tabpanel">
