@@ -120,7 +120,7 @@ final class SignPresenter extends BasePresenter
                 $price = 999;
                 break;
             case 2:
-                $price = 9999;
+                $price = 4999;
                 break;
             default:
                 $this->error('Nesprávná hodnota balíčku', IResponse::S400_BAD_REQUEST);
