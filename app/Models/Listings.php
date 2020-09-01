@@ -32,7 +32,7 @@ final class Listings
     /** @var Settings */
     private $settings;
 
-    const REGIONS = ["Hlavní město Praha", "Karlovarský kraj", "Ústecký kraj", "Liberecký kraj", "Plzeňský kraj", "Středočeský kraj", "Jihočeský kraj", "Královehradecký kraj", "Pardubický kraj", "kraj Vysočina", "Moravskoslezský kraj", "Olomoucký kraj", "Jihomoravský kraj", "Zlínský kraj"];
+    const REGIONS = [0 => "Hlavní město Praha", "Karlovarský kraj", "Ústecký kraj", "Liberecký kraj", "Plzeňský kraj", "Středočeský kraj", "Jihočeský kraj", "Královehradecký kraj", "Pardubický kraj", "kraj Vysočina", "Moravskoslezský kraj", "Olomoucký kraj", "Jihomoravský kraj", "Zlínský kraj"];
 
     public function __construct(Context $database, Authenticator $authenticator, User $user, Mailer $mailer, Settings $settings)
     {
@@ -55,7 +55,7 @@ final class Listings
             $user_id = $this->user->getId();
         } else {
             $password = Random::generate();
-            $user_id = $this->authenticator->createUser($values->email, $password, $values->company, $values->phone);
+            $user_id = $this->authenticator->createUser($values->email, $password, $values->company);
         }
 
         $id = $this->database->table('listings')->insert([

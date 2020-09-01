@@ -112,9 +112,16 @@
       font-size: 14px;
 
       &.active {
-        background: $primary;
+        background: $secondary;
+        border-color: $secondary;
         color: white;
       }
     }
+  }
+}
+
+.text-hover-primary {
+  &:hover {
+    color: $primary !important;
   }
 }

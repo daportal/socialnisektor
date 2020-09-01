@@ -9,6 +9,9 @@
                     <p class="lead px-5">
                         {$listing->jobtitle}<br>
                         {$listing->user->company}
+                        {if $listing->user->paid == 1 && $listing->user->expiration >= new DateTime()}
+                        <br><span class="badge badge-warning badge-md text-uppercase">Premium</span>
+                        {/if}
                     </p>
                 </div>
             </div>
@@ -17,7 +20,13 @@
 
     <section class="section section-lg bg-white line-bottom-light py-5">
         <div class="container">
-            <div class="row justify-content-center">
+            <div class="row justify-content-center align-items-center">
+                <div class="col text-center">
+                    <a class="text-muted text-hover-primary" n:ifset="$prev" n:href="Homepage:detail $prev->title, $prev->id">
+                        <i class="fal fa-angle-left fa-4x"></i><br>
+                        <small>Předchozí<br>inzerát</small>
+                    </a>
+                </div>
                 <div class="col-md-8">
                     <div class="row">
                         <div class="col-12 mb-3">
@@ -35,8 +44,7 @@
                         </div>
                         <div class="col-md-6">
                             <strong>Kontaktní údaje:</strong><br>
-                            <i class="fa fa-envelope mr-1"></i> <a href="#" data-to="{$listing->user->email}" data-subject="{$listing->title}" class="reply-btn">{$listing->user->email}</a><br>
-                            <i class="fa fa-phone mr-1"></i> {$listing->user->phone}
+                            <i class="fa fa-envelope mr-1"></i> <a href="#" data-to="{$listing->user->email}" data-subject="{$listing->title}" class="reply-btn">{$listing->user->email}</a>
                         </div>
                         {if $listing->user->paid != 0}
                             <div class="col-md-12">
@@ -44,7 +52,7 @@
 
                                 <div class="row align-items-center">
                                     <div class="col-md-4">
-                                        <img class="rounded img-fluid" src="{$basePath}/img/logos/{$listing->user_id}.png" alt="{$listing->user->company}">
+                                        <img class="rounded img-fluid" src="{if @file($presenter->cdn->getAsset('logos/' . $listing->user_id . '.png'))}{asset 'logos/' . $listing->user_id}{else}/img/brand/dark{/if}.png" alt="{$listing->user->company}">
                                     </div>
                                     <div class="col-md-8">
                                         <h4>{$listing->user->company}</h4>
@@ -58,6 +66,12 @@
                             </div>
                         {/if}
                     </div>
+                </div>
+                <div class="col text-center">
+                    <a class="text-muted text-hover-primary" n:ifset="$next" n:href="Homepage:detail $next->title, $next->id">
+                        <i class="fal fa-angle-right fa-4x"></i><br>
+                        <small>Další<br>inzerát</small>
+                    </a>
                 </div>
             </div>
         </div>

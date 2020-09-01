@@ -186,52 +186,48 @@ final class SignPresenter extends BasePresenter
 
         $form->addEmail('email', 'Email')
             ->setHtmlAttribute('placeholder', 'email@priklad.cz')
-            ->setRequired()
+            ->setRequired('Musíte zadat platnou emailovou adresu.')
             ->addRule(Form::EMAIL, 'Musíte zadat platnou emailovou adresu.');
-
-        $form->addText('phone', 'Telefon')
-            ->setHtmlAttribute('placeholder', '+420 777 888 999')
-            ->setRequired();
 
         $form->addText('title', 'Titulek inzerátu')
             ->setHtmlAttribute('placeholder', 'Hledáme posilu do přátelského kolektivu renomované AK')
-            ->setRequired()
+            ->setRequired('Musíte zadat titulek inzerátu.')
             ->addRule(Form::MAX_LENGTH, 'Maximální délka popisku je %d znaků.', 140);
 
         $form->addText('company', 'Společnost')
             ->setHtmlAttribute('placeholder', 'Firma s.r.o.')
-            ->setRequired()
+            ->setRequired('Musíte zadat název společnosti/organizace.')
             ->addRule(Form::MAX_LENGTH, 'Maximální délka popisku je %d znaků.', 250);
 
         $form->addText('jobtitle', 'Název pozice')
             ->setHtmlAttribute('placeholder', 'Advokátní koncipient')
-            ->setRequired()
+            ->setRequired('Musíte zadat název pozice.')
             ->addRule(Form::MAX_LENGTH, 'Maximální délka názvu pozice je %d znaků.', 80);
 
         $form->addTextArea('desc', 'Úvodní popisek', 10, 5)
-            ->setRequired()
+            ->setRequired('Musíte zadat popisek.')
             ->addRule(Form::MAX_LENGTH, 'Maximální délka úvodního popisku je %d znaků.', 350);
 
         $form->addSelect('place', 'Místo výkonu práce')
             ->setItems(Listings::REGIONS, false)
             ->setHtmlAttribute('placeholder', 'Praha')
-            ->setRequired()
+            ->setRequired('Musíte uvést místo výkonu práce.')
             ->addRule(Form::MAX_LENGTH, 'Maximální délka místa výkonu práce je %d znaků.', 160);
 
         $form->addText('salary_from', 'Mzda od (Kč)')
             ->setHtmlAttribute('placeholder', '30000')
-            ->setRequired()
+            ->setRequired('Mzdové rozpětí je povinné.')
             ->addRule(Form::INTEGER, 'Mzdové rozpětí musí být celé číslo.');
 
         $form->addText('salary_to', 'Mzda do (Kč)')
             ->setHtmlAttribute('placeholder', '60000')
-            ->setRequired()
+            ->setRequired('Mzdové rozpětí je povinné.')
             ->addRule(Form::INTEGER, 'Mzdové rozpětí musí být celé číslo.');
 
         $form->addTextArea('content', 'Popis', 10, 10);
 
         $form->addCheckbox('terms')
-            ->setRequired()
+            ->setRequired('Musíte souhlasit s podmínkami služby.')
             ->addRule(Form::EQUAL, 'Bez udělení souhlasu s podmínkami používání a ochrany osobních údajů není možné formulář odeslat.', true);
 
         $form->addSubmit('submit');
@@ -295,7 +291,7 @@ final class SignPresenter extends BasePresenter
     {
         $this->authenticator->changePassword($this->getUser()->getId(), $values->password);
 
-        $this->redirect('Sign:profile');
+        $this->redirect('Sign:dashboard');
     }
 
     protected function createComponentInfo() : Form
@@ -304,12 +300,8 @@ final class SignPresenter extends BasePresenter
 
         $form->addText('company', 'Název společnosti')
             ->setHtmlAttribute('placeholder', 'Firma s.r.o.')
-            ->setRequired()
+            ->setRequired('Název společnosti je povinný.')
             ->addRule(Form::MAX_LENGTH, 'Maximální délka popisku je %d znaků.', 250);
-
-        $form->addText('phone', 'Telefon')
-            ->setHtmlAttribute('placeholder', '+420 777 888 999')
-            ->setRequired();
 
         $form->addText('ic', 'IČ')
             ->setHtmlAttribute('placeholder', '11223344')
@@ -350,9 +342,11 @@ final class SignPresenter extends BasePresenter
     public function infoSubmitted(Form $form, ArrayHash $values) : void
     {
         if ($values->image->isOk() && $values->image->isImage()) {
+            /** @var Image $image */
             $image = $values->image->toImage();
             $image->resize(400, null, Image::FIT);
-            $image->save('img/logos/' . $this->getUser()->getId() . '.png');
+
+            $this->cdn->upload('logos/' . $this->getUser()->getId() . '.png', $image->toString(Image::PNG), 'image/png');
         }
 
         unset($values->image);
@@ -360,7 +354,7 @@ final class SignPresenter extends BasePresenter
 
         $this->getUser()->getStorage()->setIdentity($identity);
 
-        $this->flashMessage('Uloženo', 'info');
+        $this->flashMessage('Uloženo', 'success');
         $this->redirect('this');
     }
 

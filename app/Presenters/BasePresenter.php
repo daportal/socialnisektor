@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Presenters;
 
 use App\Models\Authenticator;
+use App\Models\Cdn;
 use App\Models\Listings;
 use App\Models\Mailer;
 use App\Models\Recaptcha;
@@ -31,6 +32,9 @@ abstract class BasePresenter extends Presenter
     /** @var Mailer @inject */
     public $mailer;
 
+    /** @var Cdn @inject */
+    public $cdn;
+
     public function beforeRender()
     {
         parent::beforeRender();
@@ -38,6 +42,9 @@ abstract class BasePresenter extends Presenter
         $this->template->websiteName = $this->settings['websiteName'];
         $this->template->websiteEmail = $this->settings['websiteEmail'];
         $this->template->recaptchaSitekey = $this->context->getParameters()['recaptcha']['siteKey'];
+
+        $latte = $this->template->getLatte();
+        $this->cdn->injectMacros($latte);
 
         if ($this->getUser()->isLoggedIn() && $this->getUser()->getIdentity()->paid != 0 && $this->getUser()->getIdentity()->expiration <= new DateTime()) {
             $identity = $this->authenticator->updateUser($this->getUser()->getId(), ArrayHash::from(['paid' => 0]));

@@ -21,7 +21,8 @@
 		"latte/latte": "^2.5",
 		"tracy/tracy": "^2.6",
 		"guzzlehttp/guzzle": "~6.0",
-		"wildbit/postmark-php": "^2.11"
+		"wildbit/postmark-php": "^2.11",
+		"aws/aws-sdk-php": "^3.151"
 	},
 	"require-dev": {
 		"nette/tester": "^2.0"

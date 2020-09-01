@@ -13,6 +13,11 @@
             </div>
         </div>
     </section>
+    {if $user->isLoggedIn() && !$user->getIdentity()->verified}
+        <div class="alert alert-warning alert-main mb-0 text-center font-weight-bold">
+            Váš email nebyl doposud ověřen, pokud tak neučiníte prostřednictví odkazu zaslaného na email, Vaše inzeráty nebudou aktivovány. <a n:href="resendVerify!" class="btn btn-outline-white btn-sm ml-2">Poslat ověřovací email znovu</a>
+        </div>
+    {/if}
 
     <section class="section section-lg bg-white line-bottom-light py-5">
         <div class="container">
@@ -31,26 +36,16 @@
                                             {label company /}
                                             <div class="input-group input-group-merge input-group-alternative">
                                                 <div class="input-group-prepend">
-                                                    <span class="input-group-text"><i class="fa fa-building"></i></span>
+                                                    <span class="input-group-text"><i class="fal fa-building"></i></span>
                                                 </div>
                                                 {input company, class => 'form-control'}
                                             </div>
                                         </div>
                                         <div class="form-group">
-                                            {label phone /}
-                                            <div class="input-group input-group-merge input-group-alternative">
-                                                <div class="input-group-prepend">
-                                                    <span class="input-group-text"><i class="fa fa-phone"></i></span>
-                                                </div>
-                                                {input phone, class => 'form-control'}
-                                            </div>
-                                            <small class="form-text text-muted">Tento telefon bude uveden jako kontaktní v inzerátu.</small>
-                                        </div>
-                                        <div class="form-group">
                                             {label ic /}
                                             <div class="input-group input-group-merge input-group-alternative">
                                                 <div class="input-group-prepend">
-                                                    <span class="input-group-text"><i class="fa fa-id-card"></i></span>
+                                                    <span class="input-group-text"><i class="fal fa-id-card"></i></span>
                                                 </div>
                                                 {input ic, class => 'form-control'}
                                             </div>
@@ -59,7 +54,7 @@
                                             {label street /}
                                             <div class="input-group input-group-merge input-group-alternative">
                                                 <div class="input-group-prepend">
-                                                    <span class="input-group-text"><i class="fa fa-map-marked-alt"></i></span>
+                                                    <span class="input-group-text"><i class="fal fa-map-marked-alt"></i></span>
                                                 </div>
                                                 {input street, class => 'form-control'}
                                             </div>
@@ -69,7 +64,7 @@
                                                 {label city /}
                                                 <div class="input-group input-group-merge input-group-alternative">
                                                     <div class="input-group-prepend">
-                                                        <span class="input-group-text"><i class="fa fa-map-marked-alt"></i></span>
+                                                        <span class="input-group-text"><i class="fal fa-map-marked-alt"></i></span>
                                                     </div>
                                                     {input city, class => 'form-control'}
                                                 </div>
@@ -78,52 +73,57 @@
                                                 {label zip /}
                                                 <div class="input-group input-group-merge input-group-alternative">
                                                     <div class="input-group-prepend">
-                                                        <span class="input-group-text"><i class="fa fa-mail-bulk"></i></span>
+                                                        <span class="input-group-text"><i class="fal fa-mail-bulk"></i></span>
                                                     </div>
                                                     {input zip, class => 'form-control'}
                                                 </div>
                                             </div>
                                         </div>
+                                        <div class="row">
+                                            <div class="col form-group">
+                                                <i n:if="$user->getIdentity()->paid == 0" class="fa fa-lock text-warning mr-2" data-toggle="tooltip" title="Tato položka se zobrazuje pouze u placených plánů. Pro více informací, klikněte."></i> {label web /}
+                                                <div class="input-group input-group-merge input-group-alternative">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text"><i class="fal fa-globe"></i></span>
+                                                    </div>
+                                                    {input web, class => 'form-control'}
+                                                </div>
+                                            </div>
+                                            <div class="col form-group">
+                                                <i n:if="$user->getIdentity()->paid == 0" class="fa fa-lock text-warning mr-2" data-toggle="tooltip" title="Tato položka se zobrazuje pouze u placených plánů. Pro více informací, klikněte."></i> {label linkedin /}
+                                                <div class="input-group input-group-merge input-group-alternative">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text"><i class="fab fa-linkedin"></i></span>
+                                                    </div>
+                                                    {input linkedin, class => 'form-control'}
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="col-md-5">
+                                        {if @file($presenter->cdn->getAsset('logos/' . $user->getId() . '.png'))}
+                                            <img class="img-fluid" src="{asset 'logos/' . $user->getId() . '.png'}">
+                                        {/if}
                                         <div class="form-group">
-                                            <i n:if="$user->getIdentity()->paid == 0" class="fa fa-lock text-warning mr-2" data-toggle="tooltip" title="Tato položka se zobrazuje pouze u placených plánů. Pro více informací, klikněte."></i> {label image /}
+                                            <i n:if="$user->getIdentity()->paid == 0" class="fal fa-lock text-warning mr-2" data-toggle="tooltip" title="Tato položka se zobrazuje pouze u placených plánů. Pro více informací, klikněte."></i> {label image /}
                                             <div class="custom-file">
                                                 <input type="file" class="custom-file-input" n:name="image">
                                                 <label class="custom-file-label" n:name="image">Vyberte obrázek</label>
                                             </div>
                                         </div>
                                         <div class="form-group">
-                                            <i n:if="$user->getIdentity()->paid == 0" class="fa fa-lock text-warning mr-2" data-toggle="tooltip" title="Tato položka se zobrazuje pouze u placených plánů. Pro více informací, klikněte."></i> {label desc /}
+                                            <i n:if="$user->getIdentity()->paid == 0" class="fal fa-lock text-warning mr-2" data-toggle="tooltip" title="Tato položka se zobrazuje pouze u placených plánů. Pro více informací, klikněte."></i> {label desc /}
                                             <div class="input-group input-group-merge input-group-alternative">
                                                 <div class="input-group-prepend">
-                                                    <span class="input-group-text"><i class="fa fa-align-left"></i></span>
+                                                    <span class="input-group-text"><i class="fal fa-align-left"></i></span>
                                                 </div>
                                                 {input desc, class => 'form-control'}
-                                            </div>
-                                        </div>
-                                        <div class="form-group">
-                                            <i n:if="$user->getIdentity()->paid == 0" class="fa fa-lock text-warning mr-2" data-toggle="tooltip" title="Tato položka se zobrazuje pouze u placených plánů. Pro více informací, klikněte."></i> {label web /}
-                                            <div class="input-group input-group-merge input-group-alternative">
-                                                <div class="input-group-prepend">
-                                                    <span class="input-group-text"><i class="fa fa-globe"></i></span>
-                                                </div>
-                                                {input web, class => 'form-control'}
-                                            </div>
-                                        </div>
-                                        <div class="form-group">
-                                            <i n:if="$user->getIdentity()->paid == 0" class="fa fa-lock text-warning mr-2" data-toggle="tooltip" title="Tato položka se zobrazuje pouze u placených plánů. Pro více informací, klikněte."></i> {label linkedin /}
-                                            <div class="input-group input-group-merge input-group-alternative">
-                                                <div class="input-group-prepend">
-                                                    <span class="input-group-text"><i class="fab fa-linkedin"></i></span>
-                                                </div>
-                                                {input linkedin, class => 'form-control'}
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="text-center">
-                                    <button type="submit" n:name="save" class="btn btn-primary animate-up-2"><i class="fa fa-save mr-2"></i> Uložit</button>
+                                    <button type="submit" n:name="save" class="btn btn-primary animate-up-2"><i class="fal fa-save mr-2"></i> Uložit</button>
                                 </div>
                             {/form}
                         </div>
@@ -139,7 +139,7 @@
                                     {label password /}
                                     <div class="input-group input-group-merge input-group-alternative mb-3">
                                         <div class="input-group-prepend">
-                                            <span class="input-group-text"><i class="fa fa-lock mr-2"></i></span>
+                                            <span class="input-group-text"><i class="fal fa-lock mr-2"></i></span>
                                         </div>
                                         {input password, class => 'form-control'}
                                     </div>
@@ -148,19 +148,19 @@
                                     {label password_check /}
                                     <div class="input-group input-group-merge input-group-alternative">
                                         <div class="input-group-prepend">
-                                            <span class="input-group-text"><i class="fa fa-lock mr-2"></i></span>
+                                            <span class="input-group-text"><i class="fal fa-lock mr-2"></i></span>
                                         </div>
                                         {input password_check, class => 'form-control'}
                                     </div>
                                 </div>
                                 <div class="text-center">
-                                    <button type="submit" n:name="submit" class="btn btn-primary animate-up-2"><i class="fa fa-save mr-2"></i> Uložit</button>
+                                    <button type="submit" n:name="submit" class="btn btn-primary animate-up-2"><i class="fal fa-save mr-2"></i> Uložit</button>
                                 </div>
                             {/form}
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6">
+                <div n:if="!empty($invoices)" class="col-md-6">
                     <div class="card bg-soft border-light px-3 pt-3 pb-0 mb-4">
                         <div class="card-body p-0">
                             <h5>Faktury</h5>
@@ -171,7 +171,7 @@
                         <div class="list-group list-group-flush">
                             {foreach $invoices as $invoice}
                                 <a n:href="Sign:invoice $invoice->id" class="list-group-item list-group-item-action">
-                                    <i class="fa fa-file-invoice mr-2"></i> Faktura #{$invoice->id|padLeft:6:0} - {$invoice->created|date:'d. m. Y'}
+                                    <i class="fal fa-file-invoice mr-2"></i> Faktura #{$invoice->id|padLeft:6:0} - {$invoice->created|date:'d. m. Y'}
                                 </a>
                             {/foreach}
                         </div>

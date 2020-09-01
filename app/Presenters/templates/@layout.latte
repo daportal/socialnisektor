@@ -13,7 +13,7 @@
 	<meta name="msapplication-TileColor" content="#da532c">
 	<meta name="theme-color" content="#ffffff">
 
-	<link type="text/css" href="{$basePath}/css/@fortawesome/fontawesome-free/css/all.min.css" rel="stylesheet">
+	<link type="text/css" href="{$basePath}/css/font-awesome.all.min.css" rel="stylesheet">
 	<link type="text/css" href="{$basePath}/css/nucleo/css/nucleo.css" rel="stylesheet">
 	<link type="text/css" href="{$basePath}/css/prismjs/themes/prism.css" rel="stylesheet">
 	<link type="text/css" href="{$basePath}/css/styles.css" rel="stylesheet">
@@ -50,43 +50,43 @@
 
 						{if $user->isLoggedIn()}
 							<a n:href="Sign:dashboard" class="btn btn-md btn-docs btn-outline-primary animate-up-2 mr-3 mt-2 mb-3 btn-block d-md-none">
-								<i class="fa fa-list-alt mr-2"></i> Moje inzeráty
+								<i class="fal fa-list-alt mr-2"></i> Moje inzeráty
 							</a>
 							<a n:href="Sign:profile" class="btn btn-md btn-docs btn-outline-primary animate-up-2 mr-3 mb-3 btn-block d-md-none">
-								<i class="fa fa-user mr-2"></i> Můj profil
+								<i class="fal fa-user mr-2"></i> Můj profil
 							</a>
 							<a n:href="Sign:out" class="btn btn-md btn-docs btn-outline-primary animate-up-2 btn-block d-md-none">
-								<i class="fas fa-sign-out-alt mr-2"></i> Odhlásit
+								<i class="fal fa-sign-out-alt mr-2"></i> Odhlásit
 							</a>
 						{else}
 							<a n:href="Sign:in" class="btn btn-md btn-docs btn-outline-primary animate-up-2 mr-3 mt-2 mb-3 btn-block d-md-none">
-								<i class="fas fa-sign-in-alt mr-2"></i> Přihlásit
+								<i class="fal fa-sign-in-alt mr-2"></i> Přihlásit
 							</a>
 							<a n:href="Sign:create" class="btn btn-md btn-secondary animate-up-2 btn-block d-md-none">
-								<i class="fas fa-plus mr-2"></i> Vložit inzerát
+								<i class="fal fa-plus mr-2"></i> Vložit inzerát
 								<span class="badge badge-white ml-1 text-uppercase">zdarma</span>
 							</a>
 						{/if}
 					</ul>
 				</div>
 				<div class="d-none d-lg-block" n:if="!$user->isLoggedIn()">
-					<a n:href="Sign:in" class="btn btn-md btn-docs btn-outline-white animate-up-2 mr-3">
-						<i class="fas fa-sign-in-alt mr-2"></i> Přihlásit
+					<a n:href="Sign:in" class="btn btn-md btn-docs btn-link text-white animate-up-2 mr-3">
+						<i class="fal fa-sign-in-alt mr-2"></i> Přihlásit
 					</a>
 					<a n:href="Sign:create" class="btn btn-md btn-secondary animate-up-2">
-						<i class="fas fa-plus mr-2"></i> Vložit inzerát
+						<i class="fal fa-plus mr-2"></i> Vložit inzerát
 						<span class="badge badge-white ml-1 text-uppercase">zdarma</span>
 					</a>
 				</div>
 				<div class="d-none d-lg-block" n:if="$user->isLoggedIn()">
 					<a n:href="Sign:dashboard" class="btn btn-md btn-docs btn-outline-white animate-up-2 mr-3">
-						<i class="fa fa-list-alt mr-2"></i> Moje inzeráty
+						<i class="fal fa-list-alt mr-2"></i> Moje inzeráty
 					</a>
 					<a n:href="Sign:profile" class="btn btn-md btn-docs btn-outline-white animate-up-2 mr-3">
-						<i class="fa fa-user mr-2"></i> Můj profil
+						<i class="fal fa-user mr-2"></i> Můj profil
 					</a>
 					<a n:href="Sign:out" class="btn btn-md btn-docs btn-outline-white animate-up-2">
-						<i class="fas fa-sign-out-alt mr-2"></i> Odhlásit
+						<i class="fal fa-sign-out-alt mr-2"></i> Odhlásit
 					</a>
 				</div>
 				<div class="d-flex d-lg-none align-items-center">
@@ -96,23 +96,17 @@
 				</div>
 			</div>
 		</nav>
-
-		{if $user->isLoggedIn() && !$user->getIdentity()->verified}
-			<div class="alert alert-warning alert-main mb-0 position-absolute text-center font-weight-bold">
-				Váš email nebyl doposud ověřen, pokud tak neučiníte prostřednictví odkazu zaslaného na email, Vaše inzeráty nebudou aktivovány. <a n:href="resendVerify!" class="btn btn-outline-white btn-sm ml-2">Poslat ověřovací email znovu</a>
-			</div>
-		{/if}
 	</header>
 
 	<main>
 		{include content}
 
+		{*}
 		<section class="section section-lg pt-5 pb-4 bg-soft d-print-none">
 			<div class="container">
 				<div class="row">
 					<div class="col-12 text-center mb-5">
 						<h2 class="mb-4">Již přes 100 pracovních nabídek z oblasti práva</h2>
-						{*}
 						<p class="lead mb-5">Mezi naše inzerenty patří:</p>
 
 						<a href="#" class="icon icon-lg text-gray mr-3"><i class="fab fa-mailchimp"></i> </a>
@@ -121,7 +115,7 @@
 						<a href="#" class="icon icon-lg text-gray mr-3"><i class="fab fa-github-alt"></i> </a>
 						<a href="#" class="icon icon-lg text-gray mr-3"><i class="fab fa-aws"></i> </a>
 						<a href="#" class="icon icon-lg text-gray"><i class="fab fa-node"></i></a>
-						{*}
+
 					</div>
 					<div class="col-12 text-center">
 						<a n:href="Sign:create" class="btn btn-secondary animate-up-2">
@@ -131,8 +125,8 @@
 				</div>
 			</div>
 		</section>
-		<footer class="footer section pt-6 pt-md-8 pt-lg-10 pb-3 bg-primary text-white overflow-hidden d-print-none">
-			<div class="pattern pattern-soft top"></div>
+		{*}
+		<footer class="footer section pb-3 bg-primary text-white overflow-hidden d-print-none">
 			<div class="container">
 				<div class="row">
 					<div class="col-lg-4 mb-4 mb-lg-0 text-center text-md-left">
@@ -155,6 +149,7 @@
 						<ul class="links-vertical">
 							<li><a href="mailto:info@pravnipozice.cz">info@pravnipozice.cz</a></li>
 							<li>Testamentor s.r.o.</li>
+							<li>IČ: 03247368</li>
 							<li>Kaprova 42/14<br>110 00 Praha</li>
 						</ul>
 					</div>
@@ -176,103 +171,11 @@
 		</footer>
 	</main>
 
-	<script src="https://www.gstatic.com/firebasejs/7.15.0/firebase-app.js"></script>
-	<script src="https://www.gstatic.com/firebasejs/7.15.0/firebase-analytics.js"></script>
-	<script src="https://www.gstatic.com/firebasejs/7.15.0/firebase-messaging.js"></script>
 	<script src="https://nette.github.io/resources/js/3/netteForms.min.js"></script>
 	<script src="{$basePath}/js/jquery.min.js"></script>
 	<script src="{$basePath}/js/bootstrap.bundle.min.js"></script>
 	<script src="{$basePath}/js/js.cookie.js"></script>
 	<script src="{$basePath}/js/dashboard.js?v=1.2.0"></script>
-
-	<script>
-		var firebaseConfig = {
-			apiKey: "AIzaSyAieh3USwiv_QTscCwnLT-3fpUcMQwmhfg",
-			authDomain: "pravnipozice-cz.firebaseapp.com",
-			databaseURL: "https://pravnipozice-cz.firebaseio.com",
-			projectId: "pravnipozice-cz",
-			storageBucket: "pravnipozice-cz.appspot.com",
-			messagingSenderId: "271058736355",
-			appId: "1:271058736355:web:7566051cc7d1bd388da1d6",
-			measurementId: "G-Z23KTSM0EP"
-		};
-
-		firebase.initializeApp(firebaseConfig);
-		firebase.analytics();
-
-		const messaging = firebase.messaging();
-		messaging.usePublicVapidKey("BOdeFn5thUL0D33-FfetdwLKw7lLuoQ_SNiOKswLBCLRVOLvyFfvkUJ4A3iQJ2MFTVDVTkEADMn5QVY3kPkgjx4");
-
-		function requestPermission() {
-			console.log('Requesting permission...');
-
-			Notification.requestPermission().then((permission) => {
-				if (permission === 'granted') {
-					console.log('Notification permission granted.');
-
-					messaging.getToken().then((currentToken) => {
-						console.log(currentToken);
-						sendTokenToServer(currentToken);
-					})
-				} else {
-					console.log('Unable to get permission to notify.');
-				}
-			});
-		}
-
-		messaging.onMessage((payload) => {
-			console.log('Message received. ', payload);
-		});
-
-		messaging.onTokenRefresh(() => {
-			messaging.getToken().then((refreshedToken) => {
-				console.log('Token refreshed.');
-				setTokenSentToServer(false);
-				sendTokenToServer(refreshedToken);
-			}).catch((err) => {
-				console.log('Unable to retrieve refreshed token ', err);
-			});
-		});
-
-		function sendTokenToServer(currentToken) {
-			if (!isTokenSentToServer()) {
-				console.log('Sending token to server...');
-
-				$.post({link saveToken!}, { token: currentToken }, function (data) {
-
-				});
-
-				setTokenSentToServer(true);
-			} else {
-				// already sent
-			}
-		}
-
-		function isTokenSentToServer() {
-			return window.localStorage.getItem('sentToServer') === '1';
-		}
-
-		function setTokenSentToServer(sent) {
-			window.localStorage.setItem('sentToServer', sent ? '1' : '0');
-		}
-
-		function deleteToken() {
-			messaging.getToken().then((currentToken) => {
-				messaging.deleteToken(currentToken).then(() => {
-					console.log('Token deleted.');
-
-					$.post({link deleteToken!}, { token: currentToken }, function (data) {
-
-					});
-					setTokenSentToServer(false);
-				}).catch((err) => {
-					console.log('Unable to delete token. ', err);
-				});
-			}).catch((err) => {
-				console.log('Error retrieving Instance ID token. ', err);
-			});
-		}
-	</script>
 
 	<script src="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.js" data-cfasync="false"></script>
 	<script>

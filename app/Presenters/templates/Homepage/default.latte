@@ -1,51 +1,51 @@
-{block content}
+{block title}{if isset($activeRegion) && $activeRegion !== false}Nabídky práce {$regions[$activeRegion]} - {/if}Pracovní portál pro advokáty, notáře, koncipienty a další profese z oblasti práva{/block}
 
+{block content}
 <section class="section-header pb-13 mb-6 bg-gradient-primary text-white">
-    <div class="pattern bottom"></div>
 </section>
 
-<section class="section section-lg pt-1">
+<section class="section section-lg pt-5">
     <div class="container mt-n14 mt-lg-n14 z-2">
-        <div class="row align-items-center mb-3 mb-md-4">
-            <div class="col-12 col-md-6 mb-3 mt-2 mt-md-0 mb-md-0 text-center text-md-left">
+        <div class="row align-items-center justify-content-end mt-2 mt-md-0 mb-3 mb-md-4">
+            {*}<div class="col-12 col-md-6 mb-3 mt-2 mt-md-0 mb-md-0 text-center text-md-left">
                 <div class="custom-control custom-switch">
                     <input type="checkbox" class="custom-control-input" id="requestNotifications">
                     <label class="custom-control-label text-white" for="requestNotifications">Chci dostávat upozornění na nové nabídky</label>
                 </div>
-            </div>
+            </div>{*}
             <div class="col-12 col-md-6 text-center text-md-right">
                 <div class="dropdown d-inline-block">
                     <a class="btn btn-link btn-sm text-white dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <i class="fas fa-map-marker mr-2"></i> Lokalita <i class="fas fa-angle-down dropdown-arrow"></i>
+                        <i class="fal fa-map-marker mr-2"></i> Lokalita <i class="fas fa-angle-down dropdown-arrow"></i>
                     </a>
 
                     <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
                         <a class="dropdown-item" n:href="default, $paginator->getPage(), $order, null">Vše</a>
                         {foreach $regions as $key => $region}
-                            <a class="dropdown-item" n:href="default, $paginator->getPage(), $order, $key">{$region}</a>
+                            <a class="dropdown-item" n:href="default, $paginator->getPage(), $order, $region">{$region}</a>
                         {/foreach}
                     </div>
                 </div>
 
                 <div class="dropdown d-inline-block">
                     <a class="btn btn-link btn-sm text-white dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <i class="fas fa-money-bill mr-2"></i> Plat <i class="fas fa-angle-down dropdown-arrow"></i>
+                        <i class="fal fa-money-bill mr-2"></i> Plat <i class="fas fa-angle-down dropdown-arrow"></i>
                     </a>
 
                     <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
-                        <a class="dropdown-item" n:href="default, $paginator->getPage(), 'salaryASC'">Vzestupně</a>
-                        <a class="dropdown-item" n:href="default, $paginator->getPage(), 'salaryDESC'">Sestupně</a>
+                        <a class="dropdown-item" n:href="default, $paginator->getPage(), 'salaryASC', $activeRegion ? $regions[$activeRegion] : null">Vzestupně</a>
+                        <a class="dropdown-item" n:href="default, $paginator->getPage(), 'salaryDESC', $activeRegion ? $regions[$activeRegion] : null">Sestupně</a>
                     </div>
                 </div>
 
                 <div class="dropdown d-inline-block">
                     <a class="btn btn-link btn-sm text-white dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <i class="fas fa-clock mr-2"></i> Vloženo <i class="fas fa-angle-down dropdown-arrow"></i>
+                        <i class="fal fa-clock mr-2"></i> Vloženo <i class="fas fa-angle-down dropdown-arrow"></i>
                     </a>
 
                     <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
-                        <a class="dropdown-item" n:href="default, $paginator->getPage(), 'insertedASC'">Vzestupně</a>
-                        <a class="dropdown-item" n:href="default, $paginator->getPage(), ''">Sestupně</a>
+                        <a class="dropdown-item" n:href="default, $paginator->getPage(), 'insertedASC', $activeRegion ? $regions[$activeRegion] : null">Vzestupně</a>
+                        <a class="dropdown-item" n:href="default, $paginator->getPage(), '', $activeRegion ? $regions[$activeRegion] : null">Sestupně</a>
                     </div>
                 </div>
             </div>
@@ -59,7 +59,7 @@
                             <div class="card-body py-0 px-3">
                                 <div class="row align-items-center">
                                     <div class="col-sm-2 position-relative align-self-stretch d-flex">
-                                        <img class="card-img align-self-center px-5 py-5 py-md-0 px-md-2" src="{$basePath}/img/{if file_exists('img/logos/' . $item->user_id . '.png')}logos/{$item->user_id}{else}brand/dark{/if}.png" alt="{$item->company}">
+                                        <img class="card-img align-self-center px-5 py-5 py-md-0 px-md-2" src="{if @file($presenter->cdn->getAsset('logos/' . $item->user_id . '.png'))}{asset 'logos/' . $item->user_id}{else}/img/brand/dark{/if}.png" alt="{$item->company}">
                                         <span class="badge badge-warning badge-premium badge-md text-uppercase">Premium</span>
                                     </div>
                                     <div class="col-sm-7">
@@ -72,16 +72,20 @@
                                         </div>
                                     </div>
                                     <div class="col-sm-3 text-center">
-                                        <p class="mb-2 font-small">
-                                            <strong><i class="fa fa-map-marker mr-1"></i> Místo:</strong><br> {$item->place}
-                                        </p>
-                                        {*}
-                                        <p class="mb-0 font-small">
-                                            <strong><i class="fa fa-money-bill mr-1"></i> Plat:</strong><br> {$item->salary_from|number:0,',',' '} - {$item->salary_to|number:0,',',' '} Kč
-                                        </p>
-                                        {*}
+                                        <div class="py-3">
 
-                                        <a n:href="Homepage:detail $item->title, $item->id" class="btn btn-warning mt-3 mb-3 mb-md-0"><i class="fa fa-search mr-2"></i> Zobrazit mzdu a detail</a>
+                                            <p class="mb-2 font-small">
+                                                <strong><i class="fa fa-map-marker mr-1"></i> Místo:</strong><br> {$item->place}
+                                            </p>
+                                            {*}
+                                            <p class="mb-0 font-small">
+                                                <strong><i class="fa fa-money-bill mr-1"></i> Plat:</strong><br> {$item->salary_from|number:0,',',' '} - {$item->salary_to|number:0,',',' '} Kč
+                                            </p>
+                                            {*}
+
+                                            <a n:href="Homepage:detail $item->title, $item->id" class="btn btn-warning mt-3 mb-3 mb-md-0"><i class="fal fa-search mr-2"></i> Zobrazit mzdu a detail</a>
+
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -98,7 +102,7 @@
                                         <strong><i class="fa fa-map-marker mr-1"></i>Místo:</strong><br>{$item->place}
                                     </p>
 
-                                    <a n:href="Homepage:detail $item->title, $item->id" class="btn btn-secondary text-nowrap"><i class="fa fa-search mr-2"></i> Zobrazit mzdu a detail</a>
+                                    <a n:href="Homepage:detail $item->title, $item->id" class="btn btn-secondary text-nowrap"><i class="fal fa-search mr-2"></i> Zobrazit mzdu a detail</a>
                                 </div>
                             </div>
                         </div>
@@ -130,28 +134,5 @@
 
 {block scripts}
     <script>
-        $(async function () {
-            var token = await messaging.getToken();
-
-            $.post({link checkToken!}, { token: token }, function (data) {
-                if (Notification.permission === "granted" && data.status) {
-                    $('#requestNotifications').prop('checked', true);
-                }
-            });
-        });
-
-        $('#requestNotifications').on('change', function (e) {
-            if ($(this).prop('checked')) {
-                requestPermission();
-            } else {
-                var res = confirm('Opravdu se chcete odhlásit od odběru upozornění na nové pracovní nabídky?');
-
-                if (res) {
-                    deleteToken();
-                } else {
-                    $('#requestNotifications').prop('checked', true);
-                }
-            }
-        });
     </script>
 {/block}

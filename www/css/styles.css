@@ -26268,7 +26268,7 @@ button.section-gray-800:focus {
 
 .section-header {
   position: relative;
-  padding-top: 9rem;
+  padding-top: 6rem;
   padding-bottom: 3rem;
 }
 
@@ -26313,8 +26313,8 @@ button.section-gray-800:focus {
 
   .section-header {
     position: relative;
-    padding-top: 10rem;
-    padding-bottom: 10rem;
+    padding-top: 7rem;
+    padding-bottom: 7rem;
   }
   .section-header.section-sm {
     padding-top: 4rem;
@@ -26981,7 +26981,6 @@ button.section-gray-800:focus {
 
 .alert-main {
   z-index: 100;
-  top: 90px;
   width: 100%;
   border-radius: 0;
 }
@@ -29667,7 +29666,7 @@ textarea[resize=horizontal] {
 
 .form-check .form-check-label::after {
   content: "";
-  font-family: "Font Awesome 5 Free";
+  font-family: "Font Awesome 5 Pro";
   top: 0px;
   text-align: center;
   opacity: 0;
@@ -30492,6 +30491,7 @@ textarea[resize=horizontal] {
 .input-group {
   border-radius: 0.5rem;
   transition: all 0.2s ease;
+  border: 1px solid transparent;
 }
 .input-group .form-control {
   box-shadow: none;
@@ -30506,6 +30506,9 @@ textarea[resize=horizontal] {
 }
 .input-group .form-control:focus {
   box-shadow: none;
+}
+.input-group:focus-within {
+  border: 1px solid #3872d0;
 }
 
 .input-group-text {
@@ -34767,8 +34770,13 @@ article .h1, article .h2, article .h3, article .h4, article .h5, article .h6 {
   font-size: 14px;
 }
 .switcher .nav-item .nav-link.active {
-  background: #3872d0;
+  background: #EE5050;
+  border-color: #EE5050;
   color: white;
+}
+
+.text-hover-primary:hover {
+  color: #3872d0 !important;
 }
 
 /*# sourceMappingURL=styles.css.map */

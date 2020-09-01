@@ -5,6 +5,7 @@
 .input-group {
 	border-radius: $input-border-radius;
 	transition: $transition-base;
+	border: 1px solid transparent;
 
 	.form-control {
 		box-shadow: none;
@@ -21,6 +22,10 @@
 			box-shadow: none;
 		}
 	}
+
+	&:focus-within {
+		border: 1px solid $primary;
+	}
 }
 
 .input-group-text {
@@ -30,16 +35,15 @@
 }
 
 .input-group-shadow {
-    	box-shadow: $shadow-input;
-    	border: 0;
-    	transition: box-shadow .15s ease;
+	box-shadow: $shadow-input;
+	border: 0;
+	transition: box-shadow .15s ease;
 
     .form-control,
     .input-group-text {
-        	border: 0;
-        	box-shadow: none;
+		border: 0;
+		box-shadow: none;
 	}
-
 }
 
 .input-group-prepend {
@@ -49,14 +53,12 @@
 // .focus class is applied dinamycally from theme.js
 
 .focused {
-
 	.input-group-text {
-	    	color: $input-group-addon-focus-color;
-	    	background-color: $input-group-addon-focus-bg;
+		color: $input-group-addon-focus-color;
+		background-color: $input-group-addon-focus-bg;
 	}
 
 	.input-group-shadow{
 		box-shadow:$shadow-input-focus;
 	}
 }
-

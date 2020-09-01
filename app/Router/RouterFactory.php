@@ -20,6 +20,16 @@ final class RouterFactory
         $router->addRoute('/terms', 'Homepage:terms');
         $router->addRoute('/cookies', 'Homepage:cookies');
         $router->addRoute('/privacy-policy', 'Homepage:privacyPolicy');
+
+        $router->addRoute('[pracovni-nabidky-<region>]', [
+            'presenter' => 'Homepage',
+            'action' => 'default',
+            'region' => [
+                Route::FILTER_IN => 'Nette\Utils\Strings::webalize',
+                Route::FILTER_OUT => 'Nette\Utils\Strings::webalize'
+            ]
+        ]);
+
         $router->addRoute('/detail/<slug>/<id>', [
             'presenter' => 'Homepage',
             'action' => 'detail',

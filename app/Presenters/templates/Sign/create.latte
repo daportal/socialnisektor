@@ -12,7 +12,6 @@
                 </div>
             </div>
         </div>
-        <div class="pattern bottom"></div>
     </section>
 
     <div class="container mt--9 pb-5">
@@ -28,71 +27,73 @@
                                     {label email /}
                                     <div class="input-group input-group-merge input-group-alternative">
                                         <div class="input-group-prepend">
-                                            <span class="input-group-text"><i class="ni ni-email-83"></i></span>
+                                            <span class="input-group-text"><i class="fal fa-envelope"></i></span>
                                         </div>
                                         {input email, class => 'form-control'}
                                     </div>
                                     <small class="form-text text-muted">Tento email bude uveden jako kontaktní v inzerátu, dále bude sloužit pro přihlášení do Vašeho uživatelského pro profilu pro správu Vašich inzerátů.</small>
-                                </div>
-                                <div class="col form-group">
-                                    {label phone /}
-                                    <div class="input-group input-group-merge input-group-alternative">
-                                        <div class="input-group-prepend">
-                                            <span class="input-group-text"><i class="fa fa-phone"></i></span>
-                                        </div>
-                                        {input phone, class => 'form-control'}
-                                    </div>
-                                    <small class="form-text text-muted">Tento telefon bude uveden jako kontaktní v inzerátu.</small>
                                 </div>
                             </div>
                             <div class="form-group" n:if="!$user->isLoggedIn()">
                                 {label company /}
                                 <div class="input-group input-group-merge input-group-alternative">
                                     <div class="input-group-prepend">
-                                        <span class="input-group-text"><i class="fa fa-building"></i></span>
+                                        <span class="input-group-text"><i class="fal fa-building"></i></span>
                                     </div>
                                     {input company, class => 'form-control'}
                                 </div>
-                                <small class="form-text text-muted">Název subjektu zaměstnavatele.</small>
+                                <div class="d-flex w-100 align-items-start justify-content-between">
+                                    <small class="form-text text-muted">Název subjektu zaměstnavatele.</small>
+                                    <small class="form-text char-counter ml-3 d-none"><span class="cur">0</span>/<span class="max"></span></small>
+                                </div>
                             </div>
                             <div class="row">
                                 <div class="col-7 form-group">
                                     {label title /}
                                     <div class="input-group input-group-merge input-group-alternative">
                                         <div class="input-group-prepend">
-                                            <span class="input-group-text"><i class="fa fa-font"></i></span>
+                                            <span class="input-group-text"><i class="fal fa-font"></i></span>
                                         </div>
                                         {input title, class => 'form-control'}
                                     </div>
-                                    <small class="form-text text-muted">Název inzerátu - pro zvětšení šance zaujetí potenciálního uchazeče zkuste být kretativní.</small>
+                                    <div class="d-flex w-100 align-items-start justify-content-between">
+                                        <small class="form-text text-muted">Název inzerátu - pro zvětšení šance zaujetí potenciálního uchazeče zkuste být kretativní.</small>
+                                        <small class="form-text char-counter ml-3 d-none"><span class="cur">0</span>/<span class="max"></span></small>
+                                    </div>
                                 </div>
                                 <div class="col-5 form-group">
                                     {label jobtitle /}
                                     <div class="input-group input-group-merge input-group-alternative">
                                         <div class="input-group-prepend">
-                                            <span class="input-group-text"><i class="fa fa-briefcase"></i></span>
+                                            <span class="input-group-text"><i class="fal fa-briefcase"></i></span>
                                         </div>
                                         {input jobtitle, class => 'form-control'}
                                     </div>
-                                    <small class="form-text text-muted">Název pracovní pozice, vyberte takový, který ji nejlépe charakterizuje.</small>
+                                    <div class="d-flex w-100 align-items-start justify-content-between">
+                                        <small class="form-text text-muted">Název pracovní pozice, vyberte takový, který ji nejlépe charakterizuje.</small>
+                                        <small class="form-text char-counter ml-3 d-none"><span class="cur">0</span>/<span class="max"></span></small>
+                                    </div>
                                 </div>
                             </div>
                             <div class="form-group">
                                 {label desc /}
                                 <div class="input-group input-group-merge input-group-alternative">
                                     <div class="input-group-prepend">
-                                        <span class="input-group-text"><i class="fa fa-align-left"></i></span>
+                                        <span class="input-group-text"><i class="fal fa-align-left"></i></span>
                                     </div>
                                     {input desc, class => 'form-control'}
                                 </div>
-                                <small class="form-text text-muted">Krátký popis inzerátu a pracovní nabídky. Zobrazuje se na úvodní stránce.</small>
+                                <div class="d-flex w-100 align-items-start justify-content-between">
+                                    <small class="form-text text-muted">Krátký popis inzerátu a pracovní nabídky. Zobrazuje se na úvodní stránce.</small>
+                                    <small class="form-text char-counter ml-3 d-none"><span class="cur">0</span>/<span class="max"></span></small>
+                                </div>
                             </div>
                             <div class="row">
                                 <div class="col form-group">
                                     {label salary_from /}
                                     <div class="input-group input-group-merge input-group-alternative">
                                         <div class="input-group-prepend">
-                                            <span class="input-group-text"><i class="fa fa-money-check-alt"></i></span>
+                                            <span class="input-group-text"><i class="fal fa-money-check-alt"></i></span>
                                         </div>
                                         {input salary_from, class => 'form-control'}
                                     </div>
@@ -102,7 +103,7 @@
                                     {label salary_to /}
                                     <div class="input-group input-group-merge input-group-alternative">
                                         <div class="input-group-prepend">
-                                            <span class="input-group-text"><i class="fa fa-money-check-alt"></i></span>
+                                            <span class="input-group-text"><i class="fal fa-money-check-alt"></i></span>
                                         </div>
                                         {input salary_to, class => 'form-control'}
                                     </div>
@@ -112,7 +113,7 @@
                                     {label place /}
                                     <div class="input-group input-group-merge input-group-alternative">
                                         <div class="input-group-prepend">
-                                            <span class="input-group-text"><i class="fa fa-map-marker-alt"></i></span>
+                                            <span class="input-group-text"><i class="fal fa-map-marker-alt"></i></span>
                                         </div>
                                         {input place, class => 'form-control'}
                                     </div>
@@ -123,7 +124,7 @@
                                 {label content /}
                                 <div class="input-group input-group-merge input-group-alternative">
                                     <div class="input-group-prepend">
-                                        <span class="input-group-text"><i class="fa fa-align-left"></i></span>
+                                        <span class="input-group-text"><i class="fal fa-align-left"></i></span>
                                     </div>
                                     {input content, class => 'form-control editor'}
                                 </div>
@@ -133,9 +134,62 @@
                                 <input type="checkbox" class="form-check-input" n:name="terms">
                                 <label class="form-check-label form-check-sign-white" n:name="terms">Souhlasím s <a target="_blank" n:href="Homepage:terms">podmínkami používání</a> a <a target="_blank" n:href="Homepage:privacyPolicy">zásadami zpracování osobních údajů</a></label>
                             </div>
-                            <p class="text-center mb-0"><button type="submit" class="btn btn-secondary"><i class="fa fa-plus mr-2"></i> Vložit</button></p>
+                            <p class="text-center mb-0">
+                                <button type="button" data-toggle="modal" data-target="#previewModal" class="btn btn-outline-primary mr-3"><i class="fal fa-search mr-2"></i> Náhled</button>
+                                <button type="submit" n:name="submit" class="btn btn-secondary"><i class="fal fa-plus mr-2"></i> Vložit</button>
+                            </p>
                         {/form}
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="previewModal" tabindex="-1" aria-labelledby="previewModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="previewModalLabel">Náhled inzerátu</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row justify-content-center">
+                        <div class="col-12 col-md-10 text-center">
+                            <h1 class="display-3 mb-3"><span id="preview-title"></span></h1>
+                            <p class="lead px-5">
+                                <span id="preview-jobtitle"></span><br>
+                                <span id="preview-company"></span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <div class="row">
+                                <div class="col-12 mb-3">
+                                    <span id="preview-content"></span>
+                                    <hr class="w-100">
+                                </div>
+                                <div class="col-md-6">
+                                    <p>
+                                        <strong><i class="fa fa-map-marker mr-1"></i> Místo výkonu práce:</strong><br><span id="preview-place"></span>
+                                    </p>
+
+                                    <p>
+                                        <strong><i class="fa fa-money-bill mr-1"></i> Platové rozpětí:</strong><br><span id="preview-salary_from"></span> - <span id="preview-salary_to"></span> Kč
+                                    </p>
+                                </div>
+                                <div class="col-md-6">
+                                    <strong>Kontaktní údaje:</strong><br>
+                                    <i class="fa fa-envelope mr-1"></i> <a href="#" class="reply-btn"><span id="preview-email"></span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Zavřít</button>
                 </div>
             </div>
         </div>
@@ -146,6 +200,19 @@
     <script src="https://www.google.com/recaptcha/api.js?render={$recaptchaSitekey}"></script>
     <script>
         $(function () {
+        });
+
+        $('#previewModal').on('show.bs.modal', function (event) {
+            var values = $('#frm-create').serializeArray();
+            var modal = $(this);
+
+            for (var n in values) {
+                if (values[n].name === 'content') {
+                    modal.find('#preview-' + values[n].name).html(values[n].value.replace(/\n/g,"<br>"));
+                } else {
+                    modal.find('#preview-' + values[n].name).text(values[n].value);
+                }
+            }
         });
 
         $('#frm-create-email').on('change', function (e) {

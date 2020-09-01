@@ -64,11 +64,11 @@ final class Authenticator implements IAuthenticator
      * @param string $email
      * @param string $password
      * @param string $company
-     * @param string $phone
+     * @param string|null $phone
      * @return int
      * @throws UniqueConstraintViolationException
      */
-    public function createUser(string $email, string $password, string $company, string $phone): int
+    public function createUser(string $email, string $password, string $company, ?string $phone = null): int
     {
         return $this->database->table('users')->insert([
             'email' => strtolower($email),

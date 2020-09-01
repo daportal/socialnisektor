@@ -2720,3 +2720,24 @@ var Tags = (function() {
 	}
 
 })();
+
+$(function () {
+	$('.char-counter').each(function() {
+		var input = $(this).parent().parent().find('.form-control');
+		var maxLength = input.attr('maxlength');
+
+		$(this).find('span.max').text(maxLength);
+
+		input.on('keyup', function (e) {
+			$(this).parent().parent().find('.char-counter .cur').text($(this).val().length);
+		});
+	});
+
+	$('.form-control').on('focusin', function(e) {
+		$(this).parent().parent().find('.char-counter').removeClass('d-none');
+	});
+
+	$('.form-control').on('focusout', function(e) {
+		$(this).parent().parent().find('.char-counter').addClass('d-none');
+	});
+});
