@@ -18,10 +18,20 @@
         </div>
     </section>
 
-    <section class="section section-lg bg-white line-bottom-light py-5">
+    <section class="section section-lg bg-white line-bottom-light pt-3 py-md-5">
         <div class="container">
             <div class="row justify-content-center align-items-center">
-                <div class="col text-center">
+                <div class="col mb-4 d-flex justify-content-between d-md-none">
+                    <a class="text-muted text-hover-primary d-flex align-items-center" n:ifset="$prev" n:href="Homepage:detail $prev->title, $prev->id">
+                        <i class="fal fa-angle-left fa-2x mr-2"></i>
+                        <small>Předchozí inzerát</small>
+                    </a>
+                    <a class="text-muted text-hover-primary d-flex align-items-center" n:ifset="$next" n:href="Homepage:detail $next->title, $next->id">
+                        <small>Další inzerát</small>
+                        <i class="fal fa-angle-right fa-2x ml-2"></i>
+                    </a>
+                </div>
+                <div class="col text-center d-none d-md-block">
                     <a class="text-muted text-hover-primary" n:ifset="$prev" n:href="Homepage:detail $prev->title, $prev->id">
                         <i class="fal fa-angle-left fa-4x"></i><br>
                         <small>Předchozí<br>inzerát</small>
@@ -51,8 +61,8 @@
                                 <hr class="w-100">
 
                                 <div class="row align-items-center">
-                                    <div class="col-md-4">
-                                        <img class="rounded img-fluid" src="{if @file($presenter->cdn->getAsset('logos/' . $listing->user_id . '.png'))}{asset 'logos/' . $listing->user_id}{else}/img/brand/dark{/if}.png" alt="{$listing->user->company}">
+                                    <div class="col-8 col-md-4">
+                                        <img class="rounded img-fluid mb-3 mb-md-0" src="{if @file($presenter->cdn->getAsset('logos/' . $listing->user_id . '.png'))}{asset 'logos/' . $listing->user_id}{else}/img/brand/dark{/if}.png" alt="{$listing->user->company}">
                                     </div>
                                     <div class="col-md-8">
                                         <h4>{$listing->user->company}</h4>
@@ -67,10 +77,20 @@
                         {/if}
                     </div>
                 </div>
-                <div class="col text-center">
+                <div class="col text-center d-none d-md-block">
                     <a class="text-muted text-hover-primary" n:ifset="$next" n:href="Homepage:detail $next->title, $next->id">
                         <i class="fal fa-angle-right fa-4x"></i><br>
                         <small>Další<br>inzerát</small>
+                    </a>
+                </div>
+                <div class="col mt-4 d-flex justify-content-between d-md-none">
+                    <a class="text-muted text-hover-primary d-flex align-items-center" n:ifset="$prev" n:href="Homepage:detail $prev->title, $prev->id">
+                        <i class="fal fa-angle-left fa-2x mr-2"></i>
+                        <small>Předchozí inzerát</small>
+                    </a>
+                    <a class="text-muted text-hover-primary d-flex align-items-center" n:ifset="$next" n:href="Homepage:detail $next->title, $next->id">
+                        <small>Další inzerát</small>
+                        <i class="fal fa-angle-right fa-2x ml-2"></i>
                     </a>
                 </div>
             </div>

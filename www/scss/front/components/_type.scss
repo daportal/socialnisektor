@@ -85,20 +85,19 @@ a, .text-action {
 
 
 @include media-breakpoint-down(md){
-	.display-2{
+	.display-2 {
 	  font-size: $display4-size;
 	}
 }
 
 @include media-breakpoint-down(lg){
-	.display-3{
-	  font-size: $display4-size;
-
+	.display-3 {
+	  font-size: $h4-font-size;
 	}
 }
   
 @include media-breakpoint-down(xs){
-	.display-4{
+	.display-4 {
 		font-size: $font-size-lg;
 	}
 }
