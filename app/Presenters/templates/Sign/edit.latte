@@ -12,7 +12,6 @@
                 </div>
             </div>
         </div>
-        <div class="pattern bottom"></div>
     </section>
 
     <div class="container mt--9 pb-5">
@@ -33,16 +32,6 @@
                                         {input email, class => 'form-control'}
                                     </div>
                                     <small class="form-text text-muted">Tento email bude uveden jako kontaktní v inzerátu, dále bude sloužit pro přihlášení do Vašeho uživatelského pro profilu pro správu Vašich inzerátů.</small>
-                                </div>
-                                <div class="col form-group">
-                                    {label phone /}
-                                    <div class="input-group input-group-merge input-group-alternative">
-                                        <div class="input-group-prepend">
-                                            <span class="input-group-text"><i class="fa fa-phone"></i></span>
-                                        </div>
-                                        {input phone, class => 'form-control'}
-                                    </div>
-                                    <small class="form-text text-muted">Tento telefon bude uveden jako kontaktní v inzerátu.</small>
                                 </div>
                             </div>
                             <div class="form-group" n:if="!$user->isLoggedIn()">
