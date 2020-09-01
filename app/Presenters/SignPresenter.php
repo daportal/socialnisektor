@@ -23,6 +23,14 @@ final class SignPresenter extends BasePresenter
     /** @var Mailer @inject */
     public $mailer;
 
+    public function actionCreate()
+    {
+        if ($this->getUser()->isLoggedIn() && $this->getUser()->getIdentity()->paid == 0) {
+            $this->flashMessage('Vyčerpali jste maximální možný počet inzerátů. Pro vložení více inzerátů prosím zvolte jeden z placených balíčků.', 'warning');
+            $this->redirect('dashboard');
+        }
+    }
+
     public function renderProfile()
     {
         if (!$this->getUser()->isLoggedIn()) {
@@ -234,7 +242,6 @@ final class SignPresenter extends BasePresenter
 
         if ($this->getUser()->isLoggedIn()) {
             $form['email']->setRequired(false);
-            $form['phone']->setRequired(false);
             $form['company']->setRequired(false);
             $form['terms']->setRequired(false);
         }
