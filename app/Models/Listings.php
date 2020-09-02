@@ -66,7 +66,7 @@ final class Listings
             'place' => $values->place,
             'salary_from' => $values->salary_from,
             'salary_to' => $values->salary_to,
-            'content' => $values->content
+            'content' => strip_tags($values->content, '<p><ul><ol><li><i><b><strong><em><br>')
         ])->getPrimary();
 
         if (!$this->user->isLoggedIn()) {
@@ -103,7 +103,7 @@ final class Listings
             'place' => $values->place,
             'salary_from' => $values->salary_from,
             'salary_to' => $values->salary_to,
-            'content' => $values->content
+            'content' => strip_tags($values->content, '<p><ul><ol><li><i><b><strong><em><br>')
         ]);
     }
 

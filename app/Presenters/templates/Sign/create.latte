@@ -1,5 +1,9 @@
 {block title}Vytvoření inzerátu{/block}
 
+{block head}
+
+{/block}
+
 {block content}
     <section class="section-header pb-8 pb-lg-8 mb-6 mb-lg-6 bg-gradient-primary text-white">
         <div class="container">
@@ -198,8 +202,21 @@
 
 {block scripts}
     <script src="https://www.google.com/recaptcha/api.js?render={$recaptchaSitekey}"></script>
+    <script src="https://cdn.tiny.cloud/1/wwpy3fwut7ipgqyrm3xe3fuvs1g0unpd39r3gmjjbcv1ckz2/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
+    <script src="{$basePath}/js/cs.js"></script>
+
     <script>
         $(function () {
+            tinymce.init({
+                selector: '.editor',
+                width: '100%',
+                plugins: 'lists',
+                statusbar: false,
+                menubar: false,
+                toolbar: 'undo redo bold italic bullist numlist',
+                language: 'cs',
+                content_css : 'writer'
+            });
         });
 
         $('#previewModal').on('show.bs.modal', function (event) {
@@ -208,7 +225,7 @@
 
             for (var n in values) {
                 if (values[n].name === 'content') {
-                    modal.find('#preview-' + values[n].name).html(values[n].value.replace(/\n/g,"<br>"));
+                    modal.find('#preview-' + values[n].name).html(tinymce.activeEditor.getContent());
                 } else {
                     modal.find('#preview-' + values[n].name).text(values[n].value);
                 }

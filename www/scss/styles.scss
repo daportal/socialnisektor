@@ -125,3 +125,11 @@
     color: $primary !important;
   }
 }
+
+.tox-tinymce {
+  width: calc(100% - 37px) !important;
+  border: 1px solid #e9edf2 !important;
+  border-left: none !important;
+  border-top-right-radius: 0.5rem !important;
+  border-bottom-right-radius: 0.5rem !important;
+}

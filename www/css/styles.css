@@ -34779,4 +34779,12 @@ article .h1, article .h2, article .h3, article .h4, article .h5, article .h6 {
   color: #3872d0 !important;
 }
 
+.tox-tinymce {
+  width: calc(100% - 37px) !important;
+  border: 1px solid #e9edf2 !important;
+  border-left: none !important;
+  border-top-right-radius: 0.5rem !important;
+  border-bottom-right-radius: 0.5rem !important;
+}
+
 /*# sourceMappingURL=styles.css.map */
