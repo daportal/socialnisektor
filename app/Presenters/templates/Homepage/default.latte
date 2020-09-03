@@ -52,6 +52,16 @@
         </div>
 
         <div class="row justify-content-center">
+            {if count($listings) == 0}
+                <div class="col-md-6 text-center">
+                    <h1 class="text-white mb-5"><i class="fal fa-window-close fa-3x"></i></h1>
+                    <h2 class="text-white mb-4">Bohužel, v této chvíli pro Vás nemáme žádné nabídky z této lokality</h2>
+                </div>
+
+                <div class="col-12">
+                    <p class="text-center"><a href="{$basePath}/" class="btn btn-secondary"><i class="fal fa-eye mr-2"></i> Zobrazit všechny nabídky</a></p>
+                </div>
+            {/if}
             {foreach $listings as $item}
                 {if $item->paid !== 0 && $item->expiration >= new DateTime()}
                     <div class="col-12">
