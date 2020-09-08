@@ -6,6 +6,8 @@
 
 	<title>{ifset title}{include title|stripHtml} | {/ifset}{$websiteName}</title>
 
+	<meta name="description" content="PrávníPozice.cz je pracovní portál nabízející volné pozice pro advokáty, notáře, koncipienty, exekutory a další profese spojené s právem.">
+
 	<link rel="apple-touch-icon" sizes="180x180" href="{$basePath}/apple-touch-icon.png">
 	<link rel="icon" type="image/png" sizes="32x32" href="{$basePath}/favicon-32x32.png">
 	<link rel="icon" type="image/png" sizes="16x16" href="{$basePath}/favicon-16x16.png">
@@ -14,8 +16,6 @@
 	<meta name="theme-color" content="#3872d0">
 
 	<link type="text/css" href="{$basePath}/css/font-awesome.all.min.css" rel="stylesheet">
-	<link type="text/css" href="{$basePath}/css/nucleo/css/nucleo.css" rel="stylesheet">
-	<link type="text/css" href="{$basePath}/css/prismjs/themes/prism.css" rel="stylesheet">
 	<link type="text/css" href="{$basePath}/css/styles.css" rel="stylesheet">
 	{block head}{/block}
 	<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.css" />
@@ -178,7 +178,7 @@
 	<script src="{$basePath}/js/dashboard.js?v=1.2.0"></script>
 
 	<script src="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.js" data-cfasync="false"></script>
-	<script>
+	<script async>
 		window.cookieconsent.initialise({
 			"palette": {
 				"popup": {
