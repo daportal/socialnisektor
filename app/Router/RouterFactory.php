@@ -16,7 +16,9 @@ final class RouterFactory
 	{
 		$router = new RouteList;
 
-		$router->addRoute('/pricing', 'Homepage:pricing');
+        $router->addRoute('sitemap.xml', 'Sitemap:default');
+
+        $router->addRoute('/pricing', 'Homepage:pricing');
         $router->addRoute('/terms', 'Homepage:terms');
         $router->addRoute('/cookies', 'Homepage:cookies');
         $router->addRoute('/privacy-policy', 'Homepage:privacyPolicy');
