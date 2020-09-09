@@ -1,13 +1,11 @@
-{block title}Přihlášení{/block}
-
 {block content}
     <section class="section-header pb-8 mb-6 bg-gradient-primary text-white">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-12 col-md-8 text-center">
-                    <h1 class="display-3 mb-3">{$websiteName}</h1>
+                    <h1 class="display-3 mb-3" n:block="title">Správa inzerátů</h1>
                     <p class="lead">
-                        Pracovní portál pro advokáty, notáře, koncipienty a další profese z oblasti práva
+                        Vstupte, vkládejte inzeráty a editujte je dle libosti. Podívejte se na statistiky, jak si vaše inzeráty vedou.
                     </p>
                 </div>
             </div>
@@ -19,9 +17,6 @@
             <div class="col-lg-6 col-md-8">
                 <div class="card bg-soft border border-soft">
                     <div class="card-body px-lg-5 py-lg-5">
-                        <div class="text-center mb-4">
-                            Přihlašte se prostřednictvím svého emailu a hesla
-                        </div>
                         {include ../parts/flashes.latte}
                         {form signIn}
                             <div class="form-group">

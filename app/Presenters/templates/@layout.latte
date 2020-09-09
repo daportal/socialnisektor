@@ -16,7 +16,7 @@
 	<meta name="theme-color" content="#3872d0">
 
 	<link type="text/css" href="{$basePath}/css/font-awesome.all.min.css" rel="stylesheet">
-	<link type="text/css" href="{$basePath}/css/styles.css" rel="stylesheet">
+	<link type="text/css" href="{$basePath}/css/styles.css?v={$version}" rel="stylesheet">
 	{block head}{/block}
 
 	<link rel="manifest" href="{$basePath}/manifest.json">
@@ -46,6 +46,7 @@
 					<ul class="navbar-nav navbar-nav-hover justify-content-center">
 						<li class="nav-item animate-up-2"><a n:href="Homepage:" class="nav-link">Nabídky</a></li>
 						<li class="nav-item animate-up-2"><a n:href="Homepage:pricing" class="nav-link">Služby</a></li>
+						<li class="nav-item animate-up-2"><a n:href="Homepage:pricing#faq" class="nav-link">O nás</a></li>
 
 						{if $user->isLoggedIn()}
 							<a n:href="Sign:dashboard" class="btn btn-md btn-docs btn-outline-primary animate-up-2 mr-3 mt-2 mb-3 btn-block d-md-none">
@@ -70,7 +71,7 @@
 				</div>
 				<div class="d-none d-lg-block" n:if="!$user->isLoggedIn()">
 					<a n:href="Sign:in" class="btn btn-md btn-docs btn-link text-white animate-up-2 mr-3">
-						<i class="fal fa-sign-in-alt mr-2"></i> Přihlásit
+						<i class="fal fa-sign-in-alt mr-2"></i> Správa inzerátů
 					</a>
 					<a n:href="Sign:create" class="btn btn-md btn-secondary animate-up-2">
 						<i class="fal fa-plus mr-2"></i> Vložit inzerát
@@ -78,7 +79,7 @@
 					</a>
 				</div>
 				<div class="d-none d-lg-block" n:if="$user->isLoggedIn()">
-					<a n:href="Sign:dashboard" class="btn btn-md btn-docs btn-outline-white animate-up-2 mr-3">
+					<a n:href="Sign:dashboard" class="btn btn-md btn-docs btn-secondary animate-up-2 mr-3">
 						<i class="fal fa-list-alt mr-2"></i> Moje inzeráty
 					</a>
 					<a n:href="Sign:profile" class="btn btn-md btn-docs btn-outline-white animate-up-2 mr-3">
@@ -133,20 +134,23 @@
 							<img src="{$basePath}/img/brand/light.png" class="mr-3" alt="{$websiteName}">
 						</a>
 						<p class="my-4">
-							Pracovní portál pro advokáty, notáře, koncipienty a další profese z oblasti práva
+							Nabídky práce pro právníky
 						</p>
 					</div>
-					<div class="col-12 col-sm-6 col-lg-4 mb-4 mb-lg-0 text-center">
+					<div class="col-12 col-sm-6 col-lg-4 mb-4 mb-lg-0 text-left">
 						<ul class="links-vertical">
+							<li><a n:href="Sign:create">Vložit inzerát</a></li>
+							<li><a n:href="Sign:in" class="mb-3">Správa inzerátů</a></li>
+							<li><a n:href="Homepage:pricing#faq">Časté dotazy</a></li>
 							<li><a n:href="Homepage:pricing">Služby</a></li>
 							<li><a n:href="Homepage:terms">Podmínky používání</a></li>
 							<li><a n:href="Homepage:privacyPolicy">Zásady zpracování osobních údajů</a></li>
 							<li><a n:href="Homepage:cookies">Cookies</a></li>
 						</ul>
 					</div>
-					<div class="col-12 col-sm-6 col-lg-4 mb-4 mb-lg-0 text-center">
+					<div class="col-12 col-sm-6 col-lg-4 mb-4 mb-lg-0 text-left">
 						<ul class="links-vertical">
-							<li><a href="mailto:info@pravnipozice.cz">info@pravnipozice.cz</a></li>
+							<li><a href="mailto:info@pravnipozice.cz" class="p-0 pb-3">info@pravnipozice.cz</a></li>
 							<li>Testamentor s.r.o.</li>
 							<li>IČ: 03247368</li>
 							<li>Kaprova 42/14<br>110 00 Praha</li>
@@ -174,7 +178,7 @@
 	<script src="{$basePath}/js/jquery.min.js"></script>
 	<script src="{$basePath}/js/bootstrap.bundle.min.js"></script>
 	<script src="{$basePath}/js/js.cookie.js"></script>
-	<script src="{$basePath}/js/dashboard.js?v=1.2.0"></script>
+	<script src="{$basePath}/js/dashboard.js?v={$version}"></script>
 
 	<script src="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.js" data-cfasync="false"></script>
 	<script async>

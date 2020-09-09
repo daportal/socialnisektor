@@ -10,6 +10,7 @@ use Nette\Security\User;
 use Nette\SmartObject;
 use Nette\Utils\ArrayHash;
 use Nette\Utils\DateTime;
+use Nette\Utils\Html;
 use Nette\Utils\Random;
 
 final class Listings
@@ -66,7 +67,7 @@ final class Listings
             'place' => $values->place,
             'salary_from' => $values->salary_from,
             'salary_to' => $values->salary_to,
-            'content' => strip_tags($values->content, '<p><ul><ol><li><i><b><strong><em><br>')
+            'content' => $this->normalizeHtml($values->content)
         ])->getPrimary();
 
         if (!$this->user->isLoggedIn()) {
@@ -103,8 +104,25 @@ final class Listings
             'place' => $values->place,
             'salary_from' => $values->salary_from,
             'salary_to' => $values->salary_to,
-            'content' => strip_tags($values->content, '<p><ul><ol><li><i><b><strong><em><br>')
+            'content' => $this->normalizeHtml($values->content)
         ]);
+    }
+
+    private function normalizeHtml(string $input) : string
+    {
+        $html = new \DOMDocument();
+        $html->loadHtml(strip_tags($input, '<p><ul><ol><li><i><b><strong><em><br>'), LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+
+        $xpath = new \DOMXPath($html);
+        $nodes = $xpath->query('//@*');
+
+        foreach ($nodes as $node) {
+            if ($node->nodeName !== 'style') {
+                $node->parentNode->removeAttribute($node->nodeName);
+            }
+        }
+
+        return $html->saveHtml();
     }
 
     /**
@@ -120,13 +138,13 @@ final class Listings
             return $this->database->query("
                 SELECT listings.*, users.expiration, users.paid, users.company FROM listings JOIN users ON listings.user_id = users.id 
                 WHERE users.verified = 1 AND place = ? 
-                ORDER BY users.expiration DESC, ? LIMIT ? OFFSET ?
+                ORDER BY users.paid DESC, users.expiration DESC, ? LIMIT ? OFFSET ?
             ", self::REGIONS[$region], new SqlLiteral($order), $limit, $offset)->fetchAll();
         } else {
             return $this->database->query("
                 SELECT listings.*, users.expiration, users.paid, users.company FROM listings JOIN users ON listings.user_id = users.id 
                 WHERE users.verified = 1 
-                ORDER BY users.expiration DESC, ? LIMIT ? OFFSET ?
+                ORDER BY users.paid DESC, users.expiration DESC, ? LIMIT ? OFFSET ?
             ", new SqlLiteral($order), $limit, $offset)->fetchAll();
         }
     }

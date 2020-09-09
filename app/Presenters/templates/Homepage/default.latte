@@ -69,7 +69,7 @@
                             <div class="card-body py-0 px-3">
                                 <div class="row align-items-center">
                                     <div class="col-sm-2 position-relative align-self-stretch d-flex">
-                                        <img class="card-img align-self-center px-5 py-5 py-md-0 px-md-2" src="{if @file($presenter->cdn->getAsset('logos/' . $item->user_id . '.png'))}{asset 'logos/' . $item->user_id}{else}/img/brand/dark{/if}.png" alt="{$item->company}">
+                                        <img loading="lazy" class="card-img align-self-center px-5 py-5 py-md-0 px-md-2" src="{if @file($presenter->cdn->getAsset('logos/' . $item->user_id . '.png'))}{asset 'logos/' . $item->user_id}{else}/img/brand/dark{/if}.png" alt="{$item->company}">
                                         <span class="badge badge-warning badge-premium badge-md text-uppercase">Premium</span>
                                     </div>
                                     <div class="col-sm-7">
@@ -140,9 +140,4 @@
         </nav>
     </div>
 </section>
-{/block}
-
-{block scripts}
-    <script>
-    </script>
 {/block}

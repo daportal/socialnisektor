@@ -39,6 +39,7 @@ abstract class BasePresenter extends Presenter
     {
         parent::beforeRender();
 
+        $this->template->version = '2.0';
         $this->template->websiteName = $this->settings['websiteName'];
         $this->template->websiteEmail = $this->settings['websiteEmail'];
         $this->template->recaptchaSitekey = $this->context->getParameters()['recaptcha']['siteKey'];

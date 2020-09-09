@@ -6,9 +6,9 @@
         <div class="container">
             <div class="row justify-content-center mb-6">
                 <div class="col-12 col-md-10 text-center">
-                    <h1 class="display-3 mb-3">Služby, které Vám pomohou získat zaměstnance</h1>
+                    <h1 class="display-3 mb-3">Služby, které vám pomohou získat zaměstnance</h1>
                     <p class="lead px-5">
-                        Získejte náskok a staňte se atraktivní volbou pro uchazeče o Vámi nabízenou volnou pozici
+                        Získejte náskok a staňte se atraktivní volbou pro uchazeče o vámi nabízenou volnou pozici
                     </p>
                 </div>
             </div>
@@ -27,19 +27,22 @@
                         <div class="card-body pt-5">
                             <ul class="list-group simple-list">
                                 <li class="list-group-item font-weight-normal">
-                                    <span class="icon-gray"><i class="fas fa-check"></i></span>Publikování inzerátu na serveru
+                                    <span class="icon-gray"><i class="fas fa-check"></i></span>Publikování inzerátu
                                 </li>
                                 <li class="list-group-item font-weight-normal">
                                     <span class="icon-gray"><i class="fas fa-check"></i></span>Statistiky návštěvnosti a zobrazení inzerátu
                                 </li>
                                 <li class="list-group-item font-weight-normal">
-                                    <span class="icon-gray"><i class="fas fa-check"></i></span><strong>1</strong> inzerát
+                                    <span class="icon-gray"><i class="fas fa-check"></i></span>Publikování <strong>1</strong> inzerátu
+                                </li>
+                                <li class="list-group-item font-weight-normal">
+                                    <span class="icon-gray"><i class="fas fa-check"></i></span>Podpora
                                 </li>
                                 <li class="list-group-item font-weight-normal text-muted">
                                     <span class="icon-gray"><i class="fas fa-times"></i></span><s>Promování/topování inzerátů na přední pozice</s>
                                 </li>
                                 <li class="list-group-item font-weight-normal text-muted">
-                                    <span class="icon-gray"><i class="fas fa-times"></i></span><s>Možnost přidat logo a profil společnosti</s>
+                                    <span class="icon-gray"><i class="fas fa-times"></i></span><s>Možnost přidat logo a profil zaměstnavatele</s>
                                 </li>
                             </ul>
                         </div>
@@ -55,34 +58,37 @@
                         <div class="card-header border-light py-5 px-4">
                             <h5><span class="badge badge-secondary">Akční cena</span></h5>
                             <div class="d-flex mb-0 text-primary">
-                                <span class="price display-2 text-primary mb-0" data-annual="199" data-monthly="99">999,-</span>
+                                <span class="price display-2 text-primary mb-0" data-annual="199" data-monthly="99">{App\Models\ThePay::PLAN_1|number:0,'',' '},-</span>
                                 <span class="h6 font-weight-normal align-self-end">/14 dní</span>
                             </div>
                             <div class="d-flex mb-3 text-muted">
-                                <span class="price display-4 text-muted mb-0" data-annual="199" data-monthly="99"><s>1 499,-</s></span>
+                                <span class="price display-4 text-muted mb-0" data-annual="199" data-monthly="99"><s>2 800,-</s></span>
                                 <span class="h6 font-weight-normal align-self-end">/14 dní</span>
                             </div>
                             <h4 class="mb-3 text-black">Promování inzerátů</h4>
                             <p class="font-weight-normal mb-0">
-                                Získejte náskok před ostatními a buďte vidět! Váš inzerát bude zvýrazněn na předních pozicích portálu, včetně loga Vaší společnosti.
+                                Získejte náskok před ostatními a buďte konečně opravdu vidět! Váš inzerát bude zvýrazněn na předních pozicích. Uchazeči uvidí vaše logo a profil zaměstnavatele.
                             </p>
                         </div>
                         <div class="card-body pt-5">
                             <ul class="list-group simple-list">
                                 <li class="list-group-item font-weight-normal">
-                                    <span class="icon-primary"><i class="fas fa-check"></i></span>Publikování inzerátu na serveru
+                                    <span class="icon-primary"><i class="fas fa-check"></i></span>Publikování inzerátu
                                 </li>
                                 <li class="list-group-item font-weight-normal">
                                     <span class="icon-primary"><i class="fas fa-check"></i></span>Statistiky návštěvnosti a zobrazení inzerátu
                                 </li>
                                 <li class="list-group-item font-weight-normal">
-                                    <span class="icon-primary"><i class="fas fa-check"></i></span><strong>1</strong> inzerát
+                                    <span class="icon-primary"><i class="fas fa-check"></i></span>Publikování <strong>1</strong> inzerátu
+                                </li>
+                                <li class="list-group-item font-weight-normal">
+                                    <span class="icon-primary"><i class="fas fa-check"></i></span>Podpora
                                 </li>
                                 <li class="list-group-item font-weight-normal">
                                     <span class="icon-primary"><i class="fas fa-check"></i></span>Promování/topování inzerátů na přední pozice
                                 </li>
                                 <li class="list-group-item font-weight-normal">
-                                    <span class="icon-primary"><i class="fas fa-check"></i></span>Možnost přidat logo a profil společnosti
+                                    <span class="icon-primary"><i class="fas fa-check"></i></span>Možnost přidat logo a profil zaměstnavatele
                                 </li>
                             </ul>
                         </div>
@@ -104,34 +110,40 @@
                         <div class="card-header border-light py-5 px-4">
                             <h5><span class="badge badge-secondary">Akční cena</span></h5>
                             <div class="d-flex mb-0">
-                                <span class="price display-2 text-secondary mb-0" data-annual="299" data-monthly="199">4 999,-</span>
+                                <span class="price display-2 text-secondary mb-0" data-annual="299" data-monthly="199">{App\Models\ThePay::PLAN_2|number:0,'',' '},-</span>
                                 <span class="h6 font-weight-normal align-self-end">/14 dní</span>
                             </div>
                             <div class="d-flex mb-3 text-muted">
-                                <span class="price display-4 text-muted mb-0" data-annual="199" data-monthly="99"><s>9 999,-</s></span>
+                                <span class="price display-4 text-muted mb-0" data-annual="199" data-monthly="99"><s>8 900,-</s></span>
                                 <span class="h6 font-weight-normal align-self-end">/14 dní</span>
                             </div>
-                            <h4 class="mb-3 text-black">Prémiové služby</h4>
+                            <h4 class="mb-3 text-black">Prémiová inzerce</h4>
                             <p class="font-weight-normal mb-0">
-                                Ideální řešení pro rychlé obsazení Vámi nabízené pozice. Získejte individuální propagaci a na míru šité PPC kampaně pro Vaše inzeráty.
+                                Vybírejte mezi nejlepšími! Získáte prémiovou pozici. Budete vždy vidět na prvních místech! Váš brand a vaše inzerce žádnému uchazeči neunikne.
                             </p>
                         </div>
                         <div class="card-body pt-5">
                             <ul class="list-group simple-list">
                                 <li class="list-group-item font-weight-normal">
-                                    <span class="icon-secondary"><i class="fas fa-check"></i></span>Publikování inzerátu na serveru
+                                    <span class="icon-secondary"><i class="fas fa-check"></i></span>Publikování inzerátu
                                 </li>
                                 <li class="list-group-item font-weight-normal">
                                     <span class="icon-secondary"><i class="fas fa-check"></i></span>Statistiky návštěvnosti a zobrazení inzerátu
                                 </li>
                                 <li class="list-group-item font-weight-normal">
-                                    <span class="icon-secondary"><i class="fas fa-check"></i></span><strong>6</strong> inzerátů
+                                    <span class="icon-secondary"><i class="fas fa-check"></i></span>Publikování <strong>až 6</strong> inzerátů
                                 </li>
                                 <li class="list-group-item font-weight-normal">
-                                    <span class="icon-secondary"><i class="fas fa-check"></i></span>Promování/topování inzerátů na přední pozice
+                                    <span class="icon-secondary"><i class="fas fa-check"></i></span>Přednostní podpora / helpdesk
                                 </li>
                                 <li class="list-group-item font-weight-normal">
-                                    <span class="icon-secondary"><i class="fas fa-check"></i></span>Možnost přidat logo a profil společnosti
+                                    <span class="icon-secondary"><i class="fas fa-check"></i></span>Nejvyšší pozice v nabídkách práce
+                                </li>
+                                <li class="list-group-item font-weight-normal">
+                                    <span class="icon-secondary"><i class="fas fa-check"></i></span>Nejvyšší pozice v naší síti uchazečů
+                                </li>
+                                <li class="list-group-item font-weight-normal">
+                                    <span class="icon-secondary"><i class="fas fa-check"></i></span>Nejlepší řešení pro budování a podporu vaší značky
                                 </li>
                             </ul>
                         </div>
@@ -151,14 +163,11 @@
             </div>
         </div>
     </section>
-    <section class="section section-lg bg-white line-bottom-light">
+    <section class="section section-lg bg-white line-bottom-light" id="faq">
         <div class="container">
             <div class="row justify-content-center mb-4 mb-lg-6">
                 <div class="col-12 col-lg-8 text-center">
                     <h1 class="display-3 mb-4">Časté dotazy</h1>
-                    <p class="lead text-gray">
-                        Nejčastější dotazy týkající se placených služeb
-                    </p>
                 </div>
             </div>
             <div class="row justify-content-center">
@@ -166,41 +175,168 @@
                     <div class="accordion">
                         <div class="card card-sm card-body border border-light rounded mb-3">
                             <div data-target="#panel-1" class="accordion-panel-header" data-toggle="collapse" role="button" aria-expanded="false" aria-controls="panel-1">
-                                <span class="h6 mb-0">Obnovuje se propagace automaticky, po skončení každého období?</span>
+                                <span class="h6 mb-0">Čím se lišíme od Juristicu, Jobs a dalších portálů?</span>
                                 <span class="icon"><i class="fas fa-angle-down"></i></span>
                             </div>
                             <div class="collapse" id="panel-1">
                                 <div class="pt-3">
+                                    <p>
+                                        Inzeráty, které jsou publikované na webu PravniPozice.cz, jsou především skutečně vidět mezi všemi právníky v České republice! Prémiové a promované inzeráty totiž podporujeme placenou reklamou na internetu a v médiích.  Koneckonců, tak jak jste se o nás dozvěděli vy, tak se o nás dozvěděli i všichni ostatní lidé z právní sféry.
+                                    </p>
                                     <p class="mb-0">
-                                        Nikoliv, nejedná se opakující platby (platby typu recurring), pokud tedy budete chtít propagaci prodloužit na další období,
-                                        je třeba vytvořit novou objednávku.
+                                        Nabízíme daleko sofistikovanější řešení nežli Juristic a mnohem lepší zacílení nežli se vám dostane od portálů typu Jobs. My jsme zaměřeni výhradně na hledání lidí, kteří mají zájem pracovat v advokátních, notářských či exekutorských kancelářích, v právních odděleních firem či na právních odborech ve státní správě.
                                     </p>
                                 </div>
                             </div>
                         </div>
                         <div class="card card-sm card-body border border-light rounded mb-3">
                             <div data-target="#panel-2" class="accordion-panel-header" data-toggle="collapse" role="button" aria-expanded="false" aria-controls="panel-2">
-                                <span class="h6 mb-0">Kde najdu doklad k platbě propagace?</span>
+                                <span class="h6 mb-0">Můžu publikovat inzerát zdarma?</span>
                                 <span class="icon"><i class="fas fa-angle-down"></i></span>
                             </div>
                             <div class="collapse" id="panel-2">
                                 <div class="pt-3">
+                                    <p>
+                                        Ano, určitě! V tomto jsme stejní jako například Juristic. Určitě tu můžete publikovat inzerát zdarma. Jediné, co před publikací budeme chtít, je ověření vaší emailové adresy. Chceme, aby tu byly jen skutečně vážně míněné nabídky práce pro právníky.
+                                    </p>
                                     <p class="mb-0">
-                                        Ke každé platbě naleznete po přihlášení ve svém profilu fakturu vystavenou na fakturační údaje, které jste zadali při pregistraci nebo
-                                        před první objednávkou.
+                                        Pokud se tu ale nachází více nabídek z vašeho kraje či města, určitě zvažte některou z forem placené inzerce. Výrazně tím posílíte šance na získání pozornosti kvalitních uchazečů.
                                     </p>
                                 </div>
                             </div>
                         </div>
                         <div class="card card-sm card-body border border-light rounded mb-3">
                             <div data-target="#panel-3" class="accordion-panel-header" data-toggle="collapse" role="button" aria-expanded="false" aria-controls="panel-3">
-                                <span class="h6 mb-0">Nevyhovuje mi ani jeden balíček, je možné sestavit plán propagace a služeb na míru?</span>
+                                <span class="h6 mb-0">Jaký smysl mají prémiové a promované inzeráty (placená inzerce)?</span>
                                 <span class="icon"><i class="fas fa-angle-down"></i></span>
                             </div>
                             <div class="collapse" id="panel-3">
                                 <div class="pt-3">
+                                    <p>
+                                        Placenou inzerci zvažte zejména tehdy, když potřebujete najít někoho co nejrychleji.
+                                    </p>
+                                    <p>
+                                        Díky placené inzerci bude váš inzerát totiž daleko výrazněji na očích a bude po dobu čtrnácti dnů umístěn na předních místech našeho webu. Na úplně prvních místech se tu zobrazují prémiové inzeráty a poté promované inzeráty. A teprve pak uchazeči vidí inzerci zadávanou zdarma.
+                                    </p>
+                                    <p>
+                                        Platby za prémiové a promované inzeráty nám navíc umožňují, abychom právě tyto inzeráty podpořili na internetu a v sociálních sítích, a to jak formou placené digitální reklamy (na Facebooku, Instagramu a v reklamní síti Google), tak formou uvedení vašich prémiových a promovaných inzerátů newsletterech určených uchazečům o práci.
+                                    </p>
+                                    <p>
+                                        Díky tomu, se prémiovým a promovaným inzerátům dostane daleko větší pozornosti a mají tak daleko vyšší šanci na rychlé oslovení velkého počtu kvalitních uchazečů.
+                                    </p>
                                     <p class="mb-0">
-                                        Ano, i toto je možné. Pokud máte zájem o indiviuální plán služeb a propagace, neváhejte se nám ozvat skrze emailovou adresu
+                                        Některou z forem placené inzerce (prémiový inzerát nebo promovaný inzerát) zvažte zejména tehdy, pokud se na webu PravniPozice.cz nachází více nabídek z Vašeho města či kraje.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card card-sm card-body border border-light rounded mb-3">
+                            <div data-target="#panel-4" class="accordion-panel-header" data-toggle="collapse" role="button" aria-expanded="false" aria-controls="panel-4">
+                                <span class="h6 mb-0">Chci prémiový či promovaný inzerát. Jak na to?</span>
+                                <span class="icon"><i class="fas fa-angle-down"></i></span>
+                            </div>
+                            <div class="collapse" id="panel-4">
+                                <div class="pt-3">
+                                    <p>
+                                        Pokud jste tu poprvé a žádný inzerát jste ještě nepublikovali, klikněte na "Vložit inzerát". Po vytvoření konceptu inzerátu budete vyzvání, abyste si zvolili heslo do sekce pro správu inzerátů. Po ověření vaší emailové adresy si v sekci pro správu inzerátů můžete váš inzerát jakkoliv upravovat a můžete jej také podpořit některou z forem placené inzerce.
+                                    </p>
+                                    <p>
+                                        Pokud jste u nás už inzerát někdy publikovali, při každé další vaší návštěvě se přihlaste rovnou do sekce pro správu vašich inzerátů. Odtud můžete editovat vaše inzeráty.
+                                    </p>
+                                    <p class="mb-0">
+                                        Pokud potřebujete poradit, dejte nám prosím vědět na <a href="mailto:info@pravnipozice.cz">info@pravnipozice.cz</a>.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card card-sm card-body border border-light rounded mb-3">
+                            <div data-target="#panel-5" class="accordion-panel-header" data-toggle="collapse" role="button" aria-expanded="false" aria-controls="panel-5">
+                                <span class="h6 mb-0">Proč musím do inzerátu zadávat odměnu?</span>
+                                <span class="icon"><i class="fas fa-angle-down"></i></span>
+                            </div>
+                            <div class="collapse" id="panel-5">
+                                <div class="pt-3">
+                                    <p>
+                                        Protože to uchazeči o práci chtějí vědět. Pracovní trh s právníky se za poslední roky výrazně proměnil. Je daleko těžší zaujmout a přilákat dobré a kvalitní lidi. Jedním z důvodů je i to, že právníků hledajících práci je výrazně méně nežli dříve.
+                                    </p>
+                                    <p>
+                                        Je nám jasné, že jako zaměstnavatel nemůžete nabízet stejnou odměnu rozdílně kvalifikovaným lidem. Seniorní právník s 10 letou praxí určitě nečeká, že bude brát stejně jako člověk, který právě skončil školu. Stejně tak koncipient v prvním roce nebo v třetím roce koncipientury přináší rozdílný přínos pro svého zaměstnavatele a taktéž pochopí, že čerstvě po škole (navíc třeba bez předchozí studentské praxe či stáže) bude brát ze začátku méně nežli zkušenější kolegové.
+                                    </p>
+                                    <p>
+                                        Jinými slovy, zadání rozpětí nabízené odměny do inzerátu poskytuje dostatečný prostor pro zaměstnavatele, aby ocenil nejkvalitnější uchazeče, a zároveň poskytuje dostatečnou indikaci uchazečům, zda se o práci u Vás chtějí ucházet či nikoliv.
+                                    </p>
+                                    <p class="mb-0">
+                                        Jeden tip: Pokud máte pocit, že si jako zaměstnavatel nemůžete dovolit nabídnout dostatečně zajímavou odměnu pro kvalitní uchazeče (nebo pokud jste prostě vázání tabulkovými odměnami), zkuste uchazeče více zaujmout v textu vaší inzerce. Dnes totiž platí daleko více nežli kdy dříve, že uchazeči se o svém budoucím působišti nerozhodují jen na základě výše nabízené odměny.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card card-sm card-body border border-light rounded mb-3">
+                            <div data-target="#panel-6" class="accordion-panel-header" data-toggle="collapse" role="button" aria-expanded="false" aria-controls="panel-6">
+                                <span class="h6 mb-0">Jak mě budou uchazeči o práci kontaktovat?</span>
+                                <span class="icon"><i class="fas fa-angle-down"></i></span>
+                            </div>
+                            <div class="collapse" id="panel-6">
+                                <div class="pt-3">
+                                    <p class="mb-0">
+                                        Emailem. Upustili jsme od nutnosti uvádět telefonní kontakt na zaměstnavatele. Všichni uchazeči totiž daleko raději volí emailovou formu komunikace.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card card-sm card-body border border-light rounded mb-3">
+                            <div data-target="#panel-7" class="accordion-panel-header" data-toggle="collapse" role="button" aria-expanded="false" aria-controls="panel-7">
+                                <span class="h6 mb-0">Dozvím se, kolik lidí vlastně skutečně uvidí můj inzerát?</span>
+                                <span class="icon"><i class="fas fa-angle-down"></i></span>
+                            </div>
+                            <div class="collapse" id="panel-7">
+                                <div class="pt-3">
+                                    <p>
+                                        Ano, v sekci pro správu inzerátů je u každého inzerátu zřetelně vidět, kolik lidí vidělo vaši nabídku a kolik lidí si rozkliklo nabídku a přečetli si podrobně Vaši nabídku.
+                                    </p>
+                                    <p class="mb-0">
+                                        Pokud nemáte uspokojivý počet odpovědí od uchazečů, zvažte některou z forem placené inzerce (prémiový nebo promovaný inzerát). Případně zvažte změnu formulace Vaší nabídky.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card card-sm card-body border border-light rounded mb-3">
+                            <div data-target="#panel-8" class="accordion-panel-header" data-toggle="collapse" role="button" aria-expanded="false" aria-controls="panel-8">
+                                <span class="h6 mb-0">Kde najdu doklad k platbě za prémiový či promovaný inzerát?</span>
+                                <span class="icon"><i class="fas fa-angle-down"></i></span>
+                            </div>
+                            <div class="collapse" id="panel-8">
+                                <div class="pt-3">
+                                    <p>
+                                        Ke každé vaší platbě naleznete v sekci pro správu inzerátů fakturu vystavenou na fakturační údaje, které jste zadali před vaší první objednávkou (fakturační údaje si můžete vyplnit přímo v sekci "Můj profil").
+                                    </p>
+                                    <p class="mb-0">
+                                        Pokud nemůžete cokoliv dohledat nebo potřebujete s čímkoliv poradit, dejte nám prosím vědět na <a href="mailto:info@pravnipozice.cz">info@pravnipozice.cz</a>.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card card-sm card-body border border-light rounded mb-3">
+                            <div data-target="#panel-9" class="accordion-panel-header" data-toggle="collapse" role="button" aria-expanded="false" aria-controls="panel-9">
+                                <span class="h6 mb-0">Obnovuje se placená propagace automaticky?</span>
+                                <span class="icon"><i class="fas fa-angle-down"></i></span>
+                            </div>
+                            <div class="collapse" id="panel-9">
+                                <div class="pt-3">
+                                    <p class="mb-0">
+                                        Ne. Pokud se vám neozve dostatečný počet uchazečů v období platnosti vaší placené inzerce (14 dnů), zkuste udělat změny v textu vašeho inzerátu. Zamyslete se také nad tím, zda jste sestavili váš profil (profil zaměstnavatele) dostatečně atraktivně pro uchazeče. Teprve poté vytvořte novou objednávku k placené propagaci.                                      </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card card-sm card-body border border-light rounded mb-3">
+                            <div data-target="#panel-10" class="accordion-panel-header" data-toggle="collapse" role="button" aria-expanded="false" aria-controls="panel-10">
+                                <span class="h6 mb-0">Mám jiný dotaz...</span>
+                                <span class="icon"><i class="fas fa-angle-down"></i></span>
+                            </div>
+                            <div class="collapse" id="panel-10">
+                                <div class="pt-3">
+                                    <p class="mb-0">
+                                        Skvěle, napište nám prosím na
                                         <a href="mailto:info@pravnipozice.cz">info@pravnipozice.cz</a>.
                                     </p>
                                 </div>

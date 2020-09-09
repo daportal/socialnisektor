@@ -21,6 +21,9 @@ final class ThePay
     /** @var Context */
     private $database;
 
+    const PLAN_1 = 1250;
+    const PLAN_2 = 4999;
+
     public function __construct(Settings $settings, Context $database)
     {
         $this->config = new \TpMerchantConfig();
@@ -73,16 +76,16 @@ final class ThePay
                         $this->database->table('invoices')->insert([
                             'user_id' => $stateCheck->getMerchantData(),
                             'created' => new DateTime(),
-                            'plan' => $stateCheck->getValue() == 999 ? 1 : 2,
+                            'plan' => $stateCheck->getValue() == self::PLAN_1 ? 1 : 2,
                             'price' => $stateCheck->getValue(),
                             'payment_id' => $stateCheck->getPaymentId()
                         ]);
 
                         $expiration = new DateTime();
-                        $expiration->add(new \DateInterval('P1M'));
+                        $expiration->add(new \DateInterval('P14D'));
 
                         $this->database->table('users')->get($stateCheck->getMerchantData())->update([
-                            'paid' => $stateCheck->getValue() == 999 ? 1 : 2,
+                            'paid' => $stateCheck->getValue() == self::PLAN_1 ? 1 : 2,
                             'expiration' => $expiration
                         ]);
                     } catch (UniqueConstraintViolationException $ex) {

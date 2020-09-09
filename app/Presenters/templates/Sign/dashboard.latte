@@ -9,7 +9,7 @@
                     <p class="lead px-5">
                         Správa vložených inzerátů
                         {if $user->getIdentity()->paid !== 0 && $user->getIdentity()->expiration >= new Nette\Utils\DateTime()}
-                            <br><span class="badge badge-warning">{if $user->getIdentity()->paid == 1}Promování inzerátů{else}Prémiové služby{/if} aktivní do: {$user->getIdentity()->expiration|date:'d.m.Y'}</span>
+                            <br><span class="badge badge-warning">{if $user->getIdentity()->paid == 1}Promování inzerátů{else}Prémiové inzeráty{/if} aktivní do: {$user->getIdentity()->expiration|date:'d.m.Y'}</span>
                         {/if}
                     </p>
                 </div>
@@ -18,7 +18,9 @@
     </section>
     {if $user->isLoggedIn() && !$user->getIdentity()->verified}
         <div class="alert alert-warning alert-main mb-0 text-center font-weight-bold">
-            Váš email nebyl doposud ověřen, pokud tak neučiníte prostřednictví odkazu zaslaného na email, Vaše inzeráty nebudou aktivovány. <a n:href="resendVerify!" class="btn btn-outline-white btn-sm ml-2">Poslat ověřovací email znovu</a>
+            Váš email nebyl doposud ověřen! Prosím ověřte váš email kliknutím na odkaz, který jsme právě zaslali na váš email. Po ověření budou vaše inzeráty publikovány. Pokud nemůžete ověřovací email nalézt, podívejte se prosím do nevyžádané nebo hromadné pošty ve vaší emailové schránce.
+
+            <a n:href="resendVerify!" class="btn btn-outline-white btn-sm ml-2">Poslat ověřovací email znovu</a>
         </div>
     {/if}
 
@@ -37,7 +39,7 @@
                                     <strong><i class="fal fa-fw fa-map-marker mr-1"></i> Místo výkonu práce:</strong><br>{$item->place}
                                 </p>
                                 <p class="font-small">
-                                    <strong><i class="fal fa-fw fa-money-bill mr-1"></i> Platové rozpětí:</strong><br>{$item->salary_from|number:0,',',' '} - {$item->salary_to|number:0,',',' '} Kč
+                                    <strong><i class="fal fa-fw fa-money-bill mr-1"></i> Odměna (rozpětí):</strong><br>{$item->salary_from|number:0,',',' '} - {$item->salary_to|number:0,',',' '} Kč
                                 </p>
 
                                 <a n:href="Homepage:detail $item->title, $item->id" class="btn btn-outline-gray"><i class="fal fa-fw fa-search mr-1"></i> Náhled</a>
@@ -51,10 +53,10 @@
                                         <a class="nav-link" href="#free{$item->id}" data-toggle="tab"><i class="fal fa-stop-circle mr-1"></i> Nyní</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link active" href="#paid{$item->id}" data-toggle="tab"><i class="fal fa-arrow-alt-circle-up mr-1"></i> S placenou propagací</a>
+                                        <a class="nav-link active" href="#paid{$item->id}" data-toggle="tab"><i class="fal fa-arrow-alt-circle-up mr-1"></i> Promovaný inzerát</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link" href="#premium{$item->id}" data-toggle="tab"><i class="fal fa-arrow-alt-circle-up mr-1"></i> S prémiovým balíčkem</a>
+                                        <a class="nav-link" href="#premium{$item->id}" data-toggle="tab"><i class="fal fa-arrow-alt-circle-up mr-1"></i> Prémiový inzerát</a>
                                     </li>
                                 </ul>
 
@@ -113,8 +115,10 @@
                                                 <td class="text-center"><s class="text-muted">{$item->stats['7d'][1]}x</s> <span class="text-primary">{$item->stats['7dpaid'][1]}x</span></td>
                                             </tr>
                                         </table>
-                                        <p class="font-small">Zakoupením propagace dále získate...</p>
-                                        <p class="text-center"><a n:href="Sign:pay 1" class="btn btn-secondary mt-2">Zakoupit propagaci <i class="fal fa-arrow-right ml-3"></i></a></p>
+                                        <p class="font-small mt-3">
+                                            Po ověření vaší emailové adresy bude váš inzerát publikován v režimu zdarma vkládané inzerce. Pokud je ve vašem městě či kraji více publikovaných nabídek práce pro právníky, doporučujeme vám zvážit některou z forem placené propagace, a to buď zakoupením promovaného inzerátu nebo prémiového inzerátu.  Více k tomu <a n:href="Homepage:pricing#faq" target="_blank">zde</a>.
+                                        </p>
+                                        <p class="text-center"><a n:href="Sign:pay 1" class="btn btn-secondary mt-2">Zakoupit promovaný inzerát <i class="fal fa-arrow-right ml-3"></i></a></p>
                                     </div>
                                     <div class="tab-pane" id="premium{$item->id}" role="tabpanel">
                                         <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
@@ -139,8 +143,10 @@
                                                 <td class="text-center"><s class="text-muted">{$item->stats['7d'][1]}x</s> <span class="text-secondary">{$item->stats['7dpremium'][1]}x</span></td>
                                             </tr>
                                         </table>
-                                        <p class="font-small">Zakoupením prémiového balíčku dále získate...</p>
-                                        <p class="text-center"><a n:href="Sign:pay 2" class="btn btn-secondary mt-2">Zakoupit prémiový balíček <i class="fal fa-arrow-right ml-3"></i></a></p>
+                                        <p class="font-small mt-3">
+                                            Po ověření vaší emailové adresy bude váš inzerát publikován v režimu zdarma vkládané inzerce. Pokud je ve vašem městě či kraji více publikovaných nabídek práce pro právníky, doporučujeme vám zvážit některou z forem placené propagace, a to buď zakoupením promovaného inzerátu nebo prémiového inzerátu.  Více k tomu <a n:href="Homepage:pricing#faq" target="_blank">zde</a>.
+                                        </p>
+                                        <p class="text-center"><a n:href="Sign:pay 2" class="btn btn-secondary mt-2">Zakoupit prémiový inzerát <i class="fal fa-arrow-right ml-3"></i></a></p>
                                     </div>
                                 </div>
                             </div>

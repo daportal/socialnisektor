@@ -51,7 +51,7 @@ final class SignPresenter extends BasePresenter
             $this->redirect('Sign:in');
         }
 
-        $listing = $this->listings->get($id);
+        $this->template->listing = $listing = $this->listings->get($id);
 
         if ($this->getUser()->getId() != $listing->user_id) {
             $this->redirect('Homepage:');
@@ -116,16 +116,16 @@ final class SignPresenter extends BasePresenter
         }
 
         if ($this->getUser()->getIdentity()->company == '' || $this->getUser()->getIdentity()->ic == null || $this->getUser()->getIdentity()->street == null || $this->getUser()->getIdentity()->city == null || $this->getUser()->getIdentity()->zip == null) {
-            $this->flashMessage('Fakturační údaje jsou nekompletní, prosím doplňte je před tím, než budete pokračovat na objednávku.', 'danger');
+            $this->flashMessage('Fakturační údaje jsou nekompletní, prosím doplňte je před tím, než budete pokračovat v objednávce.', 'danger');
             $this->redirect('Sign:profile');
         }
 
         switch ($id) {
             case 1:
-                $price = 999;
+                $price = ThePay::PLAN_1;
                 break;
             case 2:
-                $price = 4999;
+                $price = ThePay::PLAN_2;
                 break;
             default:
                 $this->error('Nesprávná hodnota balíčku', IResponse::S400_BAD_REQUEST);
@@ -207,7 +207,7 @@ final class SignPresenter extends BasePresenter
             ->setRequired('Musíte zadat titulek inzerátu.')
             ->addRule(Form::MAX_LENGTH, 'Maximální délka popisku je %d znaků.', 140);
 
-        $form->addText('company', 'Společnost')
+        $form->addText('company', 'Kdo hledá')
             ->setHtmlAttribute('placeholder', 'Firma s.r.o.')
             ->setRequired('Musíte zadat název společnosti/organizace.')
             ->addRule(Form::MAX_LENGTH, 'Maximální délka popisku je %d znaků.', 250);
@@ -227,17 +227,17 @@ final class SignPresenter extends BasePresenter
             ->setRequired('Musíte uvést místo výkonu práce.')
             ->addRule(Form::MAX_LENGTH, 'Maximální délka místa výkonu práce je %d znaků.', 160);
 
-        $form->addText('salary_from', 'Mzda od (Kč)')
+        $form->addText('salary_from', 'Odměna od (Kč)')
             ->setHtmlAttribute('placeholder', '30000')
             ->setRequired('Mzdové rozpětí je povinné.')
             ->addRule(Form::INTEGER, 'Mzdové rozpětí musí být celé číslo.');
 
-        $form->addText('salary_to', 'Mzda do (Kč)')
+        $form->addText('salary_to', 'Odměna do (Kč)')
             ->setHtmlAttribute('placeholder', '60000')
             ->setRequired('Mzdové rozpětí je povinné.')
             ->addRule(Form::INTEGER, 'Mzdové rozpětí musí být celé číslo.');
 
-        $form->addTextArea('content', 'Popis', 10, 10);
+        $form->addTextArea('content', 'Text inzerátu', 10, 10);
 
         $form->addCheckbox('terms')
             ->setRequired('Musíte souhlasit s podmínkami služby.')
@@ -356,7 +356,7 @@ final class SignPresenter extends BasePresenter
         if ($values->image->isOk() && $values->image->isImage()) {
             /** @var Image $image */
             $image = $values->image->toImage();
-            $image->resize(400, null, Image::FIT);
+            $image->resize(400, 400, Image::FIT);
 
             $this->cdn->upload('logos/' . $this->getUser()->getId() . '.png', $image->toString(Image::PNG), 'image/png');
         }

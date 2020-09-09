@@ -15,7 +15,9 @@
     </section>
     {if $user->isLoggedIn() && !$user->getIdentity()->verified}
         <div class="alert alert-warning alert-main mb-0 text-center font-weight-bold">
-            Váš email nebyl doposud ověřen, pokud tak neučiníte prostřednictví odkazu zaslaného na email, Vaše inzeráty nebudou aktivovány. <a n:href="resendVerify!" class="btn btn-outline-white btn-sm ml-2">Poslat ověřovací email znovu</a>
+            Váš email nebyl doposud ověřen! Prosím ověřte váš email kliknutím na odkaz, který jsme právě zaslali na váš email. Po ověření budou vaše inzeráty publikovány.
+
+            <a n:href="resendVerify!" class="btn btn-outline-white btn-sm ml-2">Poslat ověřovací email znovu</a>
         </div>
     {/if}
 
@@ -171,7 +173,7 @@
                         <div class="list-group list-group-flush">
                             {foreach $invoices as $invoice}
                                 <a n:href="Sign:invoice $invoice->id" class="list-group-item list-group-item-action">
-                                    <i class="fal fa-file-invoice mr-2"></i> Faktura #{$invoice->id|padLeft:6:0} - {$invoice->created|date:'d. m. Y'}
+                                    <i class="fal fa-file-invoice mr-2"></i> Faktura #{$invoice->created->format('Y')}{$invoice->created->format('m')}{$invoice->id|padLeft:4:0} - {$invoice->created|date:'d. m. Y'}
                                 </a>
                             {/foreach}
                         </div>
