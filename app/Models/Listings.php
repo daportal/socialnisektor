@@ -33,7 +33,9 @@ final class Listings
     /** @var Settings */
     private $settings;
 
-    const REGIONS = [0 => "Hlavní město Praha", "Karlovarský kraj", "Ústecký kraj", "Liberecký kraj", "Plzeňský kraj", "Středočeský kraj", "Jihočeský kraj", "Královehradecký kraj", "Pardubický kraj", "kraj Vysočina", "Moravskoslezský kraj", "Olomoucký kraj", "Jihomoravský kraj", "Zlínský kraj"];
+    const REGIONS = [1 => "Hlavní město Praha", "Karlovarský kraj", "Ústecký kraj", "Liberecký kraj", "Plzeňský kraj", "Středočeský kraj", "Jihočeský kraj", "Královehradecký kraj", "Pardubický kraj", "kraj Vysočina", "Moravskoslezský kraj", "Olomoucký kraj", "Jihomoravský kraj", "Zlínský kraj"];
+
+    const REGIONS_TRANSFORMED = [1 => 'hlavni-mesto-praha', 'karlovarsky-kraj', 'ustecky-kraj', 'liberecky-kraj', 'plzensky-kraj', 'stredocesky-kraj', 'jihocesky-kraj', 'kralovehradecky-kraj', 'pardubicky-kraj', 'kraj-vysocina', 'moravskoslezsky-kraj', 'olomoucky-kraj', 'jihomoravsky-kraj', 'zlinsky-kraj'];
 
     public function __construct(Context $database, Authenticator $authenticator, User $user, Mailer $mailer, Settings $settings)
     {
@@ -134,14 +136,14 @@ final class Listings
      * @param string $order
      * @return array
      */
-    public function getList(int $limit, int $offset, ?int $region, string $order = 'inserted DESC') : array
+    public function getList(int $limit, int $offset, ?string $region, string $order = 'inserted DESC') : array
     {
         if ($region !== null) {
             return $this->database->query("
                 SELECT listings.*, users.expiration, users.paid, users.company FROM listings JOIN users ON listings.user_id = users.id 
                 WHERE users.verified = 1 AND place = ? 
                 ORDER BY users.paid DESC, users.expiration DESC, users.registered DESC, ? LIMIT ? OFFSET ?
-            ", self::REGIONS[$region], new SqlLiteral($order), $limit, $offset)->fetchAll();
+            ", $this->reverseSearch($region), new SqlLiteral($order), $limit, $offset)->fetchAll();
         } else {
             return $this->database->query("
                 SELECT listings.*, users.expiration, users.paid, users.company FROM listings JOIN users ON listings.user_id = users.id 
@@ -149,6 +151,13 @@ final class Listings
                 ORDER BY users.paid DESC, users.expiration DESC, users.registered DESC, ? LIMIT ? OFFSET ?
             ", new SqlLiteral($order), $limit, $offset)->fetchAll();
         }
+    }
+
+    private function reverseSearch(string $webalized) : string
+    {
+        $id = array_search($webalized, self::REGIONS_TRANSFORMED);
+
+        return self::REGIONS[$id];
     }
 
     /**
@@ -166,11 +175,17 @@ final class Listings
     /**
      * @return int
      */
-    public function getTotalCount() : int
+    public function getTotalCount(?string $region) : int
     {
-        return $this->database->query("
-            SELECT COUNT(*) FROM listings JOIN users ON listings.user_id = users.id WHERE users.verified = 1
-        ")->fetchField();
+        if ($region !== null) {
+            return $this->database->query("
+                SELECT COUNT(*) FROM listings JOIN users ON listings.user_id = users.id WHERE users.verified = 1 AND place = ?
+            ", $this->reverseSearch($region))->fetchField();
+        } else {
+            return $this->database->query("
+                SELECT COUNT(*) FROM listings JOIN users ON listings.user_id = users.id WHERE users.verified = 1
+            ")->fetchField();
+        }
     }
 
     /**

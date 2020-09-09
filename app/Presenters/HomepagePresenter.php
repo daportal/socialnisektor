@@ -12,10 +12,12 @@ final class HomepagePresenter extends BasePresenter
 
     public function renderDefault(int $page = 1, string $order = '', ?string $region = null)
     {
+        $this->template->activeRegion = array_search($region, Listings::REGIONS_TRANSFORMED);
+
         $paginator = new Paginator();
-        $paginator->setItemsPerPage(10);
+        $paginator->setItemsPerPage(2);
         $paginator->setPage($page);
-        $paginator->setItemCount($this->listings->getTotalCount());
+        $paginator->setItemCount($this->listings->getTotalCount(Helpers::falseToNull($region)));
 
         switch ($order) {
             case '':
@@ -32,15 +34,9 @@ final class HomepagePresenter extends BasePresenter
                 break;
         }
 
-        $transformed = array_map(function ($item) {
-            return Strings::webalize($item);
-        }, Listings::REGIONS);
+        $this->getSession('listings')->queue = $this->listings->getList(80, 0, Helpers::falseToNull($region), $orderBy);
 
-        $this->template->activeRegion = $activeRegion = array_search($region, $transformed);
-
-        $this->getSession('listings')->queue = $this->listings->getList(80, 0, Helpers::falseToNull($activeRegion), $orderBy);
-
-        $this->template->listings = $listings = $this->listings->getList($paginator->getLength(), $paginator->getOffset(), Helpers::falseToNull($activeRegion), $orderBy);
+        $this->template->listings = $listings = $this->listings->getList($paginator->getLength(), $paginator->getOffset(), Helpers::falseToNull($region), $orderBy);
         $this->template->paginator = $paginator;
         $this->template->regions = Listings::REGIONS;
         $this->template->order = $order;
