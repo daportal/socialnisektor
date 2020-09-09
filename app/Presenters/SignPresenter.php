@@ -239,6 +239,8 @@ final class SignPresenter extends BasePresenter
 
         $form->addTextArea('content', 'Text inzerátu', 10, 10);
 
+        $form->addCheckbox('hourly', 'Hodinová sazba');
+
         $form->addCheckbox('terms')
             ->setRequired('Musíte souhlasit s podmínkami služby.')
             ->addRule(Form::EQUAL, 'Bez udělení souhlasu s podmínkami používání a ochrany osobních údajů není možné formulář odeslat.', true);

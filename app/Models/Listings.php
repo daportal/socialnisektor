@@ -67,6 +67,7 @@ final class Listings
             'place' => $values->place,
             'salary_from' => $values->salary_from,
             'salary_to' => $values->salary_to,
+            'hourly' => $values->hourly,
             'content' => $this->normalizeHtml($values->content)
         ])->getPrimary();
 
@@ -104,6 +105,7 @@ final class Listings
             'place' => $values->place,
             'salary_from' => $values->salary_from,
             'salary_to' => $values->salary_to,
+            'hourly' => $values->hourly,
             'content' => $this->normalizeHtml($values->content)
         ]);
     }
