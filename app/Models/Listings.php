@@ -110,7 +110,7 @@ final class Listings
 
     private function normalizeHtml(string $input) : string
     {
-        $html = new \DOMDocument();
+        $html = new \DOMDocument('5.0', 'utf-8');
         $html->loadHtml(strip_tags($input, '<p><ul><ol><li><i><b><strong><em><br>'), LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
 
         $xpath = new \DOMXPath($html);
