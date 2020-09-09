@@ -335,8 +335,7 @@ final class SignPresenter extends BasePresenter
             ->addRule(Form::MAX_FILE_SIZE, 'Maximální velikost souboru je 32 MB.', 32 * 1024 * 1024);
 
         $form->addTextArea('desc', 'Profil společnosti', 10, 8)
-            ->setHtmlAttribute('placeholder', 'Popište stručně profil Vaší společnosti a představte ji uchazečům o zaměstnání')
-            ->addRule(Form::MAX_LENGTH, 'Profil společnosti může obsahovat maximálně 250 znaků.', 250);
+            ->setHtmlAttribute('placeholder', 'Popište stručně profil Vaší společnosti a představte ji uchazečům o zaměstnání');
 
         $form->addText('web', 'Odkaz na web')
             ->setHtmlAttribute('placeholder', 'https://priklad.cz')
