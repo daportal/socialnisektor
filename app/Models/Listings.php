@@ -140,13 +140,13 @@ final class Listings
             return $this->database->query("
                 SELECT listings.*, users.expiration, users.paid, users.company FROM listings JOIN users ON listings.user_id = users.id 
                 WHERE users.verified = 1 AND place = ? 
-                ORDER BY users.paid DESC, users.expiration DESC, ? LIMIT ? OFFSET ?
+                ORDER BY users.paid DESC, users.expiration DESC, users.registered DESC, ? LIMIT ? OFFSET ?
             ", self::REGIONS[$region], new SqlLiteral($order), $limit, $offset)->fetchAll();
         } else {
             return $this->database->query("
                 SELECT listings.*, users.expiration, users.paid, users.company FROM listings JOIN users ON listings.user_id = users.id 
                 WHERE users.verified = 1 
-                ORDER BY users.paid DESC, users.expiration DESC, ? LIMIT ? OFFSET ?
+                ORDER BY users.paid DESC, users.expiration DESC, users.registered DESC, ? LIMIT ? OFFSET ?
             ", new SqlLiteral($order), $limit, $offset)->fetchAll();
         }
     }
