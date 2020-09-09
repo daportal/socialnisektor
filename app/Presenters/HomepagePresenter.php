@@ -15,7 +15,7 @@ final class HomepagePresenter extends BasePresenter
         $this->template->activeRegion = array_search($region, Listings::REGIONS_TRANSFORMED);
 
         $paginator = new Paginator();
-        $paginator->setItemsPerPage(2);
+        $paginator->setItemsPerPage(10);
         $paginator->setPage($page);
         $paginator->setItemCount($this->listings->getTotalCount(Helpers::falseToNull($region)));
 
