@@ -111,7 +111,7 @@ final class Listings
     private function normalizeHtml(string $input) : string
     {
         $html = new \DOMDocument('5.0', 'utf-8');
-        $html->loadHtml(strip_tags($input, '<p><ul><ol><li><i><b><strong><em><br>'), LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+        $html->loadHtml(mb_convert_encoding(strip_tags($input, '<p><ul><ol><li><i><b><strong><em><br>'), 'HTML-ENTITIES', 'UTF-8'), LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
 
         $xpath = new \DOMXPath($html);
         $nodes = $xpath->query('//@*');
