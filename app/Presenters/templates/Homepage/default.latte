@@ -85,7 +85,7 @@
                                         <div class="py-3">
 
                                             <p class="mb-2 font-small">
-                                                <strong><i class="fa fa-map-marker mr-1"></i> Místo:</strong><br> {$item->place}
+                                                <strong><i class="fa fa-map-marker mr-1"></i> Místo:</strong><br>{$item->place}
                                             </p>
                                             {*}
                                             <p class="mb-0 font-small">
@@ -93,7 +93,7 @@
                                             </p>
                                             {*}
 
-                                            <a n:href="Homepage:detail $item->title, $item->id" class="btn btn-warning mt-3 mb-3 mb-md-0 stretched-link"><i class="fal fa-search mr-2"></i> Odměna a podrobnosti</a>
+                                            <a n:href="Homepage:detail $item->title, $item->id" class="btn btn-warning text-nowrap stretched-link"><i class="fal fa-search mr-2"></i> Odměna a podrobnosti</a>
 
                                         </div>
                                     </div>
@@ -105,14 +105,23 @@
                     <div class="col-12">
                         <div class="card shadow-soft bg-white border-light animate-up-3 text-gray mb-3">
                             <div class="card-body py-3">
-                                <div class="d-flex flex-column flex-md-row justify-content-between align-items-left align-items-md-center">
-                                    <h5 class="w-100 w-md-50 mb-0">{$item->title}<br><small class="">{$item->jobtitle}</small></h5>
+                                <div class="row align-items-center">
+                                    <div class="col-sm-9">
+                                        <h5>{$item->title}<br><small class="">{$item->jobtitle}</small></h5>
 
-                                    <p class="mb-0 py-3 py-md-0 font-small text-md-center">
-                                        <strong><i class="fa fa-map-marker mr-1"></i>Místo:</strong><br>{$item->place}
-                                    </p>
+                                        <p class="mb-0 font-small">
+                                            {$item->desc}
+                                        </p>
+                                    </div>
+                                    <div class="col-sm-3 text-center position-static">
+                                        <div class="py-3">
+                                            <p class="mb-2 font-small">
+                                                <strong><i class="fa fa-map-marker mr-1"></i>Místo:</strong><br>{$item->place}
+                                            </p>
 
-                                    <a n:href="Homepage:detail $item->title, $item->id" class="btn btn-secondary text-nowrap stretched-link"><i class="fal fa-search mr-2"></i> Odměna a podrobnosti</a>
+                                            <a n:href="Homepage:detail $item->title, $item->id" class="btn btn-secondary text-nowrap stretched-link"><i class="fal fa-search mr-2"></i> Odměna a podrobnosti</a>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -140,4 +149,40 @@
         </nav>
     </div>
 </section>
+
+<div class="toasts d-none d-md-block">
+    {foreach $toasts as $toast}
+        <div class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header bg-gradient-warning text-white">
+                <i class="fal fa-search mr-2"></i>
+                <strong class="mr-auto">Zobrazení inzerátu</strong>
+                <small class="text-muted">před {rand(2, 59)} minutami</small>
+                <button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="toast-body">
+                Někdo si prohlédl nabídku <strong>{$toast->title}</strong>
+            </div>
+        </div>
+    {/foreach}
+</div>
+{/block}
+
+{block scripts}
+<script>
+    $(function() {
+         $('.toast').toast({
+             delay: 15000
+         });
+
+         $('.toast').on('hidden.bs.toast', function () {
+             $(this).remove();
+         });
+
+         setInterval(function () {
+             $('.toast:not(.show):last').toast('show');
+         }, 5200);
+    });
+</script>
 {/block}

@@ -10,9 +10,13 @@ use App\Models\ThePay;
 use Nette\Application\UI\Form;
 use Nette\Database\UniqueConstraintViolationException;
 use Nette\Http\IResponse;
+use Nette\Http\Url;
 use Nette\Security\AuthenticationException;
 use Nette\Utils\ArrayHash;
 use Nette\Utils\Image;
+use Nette\Utils\Strings;
+use Nette\Utils\Validators;
+use PHPHtmlParser\Dom;
 
 final class SignPresenter extends BasePresenter
 {
@@ -190,6 +194,46 @@ final class SignPresenter extends BasePresenter
         ]);
     }
 
+    public function handleImport()
+    {
+        $url = $this->getRequest()->getPost('url');
+
+        if (Validators::isUrl($url)) {
+            $url = new Url($url);
+
+            if ($url->getHost() !== 'jobs.juristic.cz') {
+                $this->sendJson([
+                    'result' => 'Zadaná hodnota není platná url adresa inzerátu na serveru Juristic!'
+                ]);
+            }
+
+            $dom = new Dom();
+            $dom->loadFromUrl($url);
+
+            $tds = $dom->find('td');
+
+            $data = [
+                'company' => $tds[3]->text,
+                'jobtitle' => $tds[1]->text,
+                'place' => isset(Listings::JURISTIC_REGIONS[$tds[13]->text]) ? Listings::REGIONS[Listings::JURISTIC_REGIONS[$tds[13]->text]] : 'Hlavní město Praha',
+                'email' => $tds[25]->text,
+                'contact' => $tds[23]->text,
+                'phone' => $tds[27]->text,
+                'title' => $dom->find('h1')[0]->text,
+                'content' => $tds[7]->innerHtml
+            ];
+
+            $this->sendJson([
+                'result' => 'ok',
+                'data' => $data
+            ]);
+        } else {
+            $this->sendJson([
+                'result' => 'Zadaná hodnota není platná url adresa!'
+            ]);
+        }
+    }
+
     protected function createComponentCreate() : Form
     {
         $form = new Form();
@@ -201,6 +245,12 @@ final class SignPresenter extends BasePresenter
             ->setHtmlAttribute('placeholder', 'email@priklad.cz')
             ->setRequired('Musíte zadat platnou emailovou adresu.')
             ->addRule(Form::EMAIL, 'Musíte zadat platnou emailovou adresu.');
+
+        $form->addText('phone', 'Telefon')
+            ->setHtmlAttribute('placeholder', '+420 777 888 999');
+
+        $form->addText('contact', 'Kontaktní osoba')
+            ->setHtmlAttribute('placeholder', 'Jan Novák');
 
         $form->addText('title', 'Titulek inzerátu')
             ->setHtmlAttribute('placeholder', 'Hledáme posilu do přátelského kolektivu renomované AK')

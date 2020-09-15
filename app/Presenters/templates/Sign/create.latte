@@ -21,11 +21,27 @@
             <div class="col-lg-10 col-md-10 col-sm-12">
                 <div class="card bg-soft border border-light">
                     <div class="card-body px-lg-5 py-lg-5">
+                        <div class="bg-primary text-white rounded px-4 py-3 mb-4 d-none d-md-block">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <p class="mb-0">Máte inzerát na Juristic.cz? Chcete jej naimportovat jedním kliknutím?</p>
+                                <a href="#import" data-toggle="collapse" class="btn btn-outline-white"><i class="fal fa-file-import mr-2"></i> Importovat</a>
+                            </div>
+
+                            <div id="import" class="collapse">
+                                <div class="input-group mt-3">
+                                    <input id="importField" class="form-control" placeholder="Sem zkopírujte URL adresu vašeho inzerátu na portálu Juristic" type="text">
+                                    <div class="input-group-append">
+                                        <button id="submitImport" type="button" class="btn btn-secondary"><i class="fal fa-arrow-circle-right mr-2"></i> Nahrát</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                         {include ../parts/flashes.latte}
 
                         {form create}
                             <div class="row" n:if="!$user->isLoggedIn()">
-                                <div class="col form-group">
+                                <div class="col-md-8 form-group">
                                     {label email /}
                                     <div class="input-group input-group-merge input-group-alternative">
                                         <div class="input-group-prepend">
@@ -35,6 +51,26 @@
                                     </div>
                                     <small class="form-text text-muted">Tento email bude uveden jako kontaktní email ve vašem inzerátu. Dále bude sloužit pro přihlášení do sekce pro správu vašich inzerátů.</small>
                                 </div>
+                                <div class="col-md form-group">
+                                    {label phone /}
+                                    <div class="input-group input-group-merge input-group-alternative">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fal fa-phone"></i></span>
+                                        </div>
+                                        {input phone, class => 'form-control'}
+                                    </div>
+                                    <small class="form-text text-muted">Nepovinné. Tento telefon bude uveden jako kontaktní telefon ve vašem inzerátu.</small>
+                                </div>
+                            </div>
+                            <div class="form-group" n:if="!$user->isLoggedIn()">
+                                {label contact /}
+                                <div class="input-group input-group-merge input-group-alternative">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fal fa-user"></i></span>
+                                    </div>
+                                    {input contact, class => 'form-control'}
+                                </div>
+                                <small class="form-text text-muted">Nepovinné. Kontaktní osoba zveřejněná ve vašem inzerátu.</small>
                             </div>
                             <div class="form-group" n:if="!$user->isLoggedIn()">
                                 {label company /}
@@ -232,6 +268,31 @@
                     modal.find('#preview-' + values[n].name).text(values[n].value);
                 }
             }
+        });
+
+        $('#submitImport').on('click', function (e) {
+            e.preventDefault();
+            var url = $('#importField').val();
+            $('#import .alert').remove();
+
+            $.post({link import!}, {
+                url: url
+            }, function (data) {
+                if (data.result === 'ok') {
+                    for (var n in data.data) {
+                        if (n === 'content') {
+                            tinymce.activeEditor.setContent(data.data[n])
+                        } else {
+                            $('#frm-create-' + n).val(data.data[n]);
+                        }
+                    }
+
+                    $('#import').collapse('hide');
+                    updateCharCounters();
+                } else {
+                    $('#import').append($('<div></div>').addClass('alert alert-danger mt-4').text(data.result));
+                }
+            });
         });
 
         $('#frm-create-email').on('change', function (e) {

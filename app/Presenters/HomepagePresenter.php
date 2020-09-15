@@ -5,7 +5,6 @@ namespace App\Presenters;
 use App\Models\Listings;
 use Nette\Utils\Helpers;
 use Nette\Utils\Paginator;
-use Nette\Utils\Strings;
 
 final class HomepagePresenter extends BasePresenter
 {
@@ -40,6 +39,8 @@ final class HomepagePresenter extends BasePresenter
         $this->template->paginator = $paginator;
         $this->template->regions = Listings::REGIONS;
         $this->template->order = $order;
+
+        $this->template->toasts = $this->listings->getRandom();
 
         foreach ($listings as $item) {
             $this->listings->addView($item->id);

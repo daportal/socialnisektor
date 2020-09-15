@@ -37,6 +37,8 @@ final class Listings
 
     const REGIONS_TRANSFORMED = [1 => 'hlavni-mesto-praha', 'karlovarsky-kraj', 'ustecky-kraj', 'liberecky-kraj', 'plzensky-kraj', 'stredocesky-kraj', 'jihocesky-kraj', 'kralovehradecky-kraj', 'pardubicky-kraj', 'kraj-vysocina', 'moravskoslezsky-kraj', 'olomoucky-kraj', 'jihomoravsky-kraj', 'zlinsky-kraj'];
 
+    const JURISTIC_REGIONS = ['Praha' => 1, 'Karlovy Vary' => 2, 'Ústí nad Labem' => 3, 'Liberec' => 4, 'Plzeň' => 5, 'Středočeský' => 6, 'České Budějovice' => 7, 'Hradec Králové' => 8, 'Pardubice' => 9, 'Jihlava' => 10, 'Ostrava' => 11, 'Olomouc' => 12, 'Brno' => 13, 'Zlín' => 14];
+
     public function __construct(Context $database, Authenticator $authenticator, User $user, Mailer $mailer, Settings $settings)
     {
         $this->database = $database;
@@ -58,7 +60,7 @@ final class Listings
             $user_id = $this->user->getId();
         } else {
             $password = Random::generate();
-            $user_id = $this->authenticator->createUser($values->email, $password, $values->company);
+            $user_id = $this->authenticator->createUser($values->email, $password, $values->company, $values->phone, $values->contact);
         }
 
         $id = $this->database->table('listings')->insert([
@@ -158,6 +160,13 @@ final class Listings
         $id = array_search($webalized, self::REGIONS_TRANSFORMED);
 
         return self::REGIONS[$id];
+    }
+
+    public function getRandom() : array
+    {
+        return $this->database->query("
+            SELECT listings.*, users.company FROM listings JOIN users ON listings.user_id = users.id ORDER BY RAND() DESC LIMIT 10
+        ")->fetchAll();
     }
 
     /**

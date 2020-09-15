@@ -135,3 +135,21 @@
   border-top-right-radius: 0.5rem !important;
   border-bottom-right-radius: 0.5rem !important;
 }
+
+#map {
+  width: 100%;
+  height: 300px;
+}
+
+.toasts {
+  position: fixed;
+  width: 100%;
+  bottom: 30px;
+  z-index: 10001;
+  left: 30px;
+
+  .close > span:not(.sr-only) {
+    line-height: 21px;
+    margin-right: -5px;
+  }
+}

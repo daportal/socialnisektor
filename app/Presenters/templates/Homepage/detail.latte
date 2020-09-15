@@ -53,8 +53,10 @@
                             </p>
                         </div>
                         <div class="col-md-6">
-                            <strong>Kontaktní údaje:</strong><br>
-                            <i class="fa fa-envelope mr-1"></i> <a href="#" data-to="{$listing->user->email}" data-subject="{$listing->title}" class="reply-btn">{$listing->user->email}</a>
+                            <strong>Kontaktní údaje:</strong>
+                            {if $listing->user->contact}<br><i class="fa fa-user fa-fw mr-1"></i> {$listing->user->contact}{/if}
+                            <br><i class="fa fa-envelope fa-fw mr-1"></i> <a href="#" data-to="{$listing->user->email}" data-subject="{$listing->title}" class="reply-btn">{$listing->user->email}</a>
+                            {if $listing->user->phone}<br><i class="fa fa-phone fa-fw mr-1"></i> <a href="tel:{$listing->user->phone}">{$listing->user->phone}</a>{/if}
                         </div>
                         {if $listing->user->paid !== 0}
                             <div class="col-md-12">
@@ -71,6 +73,9 @@
                                         </p>
                                         <a n:if="$listing->user->web" href="{$listing->user->web}" class="btn btn-outline-secondary btn-sm"><i class="fa fa-globe mr-2"></i> Web společnosti</a>
                                         <a n:if="$listing->user->linkedin" href="{$listing->user->linkedin}" class="btn btn-outline-primary btn-sm"><i class="fab fa-linkedin mr-2"></i> LinkedIn společnosti</a>
+                                    </div>
+                                    <div class="col" n:if="$listing->user->street != null && $listing->user->city != null && $listing->user->paid != 0">
+                                        <div class="mt-5" id="map"></div>
                                     </div>
                                 </div>
                             </div>
@@ -99,6 +104,7 @@
 {/block}
 
 {block scripts}
+    <script n:if="$listing->user->street != null && $listing->user->city != null && $listing->user->paid != 0" defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDC5C0EljU-N_2mYPdXZzubOqAX3CjrHzI&callback=initMap"></script>
     <script>
         $('.reply-btn').on('click', function (e) {
             e.preventDefault();
@@ -108,5 +114,37 @@
 
             window.open('mailto:' + to + '?subject=Odpověď na inzerát na portálu PrávníPozice.cz - ' + subject);
         });
+
+        function initMap() {
+            var geocoder = new google.maps.Geocoder;
+            var infowindow = new google.maps.InfoWindow;
+
+            var map = new google.maps.Map(document.getElementById('map'), { zoom: 8, center: { lat: 0, lng: 0 } });
+
+            geocodePlaceId(geocoder, map, infowindow);
+        }
+
+        function geocodePlaceId(geocoder, map, infowindow) {
+            geocoder.geocode({'address': {$listing->user->street . ', ' . $listing->user->city}}, function(results, status) {
+                if (status === 'OK') {
+                    if (results[0]) {
+                        map.setZoom(13);
+                        map.setCenter(results[0].geometry.location);
+                        var marker = new google.maps.Marker({
+                            map: map,
+                            position: results[0].geometry.location
+                        });
+                        infowindow.setContent(results[0].formatted_address);
+                        infowindow.open(map, marker);
+                    } else {
+                        console.log('No results found');
+                        $('#map').hide();
+                    }
+                } else {
+                    console.log('Geocoder failed due to: ' + status);
+                    $('#map').hide();
+                }
+            });
+        }
     </script>
 {/block}

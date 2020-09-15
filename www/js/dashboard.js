@@ -799,7 +799,6 @@ var Select2 = (function() {
 
 })();
 
-
 $(function () {
 	$('.char-counter').each(function() {
 		var input = $(this).parent().parent().find('.form-control');
@@ -820,3 +819,14 @@ $(function () {
 		$(this).parent().parent().find('.char-counter').addClass('d-none');
 	});
 });
+
+function updateCharCounters() {
+	$('.char-counter').each(function() {
+		var input = $(this).parent().parent().find('.form-control');
+		var maxLength = input.attr('maxlength');
+
+		$(this).find('span.max').text(maxLength);
+
+		$(this).parent().parent().find('.char-counter .cur').text(input.val().length);
+	});
+}
