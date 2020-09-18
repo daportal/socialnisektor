@@ -22,6 +22,7 @@ final class RouterFactory
         $router->addRoute('/terms', 'Homepage:terms');
         $router->addRoute('/cookies', 'Homepage:cookies');
         $router->addRoute('/privacy-policy', 'Homepage:privacyPolicy');
+        $router->addRoute('/promo', 'Sign:promo');
 
         $router->addRoute('[pracovni-nabidky-<region>]', [
             'presenter' => 'Homepage',

@@ -13,6 +13,7 @@ use Nette\Http\IResponse;
 use Nette\Http\Url;
 use Nette\Security\AuthenticationException;
 use Nette\Utils\ArrayHash;
+use Nette\Utils\DateTime;
 use Nette\Utils\Image;
 use Nette\Utils\Strings;
 use Nette\Utils\Validators;
@@ -176,6 +177,44 @@ final class SignPresenter extends BasePresenter
         }
     }
 
+    public function renderPromo()
+    {
+        if (!$this->getUser()->isLoggedIn()) {
+            $this->redirect('Sign:in');
+        }
+    }
+
+    protected function createComponentPromo() : Form
+    {
+        $form = new Form();
+
+        $form->addText('code', 'Promo kód')
+            ->setRequired('Musíte zadat promo kód.');
+
+        $form->addSubmit('submit');
+
+        $form->onSuccess[] = [$this, 'promoSubmitted'];
+        return $form;
+    }
+
+    public function promoSubmitted(Form $form, ArrayHash $values) : void
+    {
+        $result = $this->authenticator->checkPromo($values->code, $this->getUser()->getId());
+
+        if (!$result) {
+            $this->flashMessage('Tento promokód neexistuje nebo již byl použit.', 'danger');
+            $this->redirect('this');
+        }
+
+        $expiration = new DateTime();
+        $expiration->add(new \DateInterval('P14D'));
+        $identity = $this->authenticator->updateUser($this->getUser()->getId(), ArrayHash::from(['paid' => 1, 'expiration' => $expiration]));
+        $this->getUser()->getStorage()->setIdentity($identity);
+
+        $this->flashMessage('Promokód byl úspěšně aktivován.', 'success');
+        $this->redirect('Sign:dashboard');
+    }
+
     public function renderRecovery(string $id)
     {
         $request = $this->authenticator->verifyRecovery($id);
@@ -279,12 +318,12 @@ final class SignPresenter extends BasePresenter
 
         $form->addText('salary_from', 'Odměna od (Kč)')
             ->setHtmlAttribute('placeholder', '30000')
-            ->setRequired('Mzdové rozpětí je povinné.')
+            ->setRequired(false)
             ->addRule(Form::INTEGER, 'Mzdové rozpětí musí být celé číslo.');
 
         $form->addText('salary_to', 'Odměna do (Kč)')
             ->setHtmlAttribute('placeholder', '60000')
-            ->setRequired('Mzdové rozpětí je povinné.')
+            ->setRequired(false)
             ->addRule(Form::INTEGER, 'Mzdové rozpětí musí být celé číslo.');
 
         $form->addTextArea('content', 'Text inzerátu', 10, 10);
