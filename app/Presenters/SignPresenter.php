@@ -74,6 +74,11 @@ final class SignPresenter extends BasePresenter
         $this->template->listings = $this->listings->getUserListings();
     }
 
+    public function renderPre(int $id)
+    {
+        $this->template->listings = $this->listings->getUserListings($id);
+    }
+
     public function handleDelete(int $id)
     {
         if (!$this->getUser()->isLoggedIn()) {

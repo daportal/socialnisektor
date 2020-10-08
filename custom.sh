@@ -20,7 +20,7 @@ sed -i "s/root.*/root   \/data\/www\/default\/www;/" /etc/nginx/hosts.d/default.
 sed -i "s/index.*/index     index.php;\n try_files \$uri \$uri\/ \/index.php?\$args;/" /etc/nginx/hosts.d/default.conf
 
 if [ $cron -eq 1 ]; then
-  echo "*/2 * * * * www php74 /data/www/default/bin/cron.php" >> /etc/crontab
+  echo "*/15 * * * * www php74 /data/www/default/bin/cron.php" >> /etc/crontab
   echo "*/5 * * * * root chown -R www:www /data/www/default/*" >> /etc/crontab
 fi
 

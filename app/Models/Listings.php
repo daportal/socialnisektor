@@ -200,9 +200,13 @@ final class Listings
     /**
      * @return array
      */
-    public function getUserListings() : array
+    public function getUserListings(?int $user_id = null) : array
     {
-        $listings = $this->database->table('listings')->where('user_id', $this->user->getId())->order('inserted DESC');
+        if ($user_id === null) {
+            $listings = $this->database->table('listings')->where('user_id', $this->user->getId())->order('inserted DESC');
+        } else {
+            $listings = $this->database->table('listings')->where('user_id', $user_id)->order('inserted DESC');
+        }
 
         $yesterday = new DateTime();
         $three = new DateTime();
