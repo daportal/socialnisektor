@@ -175,6 +175,8 @@ final class SignPresenter extends BasePresenter
         } catch (PaymentResultException $ex) {
             $this->flashMessage($ex->getMessage(), 'warning');
         }
+
+        $this->getSession('promo')->remove();
     }
 
     public function renderInvoice(int $id)
