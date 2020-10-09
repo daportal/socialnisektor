@@ -154,7 +154,7 @@ final class Authenticator implements IAuthenticator
         return new Identity($row->id, 0, $identity);
     }
 
-    public function checkPromo(string $code, int $user_id) : bool
+    public function checkPromo(string $code) : bool
     {
         $promo = $this->database->table('promocodes')->where('code', $code)->fetch();
 
@@ -165,8 +165,6 @@ final class Authenticator implements IAuthenticator
         if ($promo->used !== null) {
             return false;
         }
-
-        $promo->update(['used' => $user_id]);
 
         return true;
     }

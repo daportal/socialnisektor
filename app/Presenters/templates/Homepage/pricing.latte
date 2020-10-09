@@ -53,15 +53,17 @@
                 <div class="col-12 col-lg-4">
                     <div class="card shadow-soft mb-5 mb-lg-6 mt--50">
                         <div class="card-header border-light py-5 px-4">
-                            <h5><span class="badge badge-secondary">Akční cena</span></h5>
+                            <h5 n:ifset="$discounted"><span class="badge badge-secondary">Sleva</span></h5>
                             <div class="d-flex mb-0 text-primary">
-                                <span class="price display-2 text-primary mb-0" data-annual="199" data-monthly="99">{App\Models\ThePay::PLAN_1|number:0,'',' '},-</span>
-                                <span class="h6 font-weight-normal align-self-end">/14 dní</span>
+                                <span class="price display-2 text-primary mb-0">{ifset $discounted}{App\Models\ThePay::PLAN_1_SALE|number:0,'',' '}{else}{App\Models\ThePay::PLAN_1|number:0,'',' '}{/ifset},-</span>
+                                <span class="h6 font-weight-normal align-self-end">/30 dní</span>
                             </div>
-                            <div class="d-flex mb-3 text-muted">
-                                <span class="price display-4 text-muted mb-0" data-annual="199" data-monthly="99"><s>2 800,-</s></span>
-                                <span class="h6 font-weight-normal align-self-end">/14 dní</span>
-                            </div>
+                            {ifset $discounted}
+                                <div class="d-flex mb-3 text-muted">
+                                    <span class="price display-4 text-muted mb-0"><s>{App\Models\ThePay::PLAN_1|number:0,'',' '},-</s></span>
+                                    <span class="h6 font-weight-normal align-self-end">/30 dní</span>
+                                </div>
+                            {/ifset}
                             <h4 class="mb-3 text-black">Promovaný inzerát</h4>
                             <p class="font-weight-normal mb-0">
                                 Získejte náskok před ostatními a buďte konečně opravdu vidět! Váš inzerát bude zvýrazněn na předních pozicích. Uchazeči uvidí vaše logo a profil zaměstnavatele.
@@ -102,15 +104,17 @@
                 <div class="col-12 col-lg-4">
                     <div class="card shadow-soft border-light mb-5 mb-lg-6">
                         <div class="card-header border-light py-5 px-4">
-                            <h5><span class="badge badge-secondary">Akční cena</span></h5>
+                            <h5 n:ifset="$discounted"><span class="badge badge-secondary">Sleva</span></h5>
                             <div class="d-flex mb-0">
-                                <span class="price display-2 text-secondary mb-0" data-annual="299" data-monthly="199">{App\Models\ThePay::PLAN_2|number:0,'',' '},-</span>
-                                <span class="h6 font-weight-normal align-self-end">/14 dní</span>
+                                <span class="price display-2 text-secondary mb-0">{ifset $discounted}{App\Models\ThePay::PLAN_2_SALE|number:0,'',' '}{else}{App\Models\ThePay::PLAN_2|number:0,'',' '}{/ifset},-</span>
+                                <span class="h6 font-weight-normal align-self-end">/30 dní</span>
                             </div>
-                            <div class="d-flex mb-3 text-muted">
-                                <span class="price display-4 text-muted mb-0" data-annual="199" data-monthly="99"><s>8 900,-</s></span>
-                                <span class="h6 font-weight-normal align-self-end">/14 dní</span>
-                            </div>
+                            {ifset $discounted}
+                                <div class="d-flex mb-3 text-muted">
+                                    <span class="price display-4 text-muted mb-0"><s>{App\Models\ThePay::PLAN_2|number:0,'',' '},-</s></span>
+                                    <span class="h6 font-weight-normal align-self-end">/30 dní</span>
+                                </div>
+                            {/ifset}
                             <h4 class="mb-3 text-black">Prémiové inzeráty</h4>
                             <p class="font-weight-normal mb-0">
                                 Vybírejte mezi nejlepšími! Získáte prémiovou pozici. Budete vždy vidět na prvních místech! Váš brand a vaše inzerce žádnému uchazeči neunikne.
@@ -150,6 +154,24 @@
                             {/if}
                         </div>
                     </div>
+                </div>
+            </div>
+
+            <div n:if="!isset($discounted)" class="row align-items-center justify-content-center">
+                <div class="col-md-6">
+                    <h4 class="text-center">Máte promokód?<br><small>Vložte ho sem a získejte slevu.</small></h4>
+
+                    {include ../parts/flashes.latte}
+                    {form promo}
+                        <div class="input-group">
+                            {input code, class => 'form-control', placeholder => 'Máte promokód? Vložte ho sem a získejte slevu.'}
+                            <div class="input-group-append">
+                                <button class="btn btn-secondary" type="submit" n:name="apply">
+                                    Uplatnit
+                                </button>
+                            </div>
+                        </div>
+                    {/form}
                 </div>
             </div>
         </div>

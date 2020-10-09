@@ -21,8 +21,10 @@ final class ThePay
     /** @var Context */
     private $database;
 
-    const PLAN_1 = 1250;
-    const PLAN_2 = 4999;
+    const PLAN_1 = 3900;
+    const PLAN_2 = 8900;
+    const PLAN_1_SALE = 2730;
+    const PLAN_2_SALE = 5340;
 
     public function __construct(Settings $settings, Context $database)
     {
@@ -73,19 +75,30 @@ final class ThePay
                 case \TpReturnedPayment::STATUS_OK:
                 case \TpReturnedPayment::STATUS_CARD_DEPOSIT:
                     try {
+                        switch ($stateCheck->getValue()) {
+                            case self::PLAN_1:
+                            case self::PLAN_1_SALE:
+                                $plan = 1;
+                                break;
+                            case self::PLAN_2:
+                            case self::PLAN_2_SALE:
+                                $plan = 2;
+                                break;
+                        }
+
                         $this->database->table('invoices')->insert([
                             'user_id' => $stateCheck->getMerchantData(),
                             'created' => new DateTime(),
-                            'plan' => $stateCheck->getValue() == self::PLAN_1 ? 1 : 2,
+                            'plan' => $plan,
                             'price' => $stateCheck->getValue(),
                             'payment_id' => $stateCheck->getPaymentId()
                         ]);
 
                         $expiration = new DateTime();
-                        $expiration->add(new \DateInterval('P14D'));
+                        $expiration->add(new \DateInterval('P30D'));
 
                         $this->database->table('users')->get($stateCheck->getMerchantData())->update([
-                            'paid' => $stateCheck->getValue() == self::PLAN_1 ? 1 : 2,
+                            'paid' => $plan,
                             'expiration' => $expiration
                         ]);
                     } catch (UniqueConstraintViolationException $ex) {

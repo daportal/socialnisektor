@@ -3,6 +3,8 @@
 namespace App\Presenters;
 
 use App\Models\Listings;
+use Nette\Application\UI\Form;
+use Nette\Utils\ArrayHash;
 use Nette\Utils\Helpers;
 use Nette\Utils\Paginator;
 
@@ -72,6 +74,40 @@ final class HomepagePresenter extends BasePresenter
             $iterator->next();
             $this->template->next = $iterator->current();
         }
+    }
+
+    public function renderPricing()
+    {
+        if ($this->getSession('promo')->value !== null) {
+            $this->template->discounted = true;
+        }
+    }
+
+    public function createComponentPromo() : Form
+    {
+        $form = new Form();
+
+        $form->addText('code', 'Promo kód')
+            ->setRequired('Vyplňte prosím promo kód.');
+
+        $form->addSubmit('apply', 'Uplatnit');
+
+        $form->onSuccess[] = [$this, 'promoSubmitted'];
+        return $form;
+    }
+
+    public function promoSubmitted(Form $form, ArrayHash $values) : void
+    {
+        $result = $this->authenticator->checkPromo($values->code);
+
+        if (!$result) {
+            $this->flashMessage('Tento promokód neexistuje nebo již byl použit.', 'danger');
+            $this->redirect('this');
+        }
+
+        $this->getSession('promo')->value = $values->code;
+        $this->getSession('promo')->setExpiration('40 minutes');
+        $this->redirect('this');
     }
 
 }

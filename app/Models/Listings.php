@@ -225,13 +225,13 @@ final class Listings
                 '7d' => [$item->related('listings_stats')->where('date >= ?', $seven->format('Y-m-d'))->sum('views'), $item->related('listings_stats')->where('date >= ?', $seven->format('Y-m-d'))->sum('clicks')],
             ];
 
-            $result[$item->id]['stats']['48hpaid'] = [self::estimate($result[$item->id]['stats']['48h'][0], 1.5, 15), self::estimate($result[$item->id]['stats']['48h'][1], 1.5, 7)];
-            $result[$item->id]['stats']['3dpaid'] = [self::estimate($result[$item->id]['stats']['3d'][0], 2, 45), self::estimate($result[$item->id]['stats']['3d'][1], 2, 21)];
-            $result[$item->id]['stats']['7dpaid'] = [self::estimate($result[$item->id]['stats']['7d'][0], 2.5, 105), self::estimate($result[$item->id]['stats']['7d'][1], 2.5, 49)];
+            $result[$item->id]['stats']['48hpaid'] = [self::estimate($result[$item->id]['stats']['48h'][0], 2.5, 25), self::estimate($result[$item->id]['stats']['48h'][1], 2.5, 10)];
+            $result[$item->id]['stats']['3dpaid'] = [self::estimate($result[$item->id]['stats']['3d'][0], 3, 60), self::estimate($result[$item->id]['stats']['3d'][1], 3, 31)];
+            $result[$item->id]['stats']['7dpaid'] = [self::estimate($result[$item->id]['stats']['7d'][0], 3.5, 115), self::estimate($result[$item->id]['stats']['7d'][1], 3.5, 59)];
 
-            $result[$item->id]['stats']['48hpremium'] = [self::estimate($result[$item->id]['stats']['48h'][0], 3.5, 15), self::estimate($result[$item->id]['stats']['48h'][1], 3.5, 7)];
-            $result[$item->id]['stats']['3dpremium'] = [self::estimate($result[$item->id]['stats']['3d'][0], 4, 45), self::estimate($result[$item->id]['stats']['3d'][1], 4, 21)];
-            $result[$item->id]['stats']['7dpremium'] = [self::estimate($result[$item->id]['stats']['7d'][0], 4.5, 105), self::estimate($result[$item->id]['stats']['7d'][1], 4.5, 49)];
+            $result[$item->id]['stats']['48hpremium'] = [self::estimate($result[$item->id]['stats']['48h'][0], 4.5, 25), self::estimate($result[$item->id]['stats']['48h'][1], 4.5, 10)];
+            $result[$item->id]['stats']['3dpremium'] = [self::estimate($result[$item->id]['stats']['3d'][0], 5, 60), self::estimate($result[$item->id]['stats']['3d'][1], 5, 31)];
+            $result[$item->id]['stats']['7dpremium'] = [self::estimate($result[$item->id]['stats']['7d'][0], 5.5, 115), self::estimate($result[$item->id]['stats']['7d'][1], 5.5, 59)];
 
             $result[$item->id] = ArrayHash::from($result[$item->id]);
         }

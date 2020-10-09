@@ -32,19 +32,23 @@
                 <div class="card shadow-pixel bg-white border-light mb-3">
                     <div class="card-body">
                         <div class="row justify-content-between">
-                            <div class="col-md-5">
-                                <h5>{$item->title}<br><small>{$item->jobtitle}</small></h5>
-                                <p class="font-small">Vloženo: {$item->inserted|date:'d. m. Y - H:i'}</p>
-                                <p class="font-small">
-                                    <strong><i class="fal fa-fw fa-map-marker mr-1"></i> Místo výkonu práce:</strong><br>{$item->place}
-                                </p>
-                                <p class="font-small">
-                                    <strong><i class="fal fa-fw fa-money-bill mr-1"></i> Odměna (rozpětí):</strong><br>{$item->salary_from|number:0,',',' '} - {$item->salary_to|number:0,',',' '} Kč
-                                </p>
+                            <div class="col-md-5 ">
+                                <div>
+                                    <h5>{$item->title}<br><small>{$item->jobtitle}</small></h5>
+                                    <p class="font-small">Vloženo: {$item->inserted|date:'d. m. Y - H:i'}</p>
+                                    <p class="font-small">
+                                        <strong><i class="fal fa-fw fa-map-marker mr-1"></i> Místo výkonu práce:</strong><br>{$item->place}
+                                    </p>
+                                    <p class="font-small">
+                                        <strong><i class="fal fa-fw fa-money-bill mr-1"></i> Odměna (rozpětí):</strong><br>{$item->salary_from|number:0,',',' '} - {$item->salary_to|number:0,',',' '} Kč
+                                    </p>
+                                </div>
 
-                                <a n:href="Homepage:detail $item->title, $item->id" class="btn btn-outline-gray"><i class="fal fa-fw fa-search mr-1"></i> Náhled</a>
-                                <a n:href="Sign:edit $item->id" class="btn btn-outline-primary"><i class="fal fa-fw fa-edit mr-1"></i> Upravit</a>
-                                <a n:href="delete! $item->id" class="btn btn-outline-secondary confirm"><i class="fal fa-fw fa-trash mr-1"></i> Odstranit</a>
+                                <div>
+                                    <a n:href="Homepage:detail $item->title, $item->id" class="btn btn-outline-gray"><i class="fal fa-fw fa-search mr-1"></i> Náhled</a>
+                                    <a n:href="Sign:edit $item->id" class="btn btn-outline-primary"><i class="fal fa-fw fa-edit mr-1"></i> Upravit</a>
+                                    <a n:href="delete! $item->id" class="btn btn-outline-secondary confirm"><i class="fal fa-fw fa-trash mr-1"></i> Odstranit</a>
+                                </div>
                             </div>
 
                             <div class="col-md-7">

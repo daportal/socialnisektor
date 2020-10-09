@@ -132,10 +132,18 @@ final class SignPresenter extends BasePresenter
 
         switch ($id) {
             case 1:
-                $price = ThePay::PLAN_1;
+                if ($this->getSession('promo')->value !== null) {
+                    $price = ThePay::PLAN_1_SALE;
+                } else {
+                    $price = ThePay::PLAN_1;
+                }
                 break;
             case 2:
-                $price = ThePay::PLAN_2;
+                if ($this->getSession('promo')->value !== null) {
+                    $price = ThePay::PLAN_2_SALE;
+                } else {
+                    $price = ThePay::PLAN_2;
+                }
                 break;
             default:
                 $this->error('Nesprávná hodnota balíčku', IResponse::S400_BAD_REQUEST);
@@ -184,9 +192,7 @@ final class SignPresenter extends BasePresenter
 
     public function renderPromo()
     {
-        if (!$this->getUser()->isLoggedIn()) {
-            $this->redirect('Sign:in');
-        }
+        $this->redirect('Homepage:pricing');
     }
 
     protected function createComponentPromo() : Form
