@@ -53,6 +53,7 @@
                 <div class="col-12 col-lg-4">
                     <div class="card shadow-soft mb-5 mb-lg-6 mt--50">
                         <div class="card-header border-light py-5 px-4">
+                            <h5 class="text-primary">Přední pozice - 1 inzerát</h5>
                             <h5 n:ifset="$discounted"><span class="badge badge-secondary">Sleva</span></h5>
                             <div class="d-flex mb-0 text-primary">
                                 <span class="price display-2 text-primary mb-0">{ifset $discounted}{App\Models\ThePay::PLAN_1_SALE|number:0,'',' '}{else}{App\Models\ThePay::PLAN_1|number:0,'',' '}{/ifset},-</span>
@@ -104,6 +105,7 @@
                 <div class="col-12 col-lg-4">
                     <div class="card shadow-soft border-light mb-5 mb-lg-6">
                         <div class="card-header border-light py-5 px-4">
+                            <h5 class="text-secondary">Přední pozice - až 6 inzerátů</h5>
                             <h5 n:ifset="$discounted"><span class="badge badge-secondary">Sleva</span></h5>
                             <div class="d-flex mb-0">
                                 <span class="price display-2 text-secondary mb-0">{ifset $discounted}{App\Models\ThePay::PLAN_2_SALE|number:0,'',' '}{else}{App\Models\ThePay::PLAN_2|number:0,'',' '}{/ifset},-</span>
