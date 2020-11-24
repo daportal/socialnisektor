@@ -185,6 +185,7 @@ final class SignPresenter extends BasePresenter
             $identity = $this->authenticator->updateUser($id, ArrayHash::from([]));
             $this->getUser()->getStorage()->setIdentity($identity);
             $this->getUser()->getStorage()->setAuthenticated(true);
+            $this->redirect('Sign:dashboard');
         }
     }
 
