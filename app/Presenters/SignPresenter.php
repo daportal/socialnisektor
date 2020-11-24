@@ -30,7 +30,7 @@ final class SignPresenter extends BasePresenter
 
     public function actionCreate()
     {
-        if ($this->getUser()->isLoggedIn() && $this->getUser()->getIdentity()->paid != 2) {
+        if ($this->getUser()->isLoggedIn() && $this->getUser()->getIdentity()->paid != 2 && count($this->listings->getUserListings()) == 1) {
             $this->flashMessage('Vyčerpali jste maximální možný počet inzerátů. Pro vložení více inzerátů prosím zvolte jeden z placených balíčků.', 'danger');
             $this->redirect('dashboard');
         }
