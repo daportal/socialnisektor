@@ -134,23 +134,23 @@ final class Listings
     /**
      * @param int $limit
      * @param int $offset
-     * @param int|null $region
+     * @param int $region
      * @param string $order
      * @return array
      */
-    public function getList(int $limit, int $offset, ?string $region, string $order = 'inserted DESC') : array
+    public function getList(int $limit, int $offset, string $region, string $order = 'inserted DESC') : array
     {
-        if ($region !== null) {
+        if ($region !== 'cr') {
             return $this->database->query("
                 SELECT listings.*, users.expiration, users.paid, users.company FROM listings JOIN users ON listings.user_id = users.id 
                 WHERE users.verified = 1 AND place = ? 
-                ORDER BY users.paid DESC, users.expiration DESC, users.registered DESC, ? LIMIT ? OFFSET ?
+                ORDER BY users.paid DESC, users.expiration DESC, ? LIMIT ? OFFSET ?
             ", $this->reverseSearch($region), new SqlLiteral($order), $limit, $offset)->fetchAll();
         } else {
             return $this->database->query("
                 SELECT listings.*, users.expiration, users.paid, users.company FROM listings JOIN users ON listings.user_id = users.id 
                 WHERE users.verified = 1 
-                ORDER BY users.paid DESC, users.expiration DESC, users.registered DESC, ? LIMIT ? OFFSET ?
+                ORDER BY users.paid DESC, users.expiration DESC, ? LIMIT ? OFFSET ?
             ", new SqlLiteral($order), $limit, $offset)->fetchAll();
         }
     }
@@ -186,7 +186,7 @@ final class Listings
      */
     public function getTotalCount(?string $region) : int
     {
-        if ($region !== null) {
+        if ($region !== 'cr') {
             return $this->database->query("
                 SELECT COUNT(*) FROM listings JOIN users ON listings.user_id = users.id WHERE users.verified = 1 AND place = ?
             ", $this->reverseSearch($region))->fetchField();

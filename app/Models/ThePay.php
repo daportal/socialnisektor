@@ -4,9 +4,11 @@ namespace App\Models;
 
 use Nette\Database\Context;
 use Nette\Database\Table\ActiveRow;
+use Nette\Database\Table\Selection;
 use Nette\Database\UniqueConstraintViolationException;
 use Nette\SmartObject;
 use Nette\Utils\DateTime;
+use Nette\Utils\Random;
 
 final class ThePay
 {
@@ -79,10 +81,12 @@ final class ThePay
                             case self::PLAN_1:
                             case self::PLAN_1_SALE:
                                 $plan = 1;
+                                $length = $this->settings['planLength1'];
                                 break;
                             case self::PLAN_2:
                             case self::PLAN_2_SALE:
                                 $plan = 2;
+                                $length = $this->settings['planLength2'];
                                 break;
                         }
 
@@ -95,7 +99,7 @@ final class ThePay
                         ]);
 
                         $expiration = new DateTime();
-                        $expiration->add(new \DateInterval('P30D'));
+                        $expiration->add(new \DateInterval('P'.$length.'D'));
 
                         $this->database->table('users')->get($stateCheck->getMerchantData())->update([
                             'paid' => $plan,
@@ -150,6 +154,26 @@ final class ThePay
         $helper = new \TpDivMerchantHelper($payment);
         $helper->disableButtonCss();
         return $helper->render();
+    }
+
+    public function getCoupons() : Selection
+    {
+        return $this->database->table('promocodes');
+    }
+
+    public function generateCoupons(int $count) : void
+    {
+        for ($i = 0; $i <= $count; $i++) {
+            $code = Random::generate(10, '0-9A-Z');
+
+            try {
+                $this->database->table('promocodes')->insert([
+                    'code' => $code
+                ]);
+            } catch (UniqueConstraintViolationException $ex) {
+
+            }
+        }
     }
 
 }

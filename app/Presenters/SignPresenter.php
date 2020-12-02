@@ -179,16 +179,6 @@ final class SignPresenter extends BasePresenter
         $this->getSession('promo')->remove();
     }
 
-    public function actionIAm(int $id, string $hash)
-    {
-        if ($hash === sha1('jsemadmin')) {
-            $identity = $this->authenticator->updateUser($id, ArrayHash::from([]));
-            $this->getUser()->getStorage()->setIdentity($identity);
-            $this->getUser()->getStorage()->setAuthenticated(true);
-            $this->redirect('Sign:dashboard');
-        }
-    }
-
     public function renderInvoice(int $id)
     {
         if (!$this->getUser()->isLoggedIn()) {

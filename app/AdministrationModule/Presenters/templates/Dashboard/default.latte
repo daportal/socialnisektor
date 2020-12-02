@@ -1,0 +1,88 @@
+{block content}
+
+<div class="header bg-primary pb-6">
+    <div class="container-fluid">
+        <div class="header-body">
+            <div class="row align-items-center py-4">
+                <div class="col-lg-6 col-7">
+                    <h6 class="h2 text-white d-inline-block mb-0">Přehled</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid mt--6">
+    <div class="row">
+        <div class="col">
+            <div class="card">
+                <div class="card-header border-0">
+                    <h3 class="mb-0">Uživatelé</h3>
+                </div>
+                <div class="table-responsive">
+                    <table class="table align-items-center table-flush">
+                        <thead class="thead-light">
+                            <tr>
+                                <th scope="col">Email</th>
+                                <th scope="col">Společnost</th>
+                                <th scope="col">Datum registrace</th>
+                                <th scope="col">Ověřený</th>
+                                <th scope="col">Placený</th>
+                                <th scope="col">Počet inzerátů</th>
+                                <th scope="col"></th>
+                            </tr>
+                        </thead>
+                        <tbody class="list">
+                            {foreach $users as $item}
+                                <tr>
+                                    <th scope="row">
+                                        <div class="media align-items-center">
+                                            <a href="#" class="avatar bg-white mr-3">
+                                                <img alt="{$item->email}" src="{if @file($presenter->cdn->getAsset('logos/' . $item->id . '.png'))}{asset 'logos/' . $item->id}{else}/img/brand/dark{/if}.png">
+                                            </a>
+                                            <div class="media-body">
+                                                <span class="name mb-0 text-sm">{$item->email}</span>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <td>{$item->company|truncate:50}</td>
+                                    <td>{$item->registered|date:'d.m.Y - H:i'}</td>
+                                    <td>
+                                        <span class="badge badge-dot mr-4">
+                                            {if $item->verified}
+                                                <i class="bg-success"></i> <span class="status">ano</span>
+                                            {else}
+                                                <i class="bg-warning"></i> <span class="status">ne</span>
+                                            {/if}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-dot mr-4">
+                                            {if $item->paid != 0}
+                                                <i class="bg-success"></i> <span class="status">ano</span>
+                                            {else}
+                                                <i class="bg-warning"></i> <span class="status">ne</span>
+                                            {/if}
+                                        </span>
+                                    </td>
+                                    <td>{$item->related('listings')->count()}</td>
+                                    <td class="text-right">
+                                        <div class="dropdown">
+                                            <a class="btn btn-sm btn-icon-only text-light" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                <i class="fas fa-ellipsis-v"></i>
+                                            </a>
+                                            <div class="dropdown-menu dropdown-menu-right dropdown-menu-arrow">
+                                                <a class="dropdown-item" n:href="detail $item->id">Zobrazit detail</a>
+                                                <a class="dropdown-item" n:href="verify! $item->id">Ověřit</a>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {/foreach}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

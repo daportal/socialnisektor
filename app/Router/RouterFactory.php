@@ -24,7 +24,7 @@ final class RouterFactory
         $router->addRoute('/privacy-policy', 'Homepage:privacyPolicy');
         $router->addRoute('/promo', 'Sign:promo');
 
-        $router->addRoute('[pracovni-nabidky-<region>]', [
+        $router->addRoute('pracovni-nabidky-<region>', [
             'presenter' => 'Homepage',
             'action' => 'default',
             'region' => [
@@ -40,6 +40,10 @@ final class RouterFactory
                 Route::FILTER_OUT => 'Nette\Utils\Strings::webalize'
             ]
         ]);
+
+        $router->withModule('Administration')
+            ->addRoute('administration/<presenter>/<action>[/<id>]', 'Dashboard:default');
+
 		$router->addRoute('<presenter>/<action>[/<id>]', 'Homepage:default');
 
 		return $router;

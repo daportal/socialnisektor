@@ -10,7 +10,6 @@ application:
 session:
 	expiration: 14 days
 
-
 services:
 	authenticator: App\Models\Authenticator
 	listings: App\Models\Listings
@@ -19,4 +18,8 @@ services:
 	thePay: App\Models\ThePay
 	settings: App\Models\Settings
 	mailer: App\Models\Mailer
+	translator: App\Models\Translator
 	router: App\Router\RouterFactory::createRouter
+	-
+	    factory: App\Models\AdminAuthenticator
+	    autowired: self

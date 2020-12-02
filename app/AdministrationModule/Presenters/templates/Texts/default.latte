@@ -1,0 +1,66 @@
+{block content}
+
+<div class="header bg-primary pb-6">
+    <div class="container-fluid">
+        <div class="header-body">
+            <div class="row align-items-center py-4">
+                <div class="col-lg-6 col-7">
+                    <h6 class="h2 text-white d-inline-block mb-0">Texty</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid mt--6">
+    {include ../parts/flashes.latte}
+    <div class="row">
+        <div class="col">
+            {form editForm}
+            <div class="card">
+                <div class="card-header border-0">
+                    <div class="row align-items-center">
+                        <div class="col-8">
+                            <h3 class="mb-0">Texty</h3>
+                        </div>
+                        <div class="col-4 text-right">
+                            <button type="submit" class="btn btn-sm btn-primary">Uložit</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table align-items-center table-flush">
+                        <thead class="thead-light">
+                            <tr>
+                                <th scope="col" width="50%">Originál</th>
+                                <th scope="col" width="50%">Překlad</th>
+                            </tr>
+                        </thead>
+                        <tbody class="list">
+                        {foreach $form->getComponents() as $component}
+                            {continueIf $component instanceof Nette\Forms\Controls\HiddenField}
+                            <tr>
+                                <td class="text-wrap" width="50%">{label $component, class => 'm-0' /}</td>
+                                <td width="50%">
+                                    {input $component, class => 'form-control'}
+                                </td>
+                            </tr>
+                        {/foreach}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer">
+                    <div class="row align-items-center">
+                        <div class="col-8">
+                            &nbsp;
+                        </div>
+                        <div class="col-4 text-right">
+                            <button type="submit" class="btn btn-sm btn-primary">Uložit</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {/form}
+        </div>
+    </div>
+</div>

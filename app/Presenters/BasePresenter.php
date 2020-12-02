@@ -10,6 +10,7 @@ use App\Models\Listings;
 use App\Models\Mailer;
 use App\Models\Recaptcha;
 use App\Models\Settings;
+use App\Models\Translator;
 use Nette\Application\UI\Presenter;
 use Nette\Utils\ArrayHash;
 use Nette\Utils\DateTime;
@@ -35,10 +36,14 @@ abstract class BasePresenter extends Presenter
     /** @var Cdn @inject */
     public $cdn;
 
+    /** @var Translator @inject */
+    public $translator;
+
     public function beforeRender()
     {
         parent::beforeRender();
 
+        $this->template->setTranslator($this->translator);
         $this->template->version = '2.3';
         $this->template->websiteName = $this->settings['websiteName'];
         $this->template->websiteEmail = $this->settings['websiteEmail'];

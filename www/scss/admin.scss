@@ -1,0 +1,68 @@
+/*
+
+=========================================================
+* Impact Design System - v1.0.0
+=========================================================
+
+* Product Page: https://www.creative-tim.com/product/impact-design-system
+* Copyright 2010 Creative Tim (https://www.creative-tim.com)
+* Licensed under MIT (https://github.com/creativetimofficial/impact-design-system/blob/master/LICENSE.md)
+
+* Coded by Creative Tim
+
+=========================================================
+
+* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+*/
+
+// Bootstrap functions
+@import 'admin/bootstrap/functions';
+@import "admin/bootstrap/mixins";
+
+// Argon functions
+@import "admin/custom/functions";
+@import "admin/custom/variables";
+@import "admin/bootstrap/variables";
+
+// Argon mixins
+@import "admin/custom/mixins";
+
+// Bootstrap components
+@import "admin/bootstrap/root";
+@import "admin/bootstrap/reboot";
+@import "admin/bootstrap/type";
+@import "admin/bootstrap/images";
+@import "admin/bootstrap/code";
+@import "admin/bootstrap/grid";
+@import "admin/bootstrap/tables";
+@import "admin/bootstrap/forms";
+@import "admin/bootstrap/buttons";
+@import "admin/bootstrap/transitions";
+@import "admin/bootstrap/dropdown";
+@import "admin/bootstrap/button-group";
+@import "admin/bootstrap/input-group";
+@import "admin/bootstrap/custom-forms";
+@import "admin/bootstrap/nav";
+@import "admin/bootstrap/navbar";
+@import "admin/bootstrap/card";
+@import "admin/bootstrap/breadcrumb";
+@import "admin/bootstrap/pagination";
+@import "admin/bootstrap/badge";
+@import "admin/bootstrap/jumbotron";
+@import "admin/bootstrap/alert";
+@import "admin/bootstrap/progress";
+@import "admin/bootstrap/media";
+@import "admin/bootstrap/list-group";
+@import "admin/bootstrap/close";
+@import "admin/bootstrap/modal";
+@import "admin/bootstrap/tooltip";
+@import "admin/bootstrap/popover";
+@import "admin/bootstrap/carousel";
+@import "admin/bootstrap/utilities";
+@import "admin/bootstrap/print";
+
+// Argon components
+@import 'admin/custom/components';
+@import 'admin/custom/utilities';
+@import 'admin/custom/vendors';

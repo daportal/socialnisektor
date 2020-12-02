@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <title>Administrace</title>
+
+        <link rel="apple-touch-icon" sizes="180x180" href="{$basePath}/apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="{$basePath}/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="{$basePath}/favicon-16x16.png">
+        <link rel="mask-icon" href="{$basePath}/safari-pinned-tab.svg" color="#5bbad5">
+        <meta name="msapplication-TileColor" content="#3872d0">
+        <meta name="theme-color" content="#3872d0">
+
+        <link type="text/css" href="{$basePath}/css/font-awesome.all.min.css" rel="stylesheet">
+        <link type="text/css" href="{$basePath}/css/admin.css" rel="stylesheet">
+        {block head}{/block}
+    </head>
+
+    <body>
+        <nav class="sidenav navbar navbar-vertical  fixed-left  navbar-expand-xs navbar-light bg-white" id="sidenav-main" n:if="$user->isLoggedIn()">
+            <div class="scrollbar-inner">
+                <div class="sidenav-header  d-flex  align-items-center">
+                    <a class="navbar-brand" n:href="Dashboard:">
+                        <img src="{$basePath}/img/brand/dark.png" height="40" class="navbar-brand-img" alt="PrávníPozice.cz">
+                    </a>
+                    <div class=" ml-auto ">
+                        <!-- Sidenav toggler -->
+                        <div class="sidenav-toggler d-none d-xl-block" data-action="sidenav-unpin" data-target="#sidenav-main">
+                            <div class="sidenav-toggler-inner">
+                                <i class="sidenav-toggler-line"></i>
+                                <i class="sidenav-toggler-line"></i>
+                                <i class="sidenav-toggler-line"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="navbar-inner">
+                    <!-- Collapse -->
+                    <div class="collapse navbar-collapse" id="sidenav-collapse-main">
+                        <!-- Nav items -->
+                        <ul class="navbar-nav">
+                            <li class="nav-item">
+                                <a class="nav-link {if $active == 'dashboard'}active{/if}" n:href="Dashboard:">
+                                    <i class="fal fa-tachometer {if $active == 'dashboard'}text-primary{else}text-default{/if}"></i>
+                                    <span class="nav-link-text">Přehled</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {if $active == 'discounts'}active{/if}" n:href="Discounts:">
+                                    <i class="fal fa-badge-percent {if $active == 'discounts'}text-primary{else}text-default{/if}"></i>
+                                    <span class="nav-link-text">Slevové kupóny</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {if $active == 'texts'}active{/if}" n:href="Texts:">
+                                    <i class="fal fa-align-left {if $active == 'texts'}text-primary{else}text-default{/if}"></i>
+                                    <span class="nav-link-text">Texty</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" n:href="Sign:out">
+                                    <i class="fal fa-sign-out text-default"></i>
+                                    <span class="nav-link-text">Odhlásit se</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="main-content">
+            {include content}
+        </div>
+
+        <script src="https://nette.github.io/resources/js/3/netteForms.min.js"></script>
+        <script src="{$basePath}/js/jquery.min.js"></script>
+        <script src="{$basePath}/js/bootstrap.bundle.min.js"></script>
+        <script src="{$basePath}/js/js.cookie.js"></script>
+        <script src="{$basePath}/js/jquery.scrollbar/jquery.scrollbar.min.js"></script>
+        <script src="{$basePath}/js/jquery-scroll-lock/dist/jquery-scrollLock.min.js"></script>
+        <script src="{$basePath}/js/dashboard.js"></script>
+	    {block scripts}
+        {/block}
+    </body>
+</html>

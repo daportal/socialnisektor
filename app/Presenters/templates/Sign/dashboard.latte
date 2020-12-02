@@ -5,9 +5,9 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-12 col-md-10 text-center">
-                    <h1 class="display-3 mb-3">Moje inzeráty</h1>
+                    <h1 class="display-3 mb-3">{_}Moje inzeráty{/_}</h1>
                     <p class="lead px-5">
-                        Správa vložených inzerátů
+                        {_}Správa vložených inzerátů{/_}
                         {if $user->getIdentity()->paid !== 0 && $user->getIdentity()->expiration >= new Nette\Utils\DateTime()}
                             <br><span class="badge badge-warning">{if $user->getIdentity()->paid == 1}Promování inzerátů{else}Prémiové inzeráty{/if} aktivní do: {$user->getIdentity()->expiration|date:'d.m.Y'}</span>
                         {/if}
@@ -18,7 +18,7 @@
     </section>
     {if $user->isLoggedIn() && !$user->getIdentity()->verified}
         <div class="alert alert-warning alert-main mb-0 text-center font-weight-bold">
-            Váš email nebyl doposud ověřen! Prosím ověřte váš email kliknutím na odkaz, který jsme právě zaslali na váš email. Po ověření budou vaše inzeráty publikovány. Pokud nemůžete ověřovací email nalézt, podívejte se prosím do nevyžádané nebo hromadné pošty ve vaší emailové schránce.
+            {_}Váš email nebyl doposud ověřen! Prosím ověřte váš email kliknutím na odkaz, který jsme právě zaslali na váš email. Po ověření budou vaše inzeráty publikovány. Pokud nemůžete ověřovací email nalézt, podívejte se prosím do nevyžádané nebo hromadné pošty ve vaší emailové schránce.{/_}
 
             <a n:href="resendVerify!" class="btn btn-outline-white btn-sm ml-2">Poslat ověřovací email znovu</a>
         </div>
@@ -35,32 +35,32 @@
                             <div class="col-md-5 ">
                                 <div>
                                     <h5>{$item->title}<br><small>{$item->jobtitle}</small></h5>
-                                    <p class="font-small">Vloženo: {$item->inserted|date:'d. m. Y - H:i'}</p>
+                                    <p class="font-small">{_}Vloženo{/_}: {$item->inserted|date:'d. m. Y - H:i'}</p>
                                     <p class="font-small">
-                                        <strong><i class="fal fa-fw fa-map-marker mr-1"></i> Místo výkonu práce:</strong><br>{$item->place}
+                                        <strong><i class="fal fa-fw fa-map-marker mr-1"></i> {_}Místo výkonu práce{/_}:</strong><br>{$item->place}
                                     </p>
                                     <p class="font-small">
-                                        <strong><i class="fal fa-fw fa-money-bill mr-1"></i> Odměna (rozpětí):</strong><br>{$item->salary_from|number:0,',',' '} - {$item->salary_to|number:0,',',' '} Kč
+                                        <strong><i class="fal fa-fw fa-money-bill mr-1"></i> {_}Odměna (rozpětí){/_}:</strong><br>{$item->salary_from|number:0,',',' '} - {$item->salary_to|number:0,',',' '} Kč
                                     </p>
                                 </div>
 
                                 <div>
-                                    <a n:href="Homepage:detail $item->title, $item->id" class="btn btn-outline-gray"><i class="fal fa-fw fa-search mr-1"></i> Náhled</a>
-                                    <a n:href="Sign:edit $item->id" class="btn btn-outline-primary"><i class="fal fa-fw fa-edit mr-1"></i> Upravit</a>
-                                    <a n:href="delete! $item->id" class="btn btn-outline-secondary confirm"><i class="fal fa-fw fa-trash mr-1"></i> Odstranit</a>
+                                    <a n:href="Homepage:detail $item->title, $item->id" class="btn btn-outline-gray"><i class="fal fa-fw fa-search mr-1"></i> {_}Náhled{/_}</a>
+                                    <a n:href="Sign:edit $item->id" class="btn btn-outline-primary"><i class="fal fa-fw fa-edit mr-1"></i> {_}Upravit{/_}</a>
+                                    <a n:href="delete! $item->id" class="btn btn-outline-secondary confirm"><i class="fal fa-fw fa-trash mr-1"></i> {_}Odstranit{/_}</a>
                                 </div>
                             </div>
 
                             <div class="col-md-7">
                                 <ul class="nav nav-pills nav-fill switcher mb-3" role="tablist" n:if="$user->getIdentity()->paid == 0">
                                     <li class="nav-item">
-                                        <a class="nav-link" href="#free{$item->id}" data-toggle="tab"><i class="fal fa-stop-circle mr-1"></i> Nyní</a>
+                                        <a class="nav-link" href="#free{$item->id}" data-toggle="tab"><i class="fal fa-stop-circle mr-1"></i> {_}Nyní{/_}</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link active" href="#paid{$item->id}" data-toggle="tab"><i class="fal fa-arrow-alt-circle-up mr-1"></i> Promovaný inzerát</a>
+                                        <a class="nav-link active" href="#paid{$item->id}" data-toggle="tab"><i class="fal fa-arrow-alt-circle-up mr-1"></i> {_}Promovaný inzerát{/_}</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link" href="#premium{$item->id}" data-toggle="tab"><i class="fal fa-arrow-alt-circle-up mr-1"></i> Prémiový inzerát</a>
+                                        <a class="nav-link" href="#premium{$item->id}" data-toggle="tab"><i class="fal fa-arrow-alt-circle-up mr-1"></i> {_}Prémiový inzerát{/_}</a>
                                     </li>
                                 </ul>
 
@@ -70,9 +70,9 @@
                                     <div class="tab-pane {if $user->getIdentity()->paid != 0}active{/if}" id="free{$item->id}" role="tabpanel">
                                         <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
                                             <tr>
-                                                <th><i class="fal fa-clock fa-fw mr-1"></i> Časové období</th>
-                                                <th class="text-center"><i class="fal fa-eye fa-fw mr-1"></i> Zobrazení</th>
-                                                <th class="text-center"><i class="fal fa-mouse-pointer fa-fw mr-1 ml-3"></i> Kliknutí</th>
+                                                <th><i class="fal fa-clock fa-fw mr-1"></i> {_}Časové období{/_}</th>
+                                                <th class="text-center"><i class="fal fa-eye fa-fw mr-1"></i> {_}Zobrazení{/_}</th>
+                                                <th class="text-center"><i class="fal fa-mouse-pointer fa-fw mr-1 ml-3"></i> {_}Kliknutí{/_}</th>
                                             </tr>
                                             <tr>
                                                 <th>24 hodin</th>
@@ -99,9 +99,9 @@
                                     <div class="tab-pane {if $user->getIdentity()->paid == 0}active{/if}" id="paid{$item->id}" role="tabpanel">
                                         <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
                                             <tr>
-                                                <th><i class="fal fa-clock fa-fw mr-1"></i> Časové období</th>
-                                                <th class="text-center"><i class="fal fa-eye fa-fw mr-1"></i> Zobrazení</th>
-                                                <th class="text-center"><i class="fal fa-mouse-pointer fa-fw mr-1 ml-3"></i> Kliknutí</th>
+                                                <th><i class="fal fa-clock fa-fw mr-1"></i> {_}Časové období{/_}</th>
+                                                <th class="text-center"><i class="fal fa-eye fa-fw mr-1"></i> {_}Zobrazení{/_}</th>
+                                                <th class="text-center"><i class="fal fa-mouse-pointer fa-fw mr-1 ml-3"></i> {_}Kliknutí{/_}</th>
                                             </tr>
                                             <tr>
                                                 <th>24 hodin</th>
@@ -120,16 +120,16 @@
                                             </tr>
                                         </table>
                                         <p class="font-small mt-3">
-                                            Po ověření vaší emailové adresy bude váš inzerát publikován v režimu zdarma vkládané inzerce. Pokud je ve vašem městě či kraji více publikovaných nabídek práce pro právníky, doporučujeme vám zvážit některou z forem placené propagace, a to buď zakoupením promovaného inzerátu nebo prémiového inzerátu.  Více k tomu <a n:href="Homepage:pricing#faq" target="_blank">zde</a>.
+                                            {_}Po ověření vaší emailové adresy bude váš inzerát publikován v režimu zdarma vkládané inzerce. Pokud je ve vašem městě či kraji více publikovaných nabídek práce pro právníky, doporučujeme vám zvážit některou z forem placené propagace, a to buď zakoupením promovaného inzerátu nebo prémiového inzerátu.{/_}  Více k tomu <a n:href="Homepage:pricing#faq" target="_blank">zde</a>.
                                         </p>
-                                        <p class="text-center"><a n:href="Sign:pay 1" class="btn btn-secondary mt-2">Zakoupit promovaný inzerát <i class="fal fa-arrow-right ml-3"></i></a></p>
+                                        <p class="text-center"><a n:href="Sign:pay 1" class="btn btn-secondary mt-2">{_}Zakoupit promovaný inzerát{/_} <i class="fal fa-arrow-right ml-3"></i></a></p>
                                     </div>
                                     <div class="tab-pane" id="premium{$item->id}" role="tabpanel">
                                         <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
                                             <tr>
-                                                <th><i class="fal fa-clock fa-fw mr-1"></i> Časové období</th>
-                                                <th class="text-center"><i class="fal fa-eye fa-fw mr-1"></i> Zobrazení</th>
-                                                <th class="text-center"><i class="fal fa-mouse-pointer fa-fw mr-1 ml-3"></i> Kliknutí</th>
+                                                <th><i class="fal fa-clock fa-fw mr-1"></i> {_}Časové období{/_}</th>
+                                                <th class="text-center"><i class="fal fa-eye fa-fw mr-1"></i> {_}Zobrazení{/_}</th>
+                                                <th class="text-center"><i class="fal fa-mouse-pointer fa-fw mr-1 ml-3"></i> {_}Kliknutí{/_}</th>
                                             </tr>
                                             <tr>
                                                 <th>24 hodin</th>
@@ -148,9 +148,9 @@
                                             </tr>
                                         </table>
                                         <p class="font-small mt-3">
-                                            Po ověření vaší emailové adresy bude váš inzerát publikován v režimu zdarma vkládané inzerce. Pokud je ve vašem městě či kraji více publikovaných nabídek práce pro právníky, doporučujeme vám zvážit některou z forem placené propagace, a to buď zakoupením promovaného inzerátu nebo prémiového inzerátu.  Více k tomu <a n:href="Homepage:pricing#faq" target="_blank">zde</a>.
+                                            {_}Po ověření vaší emailové adresy bude váš inzerát publikován v režimu zdarma vkládané inzerce. Pokud je ve vašem městě či kraji více publikovaných nabídek práce pro právníky, doporučujeme vám zvážit některou z forem placené propagace, a to buď zakoupením promovaného inzerátu nebo prémiového inzerátu.{/_}  Více k tomu <a n:href="Homepage:pricing#faq" target="_blank">zde</a>.
                                         </p>
-                                        <p class="text-center"><a n:href="Sign:pay 2" class="btn btn-secondary mt-2">Zakoupit prémiový inzerát <i class="fal fa-arrow-right ml-3"></i></a></p>
+                                        <p class="text-center"><a n:href="Sign:pay 2" class="btn btn-secondary mt-2">{_}Zakoupit prémiový inzerát{/_} <i class="fal fa-arrow-right ml-3"></i></a></p>
                                     </div>
                                 </div>
                             </div>
@@ -161,7 +161,7 @@
 
             <div class="text-center mt-4">
                 <a n:href="Sign:create" class="btn btn-outline-secondary animate-up-2">
-                    <span class="mr-2"><i class="fal fa-plus"></i></span> Vložit inzerát
+                    <span class="mr-2"><i class="fal fa-plus"></i></span> {_}Vložit inzerát{/_}
                 </a>
             </div>
         </div>

@@ -5,8 +5,8 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-12 col-md-10 text-center">
-                    <h1 class="display-3 mb-3">{$listing->title}</h1>
-                    <p class="lead px-5">
+                    <h1 class="display-4 mb-3">{$listing->title}</h1>
+                    <p class="px-5">
                         {$listing->jobtitle}<br>
                         {$listing->user->company}
                         {if $listing->user->paid == 1 && $listing->user->expiration >= new DateTime()}
@@ -18,7 +18,7 @@
         </div>
     </section>
 
-    <section class="section section-lg bg-white line-bottom-light pt-3 py-md-5">
+    <section class="section section-lg content bg-white line-bottom-light pt-3 py-md-5">
         <div class="container">
             <div class="row justify-content-center align-items-center">
                 <div class="col mb-4 d-flex justify-content-between d-md-none">
@@ -45,15 +45,15 @@
                         </div>
                         <div class="col-md-6">
                             <p>
-                                <strong><i class="fa fa-map-marker mr-1"></i> Místo výkonu práce:</strong><br>{$listing->place}
+                                <strong><i class="fa fa-map-marker mr-1"></i> {_'Místo výkonu práce'}:</strong><br>{$listing->place}
                             </p>
 
                             <p>
-                                <strong><i class="fa fa-money-bill mr-1"></i> Odměna (rozpětí):</strong><br>{$listing->salary_from|number:0,',',' '} - {$listing->salary_to|number:0,',',' '} Kč {if $listing->hourly}/ hod.{/if}
+                                <strong><i class="fa fa-money-bill mr-1"></i> {_'Odměna (rozpětí)'}:</strong><br>{$listing->salary_from|number:0,',',' '} - {$listing->salary_to|number:0,',',' '} Kč {if $listing->hourly}/ hod.{/if}
                             </p>
                         </div>
                         <div class="col-md-6">
-                            <strong>Kontaktní údaje:</strong>
+                            <strong>{_'Kontaktní údaje'}:</strong>
                             {if $listing->user->contact}<br><i class="fa fa-user fa-fw mr-1"></i> {$listing->user->contact}{/if}
                             <br><i class="fa fa-envelope fa-fw mr-1"></i> <a href="#" data-to="{$listing->user->email}" data-subject="{$listing->title}" class="reply-btn">{$listing->user->email}</a>
                             {if $listing->user->phone}<br><i class="fa fa-phone fa-fw mr-1"></i> <a href="tel:{$listing->user->phone}">{$listing->user->phone}</a>{/if}
@@ -71,8 +71,8 @@
                                         <p>
                                             {$listing->user->desc}
                                         </p>
-                                        <a n:if="$listing->user->web" href="{$listing->user->web}" class="btn btn-outline-secondary btn-sm"><i class="fa fa-globe mr-2"></i> Web společnosti</a>
-                                        <a n:if="$listing->user->linkedin" href="{$listing->user->linkedin}" class="btn btn-outline-primary btn-sm"><i class="fab fa-linkedin mr-2"></i> LinkedIn společnosti</a>
+                                        <a n:if="$listing->user->web" href="{$listing->user->web}" class="btn btn-outline-secondary btn-sm"><i class="fa fa-globe mr-2"></i> {_'Web společnosti'}</a>
+                                        <a n:if="$listing->user->linkedin" href="{$listing->user->linkedin}" class="btn btn-outline-primary btn-sm"><i class="fab fa-linkedin mr-2"></i> {_'LinkedIn společnosti'}</a>
                                     </div>
                                     <div class="col" n:if="$listing->user->street != null && $listing->user->city != null && $listing->user->paid != 0">
                                         <div class="mt-5" id="map"></div>

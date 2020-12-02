@@ -7,7 +7,7 @@
                 <div class="col-12 col-md-8 text-center">
                     <h1 class="display-3 mb-3">{$websiteName}</h1>
                     <p class="lead">
-                        Pracovní portál pro advokáty, notáře, koncipienty a další profese z oblasti práva
+                        {_}Pracovní portál pro advokáty, notáře, koncipienty a další profese z oblasti práva{/_}
                     </p>
                 </div>
             </div>
@@ -20,7 +20,7 @@
                 <div class="card bg-soft border border-soft">
                     <div class="card-body px-lg-5 py-lg-5">
                         <div class="text-center mb-4">
-                            Zadejte prosím Váš email, na email obdržíte odkaz pro obnovu hesla:
+                            {_}Zadejte prosím Váš email, na email obdržíte odkaz pro obnovu hesla{/_}:
                         </div>
                         {include ../parts/flashes.latte}
                         {form forgotten}
@@ -33,11 +33,11 @@
                                 </div>
                             </div>
                             <div class="text-center">
-                                <button type="submit" n:name="submit" class="btn btn-primary animate-up-2"><i class="fal fa-redo mr-2"></i> Resetovat heslo</button>
+                                <button type="submit" n:name="submit" class="btn btn-primary animate-up-2"><i class="fal fa-redo mr-2"></i> {_}Resetovat heslo{/_}</button>
                             </div>
                         {/form}
                         <hr>
-                        <p class="text-center mb-0"><a n:href="Sign:in">Zpět na přihlášení</a></p>
+                        <p class="text-center mb-0"><a n:href="Sign:in">{_}Zpět na přihlášení{/_}</a></p>
                     </div>
                 </div>
             </div>

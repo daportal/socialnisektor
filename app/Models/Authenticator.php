@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Nette\Database\Context;
 use Nette\Database\Table\ActiveRow;
+use Nette\Database\Table\Selection;
 use Nette\Database\UniqueConstraintViolationException;
 use Nette\Security\AuthenticationException;
 use Nette\Security\IAuthenticator;
@@ -78,6 +79,19 @@ final class Authenticator implements IAuthenticator
             'contact' => $contact,
             'registered' => new DateTime()
         ])->getPrimary();
+    }
+
+    /**
+     * @return Selection
+     */
+    public function getList() : Selection
+    {
+        return $this->database->table('users');
+    }
+
+    public function get(int $id) : ?ActiveRow
+    {
+        return $this->database->table('users')->get($id);
     }
 
     /**

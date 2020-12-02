@@ -4,22 +4,32 @@ namespace App\Presenters;
 
 use App\Models\Listings;
 use Nette\Application\UI\Form;
+use Nette\Http\SessionSection;
 use Nette\Utils\ArrayHash;
 use Nette\Utils\Helpers;
 use Nette\Utils\Paginator;
+use Tracy\Debugger;
 
 final class HomepagePresenter extends BasePresenter
 {
 
-    public function renderDefault(int $page = 1, string $order = '', ?string $region = null)
+    /** @var Paginator */
+    private $paginator;
+
+    public function actionDefault(string $order = '', string $region = 'cr')
     {
+        $this->paginator = new Paginator();
+        $this->paginator->setItemsPerPage(10);
+        $this->paginator->setItemCount($this->listings->getTotalCount(Helpers::falseToNull($region)));
+
         $this->template->activeRegion = array_search($region, Listings::REGIONS_TRANSFORMED);
+        $this->template->paginator = $this->paginator;
+        $this->template->regions = Listings::REGIONS;
+        $this->template->order = $order;
+    }
 
-        $paginator = new Paginator();
-        $paginator->setItemsPerPage(10);
-        $paginator->setPage($page);
-        $paginator->setItemCount($this->listings->getTotalCount(Helpers::falseToNull($region)));
-
+    public function renderDefault(string $order = '', string $region = 'cr')
+    {
         switch ($order) {
             case '':
                 $orderBy = 'inserted DESC';
@@ -35,18 +45,22 @@ final class HomepagePresenter extends BasePresenter
                 break;
         }
 
-        $this->getSession('listings')->queue = $this->listings->getList(80, 0, Helpers::falseToNull($region), $orderBy);
-
-        $this->template->listings = $listings = $this->listings->getList($paginator->getLength(), $paginator->getOffset(), Helpers::falseToNull($region), $orderBy);
-        $this->template->paginator = $paginator;
-        $this->template->regions = Listings::REGIONS;
-        $this->template->order = $order;
-
-        $this->template->toasts = $this->listings->getRandom();
+        $this->getSession('listings')->queue = $this->listings->getList(80, 0, $region, $orderBy);
+        $this->template->listings = $listings = $this->listings->getList($this->paginator->getLength(), $this->paginator->getOffset(), $region, $orderBy);
 
         foreach ($listings as $item) {
             $this->listings->addView($item->id);
         }
+
+        $this->template->toasts = $this->listings->getRandom();
+    }
+
+    public function handleLoadMore(int $page)
+    {
+        $this->paginator->setPage($page + 1);
+
+        $this->redrawControl('listings');
+        $this->redrawControl('loader');
     }
 
     public function renderDetail($slug, int $id)
@@ -81,6 +95,8 @@ final class HomepagePresenter extends BasePresenter
         if ($this->getSession('promo')->value !== null) {
             $this->template->discounted = true;
         }
+
+        $this->template->settings = $this->settings;
     }
 
     public function createComponentPromo() : Form

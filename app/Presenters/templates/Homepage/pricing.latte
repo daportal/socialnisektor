@@ -6,9 +6,9 @@
         <div class="container">
             <div class="row justify-content-center mb-6">
                 <div class="col-12 col-md-10 text-center">
-                    <h1 class="display-3 mb-3">Služby</h1>
+                    <h1 class="display-3 mb-3">{_'Služby'}</h1>
                     <p class="lead px-5">
-                        Získejte náskok a staňte se atraktivní volbou pro uchazeče o vámi nabízenou volnou pozici
+                        {_}Získejte náskok a staňte se atraktivní volbou pro uchazeče o vámi nabízenou volnou pozici{/_}
                     </p>
                 </div>
             </div>
@@ -19,33 +19,33 @@
                             <div class="d-flex mb-3">
                                 <span class="price display-2 mb-0" data-annual="0" data-monthly="0">Zdarma</span>
                             </div>
-                            <h4 class="mb-3 text-black">Základní inzerát</h4>
+                            <h4 class="mb-3 text-black">{_'Základní inzerát'}</h4>
                             <p class="font-weight-normal mb-0">
-                                Publikujte svůj inzerát zdarma na specializovaném portálu pro advokáty, notáře, koncipienty a další profese z oblasti práva.
+                                {_}Publikujte svůj inzerát zdarma na specializovaném portálu pro advokáty, notáře, koncipienty a další profese z oblasti práva.{/_}
                             </p>
                         </div>
                         <div class="card-body pt-5">
                             <ul class="list-group simple-list">
                                 <li class="list-group-item font-weight-normal">
-                                    <span class="icon-gray"><i class="fas fa-check"></i></span>Publikování <strong>1</strong> inzerátu
+                                    <span class="icon-gray"><i class="fas fa-check"></i></span>{_}Publikování <strong>1</strong> inzerátu{/_}
                                 </li>
                                 <li class="list-group-item font-weight-normal">
-                                    <span class="icon-gray"><i class="fas fa-check"></i></span>Statistiky návštěvnosti a zobrazení inzerátu
+                                    <span class="icon-gray"><i class="fas fa-check"></i></span>{_}Statistiky návštěvnosti a zobrazení inzerátu{/_}
                                 </li>
                                 <li class="list-group-item font-weight-normal">
-                                    <span class="icon-gray"><i class="fas fa-check"></i></span>Podpora
+                                    <span class="icon-gray"><i class="fas fa-check"></i></span>{_}Podpora{/_}
                                 </li>
                                 <li class="list-group-item font-weight-normal text-muted">
-                                    <span class="icon-gray"><i class="fas fa-times"></i></span><s>Promování/topování inzerátů na přední pozice</s>
+                                    <span class="icon-gray"><i class="fas fa-times"></i></span><s>{_}Promování/topování inzerátů na přední pozice{/_}</s>
                                 </li>
                                 <li class="list-group-item font-weight-normal text-muted">
-                                    <span class="icon-gray"><i class="fas fa-times"></i></span><s>Možnost přidat logo a profil zaměstnavatele</s>
+                                    <span class="icon-gray"><i class="fas fa-times"></i></span><s>{_}Možnost přidat logo a profil zaměstnavatele{/_}</s>
                                 </li>
                             </ul>
                         </div>
                         <div class="card-footer px-4 pb-4">
                             <a n:href="Sign:create" class="btn btn-block btn-outline-gray animate-up-2">
-                                Vložit inzerát <span class="icon icon-xs ml-3"><i class="fas fa-arrow-right"></i></span>
+                                {_}Vložit inzerát{/_} <span class="icon icon-xs ml-3"><i class="fas fa-arrow-right"></i></span>
                             </a>
                         </div>
                     </div>
@@ -53,50 +53,50 @@
                 <div class="col-12 col-lg-4">
                     <div class="card shadow-soft mb-5 mb-lg-6 mt--50">
                         <div class="card-header border-light py-5 px-4">
-                            <h5 class="text-primary">Přední pozice - 1 inzerát</h5>
-                            <h5 n:ifset="$discounted"><span class="badge badge-secondary">Sleva</span></h5>
+                            <h5 class="text-primary">{_}Přední pozice - 1 inzerát{/_}</h5>
+                            <h5 n:ifset="$discounted"><span class="badge badge-secondary">{_}Sleva{/_}</span></h5>
                             <div class="d-flex mb-0 text-primary">
                                 <span class="price display-2 text-primary mb-0">{ifset $discounted}{App\Models\ThePay::PLAN_1_SALE|number:0,'',' '}{else}{App\Models\ThePay::PLAN_1|number:0,'',' '}{/ifset},-</span>
-                                <span class="h6 font-weight-normal align-self-end">/30 dní</span>
+                                <span class="h6 font-weight-normal align-self-end">/ {$settings['planLength1']} dní</span>
                             </div>
                             {ifset $discounted}
                                 <div class="d-flex mb-3 text-muted">
                                     <span class="price display-4 text-muted mb-0"><s>{App\Models\ThePay::PLAN_1|number:0,'',' '},-</s></span>
-                                    <span class="h6 font-weight-normal align-self-end">/30 dní</span>
+                                    <span class="h6 font-weight-normal align-self-end">/ {$settings['planLength1']} dní</span>
                                 </div>
                             {/ifset}
-                            <h4 class="mb-3 text-black">Promovaný inzerát</h4>
+                            <h4 class="mb-3 text-black">{_}Promovaný inzerát{/_}</h4>
                             <p class="font-weight-normal mb-0">
-                                Získejte náskok před ostatními a buďte konečně opravdu vidět! Váš inzerát bude zvýrazněn na předních pozicích. Uchazeči uvidí vaše logo a profil zaměstnavatele.
+                                {_}Získejte náskok před ostatními a buďte konečně opravdu vidět! Váš inzerát bude zvýrazněn na předních pozicích. Uchazeči uvidí vaše logo a profil zaměstnavatele.{/_}
                             </p>
                         </div>
                         <div class="card-body pt-5">
                             <ul class="list-group simple-list">
                                 <li class="list-group-item font-weight-normal">
-                                    <span class="icon-primary"><i class="fas fa-check"></i></span>Publikování <strong>1</strong> inzerátu
+                                    <span class="icon-primary"><i class="fas fa-check"></i></span>{_}Publikování <strong>1</strong> inzerátu{/_}
                                 </li>
                                 <li class="list-group-item font-weight-normal">
-                                    <span class="icon-primary"><i class="fas fa-check"></i></span>Statistiky návštěvnosti a zobrazení inzerátu
+                                    <span class="icon-primary"><i class="fas fa-check"></i></span>{_}Statistiky návštěvnosti a zobrazení inzerátu{/_}
                                 </li>
                                 <li class="list-group-item font-weight-normal">
-                                    <span class="icon-primary"><i class="fas fa-check"></i></span>Podpora
+                                    <span class="icon-primary"><i class="fas fa-check"></i></span>{_}Podpora{/_}
                                 </li>
                                 <li class="list-group-item font-weight-normal">
-                                    <span class="icon-primary"><i class="fas fa-check"></i></span>Promování/topování inzerátů na přední pozice
+                                    <span class="icon-primary"><i class="fas fa-check"></i></span>{_}Promování/topování inzerátů na přední pozice{/_}
                                 </li>
                                 <li class="list-group-item font-weight-normal">
-                                    <span class="icon-primary"><i class="fas fa-check"></i></span>Možnost přidat logo a profil zaměstnavatele
+                                    <span class="icon-primary"><i class="fas fa-check"></i></span>{_}Možnost přidat logo a profil zaměstnavatele{/_}
                                 </li>
                             </ul>
                         </div>
                         <div class="card-footer px-4 pb-4">
                             {if $user->isLoggedIn()}
                                 <a n:href="Sign:pay 1" class="btn btn-block btn-outline-primary animate-up-2">
-                                    Koupit <span class="icon icon-xs ml-3"><i class="fas fa-arrow-right"></i></span>
+                                    {_}Koupit{/_} <span class="icon icon-xs ml-3"><i class="fas fa-arrow-right"></i></span>
                                 </a>
                             {else}
                                 <a n:href="Sign:create" class="btn btn-block btn-outline-primary animate-up-2">
-                                    Vložit inzerát <span class="icon icon-xs ml-3"><i class="fas fa-arrow-right"></i></span>
+                                    {_}Vložit inzerát{/_} <span class="icon icon-xs ml-3"><i class="fas fa-arrow-right"></i></span>
                                 </a>
                             {/if}
                         </div>
@@ -105,53 +105,53 @@
                 <div class="col-12 col-lg-4">
                     <div class="card shadow-soft border-light mb-5 mb-lg-6">
                         <div class="card-header border-light py-5 px-4">
-                            <h5 class="text-secondary">Přední pozice - až 6 inzerátů</h5>
-                            <h5 n:ifset="$discounted"><span class="badge badge-secondary">Sleva</span></h5>
+                            <h5 class="text-secondary">{_}Přední pozice - až 6 inzerátů{/_}</h5>
+                            <h5 n:ifset="$discounted"><span class="badge badge-secondary">{_}Sleva{/_}</span></h5>
                             <div class="d-flex mb-0">
                                 <span class="price display-2 text-secondary mb-0">{ifset $discounted}{App\Models\ThePay::PLAN_2_SALE|number:0,'',' '}{else}{App\Models\ThePay::PLAN_2|number:0,'',' '}{/ifset},-</span>
-                                <span class="h6 font-weight-normal align-self-end">/30 dní</span>
+                                <span class="h6 font-weight-normal align-self-end">/ {$settings['planLength2']} dní</span>
                             </div>
                             {ifset $discounted}
                                 <div class="d-flex mb-3 text-muted">
                                     <span class="price display-4 text-muted mb-0"><s>{App\Models\ThePay::PLAN_2|number:0,'',' '},-</s></span>
-                                    <span class="h6 font-weight-normal align-self-end">/30 dní</span>
+                                    <span class="h6 font-weight-normal align-self-end">/ {$settings['planLength2']} dní</span>
                                 </div>
                             {/ifset}
-                            <h4 class="mb-3 text-black">Prémiové inzeráty</h4>
+                            <h4 class="mb-3 text-black">{_}Prémiové inzeráty{/_}</h4>
                             <p class="font-weight-normal mb-0">
-                                Vybírejte mezi nejlepšími! Získáte prémiovou pozici. Budete vždy vidět na prvních místech! Váš brand a vaše inzerce žádnému uchazeči neunikne.
+                                {_}Vybírejte mezi nejlepšími! Získáte prémiovou pozici. Budete vždy vidět na prvních místech! Váš brand a vaše inzerce žádnému uchazeči neunikne.{/_}
                             </p>
                         </div>
                         <div class="card-body pt-5">
                             <ul class="list-group simple-list">
                                 <li class="list-group-item font-weight-normal">
-                                    <span class="icon-secondary"><i class="fas fa-check"></i></span>Publikování <strong>až 6</strong> inzerátů
+                                    <span class="icon-secondary"><i class="fas fa-check"></i></span>{_}Publikování <strong>až 6</strong> inzerátů{/_}
                                 </li>
                                 <li class="list-group-item font-weight-normal">
-                                    <span class="icon-secondary"><i class="fas fa-check"></i></span>Statistiky návštěvnosti a zobrazení inzerátu
+                                    <span class="icon-secondary"><i class="fas fa-check"></i></span>{_}Statistiky návštěvnosti a zobrazení inzerátu{/_}
                                 </li>
                                 <li class="list-group-item font-weight-normal">
-                                    <span class="icon-secondary"><i class="fas fa-check"></i></span>Přednostní podpora / helpdesk
+                                    <span class="icon-secondary"><i class="fas fa-check"></i></span>{_}Přednostní podpora / helpdesk{/_}
                                 </li>
                                 <li class="list-group-item font-weight-normal">
-                                    <span class="icon-secondary"><i class="fas fa-check"></i></span>Nejvyšší pozice v nabídkách práce
+                                    <span class="icon-secondary"><i class="fas fa-check"></i></span>{_}Nejvyšší pozice v nabídkách práce{/_}
                                 </li>
                                 <li class="list-group-item font-weight-normal">
-                                    <span class="icon-secondary"><i class="fas fa-check"></i></span>Nejvyšší pozice v naší síti uchazečů
+                                    <span class="icon-secondary"><i class="fas fa-check"></i></span>{_}Nejvyšší pozice v naší síti uchazečů{/_}
                                 </li>
                                 <li class="list-group-item font-weight-normal">
-                                    <span class="icon-secondary"><i class="fas fa-check"></i></span>Nejlepší řešení pro budování a podporu vaší značky
+                                    <span class="icon-secondary"><i class="fas fa-check"></i></span>{_}Nejlepší řešení pro budování a podporu vaší značky{/_}
                                 </li>
                             </ul>
                         </div>
                         <div class="card-footer px-4 pb-4">
                             {if $user->isLoggedIn()}
                                 <a n:href="Sign:pay 2" class="btn btn-block btn-outline-secondary animate-up-2">
-                                    Koupit <span class="icon icon-xs ml-3"><i class="fas fa-arrow-right"></i></span>
+                                    {_}Koupit{/_} <span class="icon icon-xs ml-3"><i class="fas fa-arrow-right"></i></span>
                                 </a>
                             {else}
                                 <a n:href="Sign:create" class="btn btn-block btn-outline-secondary animate-up-2">
-                                    Vložit inzerát <span class="icon icon-xs ml-3"><i class="fas fa-arrow-right"></i></span>
+                                    {_}Vložit inzerát{/_} <span class="icon icon-xs ml-3"><i class="fas fa-arrow-right"></i></span>
                                 </a>
                             {/if}
                         </div>
@@ -161,7 +161,7 @@
 
             <div n:if="!isset($discounted)" class="row align-items-center justify-content-center">
                 <div class="col-md-6">
-                    <h4 class="text-center">Máte promokód?<br><small>Vložte ho sem a získejte slevu.</small></h4>
+                    <h4 class="text-center">{_}Máte promokód?{/_}<br><small>{_}Vložte ho sem a získejte slevu.{/_}</small></h4>
 
                     {include ../parts/flashes.latte}
                     {form promo}
@@ -169,7 +169,7 @@
                             {input code, class => 'form-control', placeholder => 'Máte promokód? Vložte ho sem a získejte slevu.'}
                             <div class="input-group-append">
                                 <button class="btn btn-secondary" type="submit" n:name="apply">
-                                    Uplatnit
+                                    {_}Uplatnit{/_}
                                 </button>
                             </div>
                         </div>
@@ -182,7 +182,7 @@
         <div class="container">
             <div class="row justify-content-center mb-4 mb-lg-6">
                 <div class="col-12 col-lg-8 text-center">
-                    <h1 class="display-3 mb-4">Časté dotazy</h1>
+                    <h1 class="display-3 mb-4">{_}Časté dotazy{/_}</h1>
                 </div>
             </div>
             <div class="row justify-content-center">

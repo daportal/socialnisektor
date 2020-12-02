@@ -7,9 +7,9 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-12 col-md-8 text-center">
-                    <h1 class="display-3 mb-3 d-inline-flex align-items-center" n:block="title">Vložte inzerát <span class="badge badge-warning badge-pill ml-3 font-small text-uppercase">zdarma</span></h1>
+                    <h1 class="display-3 mb-3 d-inline-flex align-items-center" n:block="title">{_}Vložte inzerát{/_} <span class="badge badge-warning badge-pill ml-3 font-small text-uppercase">zdarma</span></h1>
                     <p class="lead">
-                        Inzerát můžete následně kdykoliv upravit.
+                        {_}Inzerát můžete následně kdykoliv upravit.{/_}
                     </p>
                 </div>
             </div>
@@ -23,15 +23,15 @@
                     <div class="card-body px-lg-5 py-lg-5">
                         <div class="bg-primary text-white rounded px-4 py-3 mb-4 d-none d-md-block">
                             <div class="d-flex align-items-center justify-content-between">
-                                <p class="mb-0">Máte inzerát na Juristic.cz? Chcete jej naimportovat jedním kliknutím?</p>
-                                <a href="#import" data-toggle="collapse" class="btn btn-outline-white"><i class="fal fa-file-import mr-2"></i> Importovat</a>
+                                <p class="mb-0">{_}Máte inzerát na Juristic.cz? Chcete jej naimportovat jedním kliknutím?{/_}</p>
+                                <a href="#import" data-toggle="collapse" class="btn btn-outline-white"><i class="fal fa-file-import mr-2"></i> {_}Importovat{/_}</a>
                             </div>
 
                             <div id="import" class="collapse">
                                 <div class="input-group mt-3">
                                     <input id="importField" class="form-control" placeholder="Sem zkopírujte URL adresu vašeho inzerátu na portálu Juristic" type="text">
                                     <div class="input-group-append">
-                                        <button id="submitImport" type="button" class="btn btn-secondary"><i class="fal fa-arrow-circle-right mr-2"></i> Nahrát</button>
+                                        <button id="submitImport" type="button" class="btn btn-secondary"><i class="fal fa-arrow-circle-right mr-2"></i> {_}Nahrát{/_}</button>
                                     </div>
                                 </div>
                             </div>
@@ -49,7 +49,7 @@
                                         </div>
                                         {input email, class => 'form-control'}
                                     </div>
-                                    <small class="form-text text-muted">Tento email bude uveden jako kontaktní email ve vašem inzerátu. Dále bude sloužit pro přihlášení do sekce pro správu vašich inzerátů.</small>
+                                    <small class="form-text text-muted">{_}Tento email bude uveden jako kontaktní email ve vašem inzerátu. Dále bude sloužit pro přihlášení do sekce pro správu vašich inzerátů.{/_}</small>
                                 </div>
                                 <div class="col-md form-group">
                                     {label phone /}
@@ -59,7 +59,7 @@
                                         </div>
                                         {input phone, class => 'form-control'}
                                     </div>
-                                    <small class="form-text text-muted">Nepovinné. Tento telefon bude uveden jako kontaktní telefon ve vašem inzerátu.</small>
+                                    <small class="form-text text-muted">{_}Nepovinné. Tento telefon bude uveden jako kontaktní telefon ve vašem inzerátu.{/_}</small>
                                 </div>
                             </div>
                             <div class="form-group" n:if="!$user->isLoggedIn()">
@@ -70,7 +70,7 @@
                                     </div>
                                     {input contact, class => 'form-control'}
                                 </div>
-                                <small class="form-text text-muted">Nepovinné. Kontaktní osoba zveřejněná ve vašem inzerátu.</small>
+                                <small class="form-text text-muted">{_}Nepovinné. Kontaktní osoba zveřejněná ve vašem inzerátu.{/_}</small>
                             </div>
                             <div class="form-group" n:if="!$user->isLoggedIn()">
                                 {label company /}
@@ -81,7 +81,7 @@
                                     {input company, class => 'form-control'}
                                 </div>
                                 <div class="d-flex w-100 align-items-start justify-content-between">
-                                    <small class="form-text text-muted">Obchodní firma, označení, název.</small>
+                                    <small class="form-text text-muted">{_}Obchodní firma, označení, název.{/_}</small>
                                     <small class="form-text char-counter ml-3 d-none"><span class="cur">0</span>/<span class="max"></span></small>
                                 </div>
                             </div>
@@ -95,7 +95,7 @@
                                         {input title, class => 'form-control'}
                                     </div>
                                     <div class="d-flex w-100 align-items-start justify-content-between">
-                                        <small class="form-text text-muted">Nebojte se být kreativní. Titulek inzerátu zaujme jako první.</small>
+                                        <small class="form-text text-muted">{_}Nebojte se být kreativní. Titulek inzerátu zaujme jako první.{/_}</small>
                                         <small class="form-text char-counter ml-3 d-none"><span class="cur">0</span>/<span class="max"></span></small>
                                     </div>
                                 </div>
@@ -108,7 +108,7 @@
                                         {input jobtitle, class => 'form-control'}
                                     </div>
                                     <div class="d-flex w-100 align-items-start justify-content-between">
-                                        <small class="form-text text-muted">Název pozice, kterou chcete obsadit.</small>
+                                        <small class="form-text text-muted">{_}Název pozice, kterou chcete obsadit.{/_}</small>
                                         <small class="form-text char-counter ml-3 d-none"><span class="cur">0</span>/<span class="max"></span></small>
                                     </div>
                                 </div>
@@ -122,7 +122,7 @@
                                     {input desc, class => 'form-control'}
                                 </div>
                                 <div class="d-flex w-100 align-items-start justify-content-between">
-                                    <small class="form-text text-muted">Krátký popis inzerátu. Stručný obsah vaší nabídky. Zobrazuje se na úvodní stránce.</small>
+                                    <small class="form-text text-muted">{_}Krátký popis inzerátu. Stručný obsah vaší nabídky. Zobrazuje se na úvodní stránce.{/_}</small>
                                     <small class="form-text char-counter ml-3 d-none"><span class="cur">0</span>/<span class="max"></span></small>
                                 </div>
                             </div>
@@ -135,7 +135,7 @@
                                         </div>
                                         {input salary_from, class => 'form-control'}
                                     </div>
-                                    <small class="form-text text-muted">Spodní hranice rozpětí odměny.</small>
+                                    <small class="form-text text-muted">{_}Spodní hranice rozpětí odměny.{/_}</small>
                                 </div>
                                 <div class="col-md form-group">
                                     {label salary_to /}
@@ -145,7 +145,7 @@
                                         </div>
                                         {input salary_to, class => 'form-control'}
                                     </div>
-                                    <small class="form-text text-muted">Horní hranice rozpětí odměny.</small>
+                                    <small class="form-text text-muted">{_}Horní hranice rozpětí odměny.{/_}</small>
                                 </div>
                                 <div class="col-md form-group">
                                     {label place /}
@@ -155,12 +155,12 @@
                                         </div>
                                         {input place, class => 'form-control'}
                                     </div>
-                                    <small class="form-text text-muted">Zadejte město nebo kraj.</small>
+                                    <small class="form-text text-muted">{_}Zadejte město nebo kraj.{/_}</small>
                                 </div>
                             </div>
                             <div class="form-group form-check mt-0 text-left">
                                 <input type="checkbox" class="form-check-input" n:name="hourly">
-                                <label class="form-check-label form-check-sign-white" n:name="hourly">Hodinová sazba</label>
+                                <label class="form-check-label form-check-sign-white" n:name="hourly">{_}Hodinová sazba{/_}</label>
                             </div>
                             <div class="form-group">
                                 {label content /}
@@ -170,15 +170,15 @@
                                     </div>
                                     {input content, class => 'form-control editor'}
                                 </div>
-                                <small class="form-text text-muted">Úplný text vašeho inzerátu. Podrobný popis vaší nabídky.</small>
+                                <small class="form-text text-muted">{_}Úplný text vašeho inzerátu. Podrobný popis vaší nabídky.{/_}</small>
                             </div>
                             <div class="form-group form-check mt-3 text-center" n:if="!$user->isLoggedIn()">
                                 <input type="checkbox" class="form-check-input" n:name="terms">
                                 <label class="form-check-label form-check-sign-white" n:name="terms">Souhlasím s <a target="_blank" n:href="Homepage:terms">podmínkami používání</a> a <a target="_blank" n:href="Homepage:privacyPolicy">zásadami zpracování osobních údajů</a> (nebojte, nebudeme vás spamovat!)</label>
                             </div>
                             <p class="text-center mb-0">
-                                <button type="button" data-toggle="modal" data-target="#previewModal" class="btn btn-outline-primary mr-3"><i class="fal fa-search mr-2"></i> Náhled</button>
-                                <button type="submit" n:name="submit" class="btn btn-secondary"><i class="fal fa-check-circle mr-2"></i> Vložit</button>
+                                <button type="button" data-toggle="modal" data-target="#previewModal" class="btn btn-outline-primary mr-3"><i class="fal fa-search mr-2"></i> {_}Náhled{/_}</button>
+                                <button type="submit" n:name="submit" class="btn btn-secondary"><i class="fal fa-check-circle mr-2"></i> {_}Vložit{/_}</button>
                             </p>
                         {/form}
                     </div>
@@ -191,7 +191,7 @@
         <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="previewModalLabel">Náhled inzerátu</h5>
+                    <h5 class="modal-title" id="previewModalLabel">{_}Náhled inzerátu{/_}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -215,15 +215,15 @@
                                 </div>
                                 <div class="col-md-6">
                                     <p>
-                                        <strong><i class="fa fa-map-marker mr-1"></i> Místo výkonu práce:</strong><br><span id="preview-place"></span>
+                                        <strong><i class="fa fa-map-marker mr-1"></i> {_}Místo výkonu práce{/_}:</strong><br><span id="preview-place"></span>
                                     </p>
 
                                     <p>
-                                        <strong><i class="fa fa-money-bill mr-1"></i> Platové rozpětí:</strong><br><span id="preview-salary_from"></span> - <span id="preview-salary_to"></span> Kč
+                                        <strong><i class="fa fa-money-bill mr-1"></i> {_}Platové rozpětí{/_}:</strong><br><span id="preview-salary_from"></span> - <span id="preview-salary_to"></span> Kč
                                     </p>
                                 </div>
                                 <div class="col-md-6">
-                                    <strong>Kontaktní údaje:</strong><br>
+                                    <strong>{_}Kontaktní údaje{/_}:</strong><br>
                                     <i class="fa fa-envelope mr-1"></i> <a href="#" class="reply-btn"><span id="preview-email"></span></a>
                                 </div>
                             </div>
@@ -231,7 +231,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Zavřít</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">{_}Zavřít{/_}</button>
                 </div>
             </div>
         </div>

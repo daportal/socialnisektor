@@ -44,49 +44,49 @@
 						</div>
 					</div>
 					<ul class="navbar-nav navbar-nav-hover justify-content-center">
-						<li class="nav-item animate-up-2"><a n:href="Homepage:" class="nav-link">Nabídky</a></li>
-						<li class="nav-item animate-up-2"><a n:href="Homepage:pricing" class="nav-link">Služby</a></li>
-						<li class="nav-item animate-up-2"><a n:href="Homepage:pricing#faq" class="nav-link">O nás</a></li>
+						<li class="nav-item animate-up-2"><a n:href="Homepage:" class="nav-link">{_'Nabídky'}</a></li>
+						<li class="nav-item animate-up-2"><a n:href="Homepage:pricing" class="nav-link">{_'Služby'}</a></li>
+						<li class="nav-item animate-up-2"><a n:href="Homepage:pricing#faq" class="nav-link">{_'O nás'}</a></li>
 
 						{if $user->isLoggedIn()}
 							<a n:href="Sign:dashboard" class="btn btn-md btn-docs btn-outline-primary animate-up-2 mr-3 mt-2 mb-3 btn-block d-md-none">
-								<i class="fal fa-list-alt mr-2"></i> Moje inzeráty
+								<i class="fal fa-list-alt mr-2"></i> {_'Moje inzeráty'}
 							</a>
 							<a n:href="Sign:profile" class="btn btn-md btn-docs btn-outline-primary animate-up-2 mr-3 mb-3 btn-block d-md-none">
-								<i class="fal fa-user mr-2"></i> Můj profil
+								<i class="fal fa-user mr-2"></i> {_'Můj profil'}
 							</a>
 							<a n:href="Sign:out" class="btn btn-md btn-docs btn-outline-primary animate-up-2 btn-block d-md-none">
-								<i class="fal fa-sign-out-alt mr-2"></i> Odhlásit
+								<i class="fal fa-sign-out-alt mr-2"></i> {_'Odhlásit'}
 							</a>
 						{else}
 							<a n:href="Sign:in" class="btn btn-md btn-docs btn-outline-primary animate-up-2 mr-3 mt-2 mb-3 btn-block d-md-none">
-								<i class="fal fa-sign-in-alt mr-2"></i> Přihlásit
+								<i class="fal fa-sign-in-alt mr-2"></i> {_'Přihlásit'}
 							</a>
 							<a n:href="Sign:create" class="btn btn-md btn-secondary animate-up-2 btn-block d-md-none">
-								<i class="fal fa-plus mr-2"></i> Vložit inzerát
-								<span class="badge badge-white ml-1 text-uppercase">zdarma</span>
+								<i class="fal fa-plus mr-2"></i> {_'Vložit inzerát'}
+								<span class="badge badge-white ml-1 text-uppercase">{_'zdarma'}</span>
 							</a>
 						{/if}
 					</ul>
 				</div>
 				<div class="d-none d-lg-block" n:if="!$user->isLoggedIn()">
 					<a n:href="Sign:in" class="btn btn-md btn-docs btn-link text-white animate-up-2 mr-3">
-						<i class="fal fa-sign-in-alt mr-2"></i> Správa inzerátů
+						<i class="fal fa-sign-in-alt mr-2"></i> {_'Správa inzerátů'}
 					</a>
 					<a n:href="Sign:create" class="btn btn-md btn-secondary animate-up-2">
-						<i class="fal fa-plus mr-2"></i> Vložit inzerát
+						<i class="fal fa-plus mr-2"></i> {_'Vložit inzerát'}
 						<span class="badge badge-white ml-1 text-uppercase">zdarma</span>
 					</a>
 				</div>
 				<div class="d-none d-lg-block" n:if="$user->isLoggedIn()">
 					<a n:href="Sign:dashboard" class="btn btn-md btn-docs btn-secondary animate-up-2 mr-3">
-						<i class="fal fa-list-alt mr-2"></i> Moje inzeráty
+						<i class="fal fa-list-alt mr-2"></i> {_'Moje inzeráty'}
 					</a>
 					<a n:href="Sign:profile" class="btn btn-md btn-docs btn-outline-white animate-up-2 mr-3">
-						<i class="fal fa-user mr-2"></i> Můj profil
+						<i class="fal fa-user mr-2"></i> {_'Můj profil'}
 					</a>
 					<a n:href="Sign:out" class="btn btn-md btn-docs btn-outline-white animate-up-2">
-						<i class="fal fa-sign-out-alt mr-2"></i> Odhlásit
+						<i class="fal fa-sign-out-alt mr-2"></i> {_'Odhlásit'}
 					</a>
 				</div>
 				<div class="d-flex d-lg-none align-items-center">
@@ -123,6 +123,7 @@
 						</a>
 					</div>
 				</div>
+
 			</div>
 		</section>
 		{*}
@@ -134,18 +135,18 @@
 							<img src="{$basePath}/img/brand/light.png" class="mr-3" alt="{$websiteName}">
 						</a>
 						<p class="my-4">
-							Nabídky práce pro právníky
+							{_'Nabídky práce pro právníky'}
 						</p>
 					</div>
 					<div class="col-12 col-sm-6 col-lg-4 mb-4 mb-lg-0 text-left">
 						<ul class="links-vertical">
-							<li><a n:href="Sign:create">Vložit inzerát</a></li>
-							<li><a n:href="Sign:in" class="mb-3">Správa inzerátů</a></li>
-							<li><a n:href="Homepage:pricing#faq">Časté dotazy</a></li>
-							<li><a n:href="Homepage:pricing">Služby</a></li>
-							<li><a n:href="Homepage:terms">Podmínky používání</a></li>
-							<li><a n:href="Homepage:privacyPolicy">Zásady zpracování osobních údajů</a></li>
-							<li><a n:href="Homepage:cookies">Cookies</a></li>
+							<li><a n:href="Sign:create">{_'Vložit inzerát'}</a></li>
+							<li><a n:href="Sign:in" class="mb-3">{_'Správa inzerátů'}</a></li>
+							<li><a n:href="Homepage:pricing#faq">{_'Časté dotazy'}</a></li>
+							<li><a n:href="Homepage:pricing">{_'Služby'}</a></li>
+							<li><a n:href="Homepage:terms">{_'Podmínky používání'}</a></li>
+							<li><a n:href="Homepage:privacyPolicy">{_'Zásady zpracování osobních údajů'}</a></li>
+							<li><a n:href="Homepage:cookies">{_'Cookies'}</a></li>
 						</ul>
 					</div>
 					<div class="col-12 col-sm-6 col-lg-4 mb-4 mb-lg-0 text-left">
@@ -178,37 +179,11 @@
 	<script src="{$basePath}/js/jquery.min.js"></script>
 	<script src="{$basePath}/js/bootstrap.bundle.min.js"></script>
 	<script src="{$basePath}/js/js.cookie.js"></script>
+	<script src="{$basePath}/js/nette.ajax.js"></script>
 	<script src="{$basePath}/js/dashboard.js?v={$version}"></script>
 
-	<script src="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.js" data-cfasync="false"></script>
-	<script async>
-		window.cookieconsent.initialise({
-			"palette": {
-				"popup": {
-					"background": "#ffffff"
-				},
-				"button": {
-					"background": "#3872d0"
-				}
-			},
-			"theme": "classic",
-			"position": "bottom-right",
-			"type": "opt-in",
-			"content": {
-				"message": "Tyto stránky fungují lépe díky používání cookies. K&nbsp;využívání některých cookies však budeme potřebovat Váš souhlas. ",
-				"dismiss": "Zavřít",
-				"allow": "Povolit",
-				"link": "Více informací",
-				"href": "/cookies"
-			},
-			"elements": {
-				"deny": '<a aria-label="deny cookies" tabindex="0" class="cc-btn cc-deny">Zavřít</a>'
-			}
-		});
-	</script>
-
 	<!-- Google Tag Manager -->
-	<script n:syntax="off">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+	<script n:syntax="off">(function(w,d,s,l,i){ w[l]=w[l]||[];w[l].push({'gtm.start':
 		new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 		j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 		'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
@@ -216,6 +191,7 @@
 	<!-- End Google Tag Manager -->
 
 	{block scripts}
+
 	{/block}
 </body>
 </html>

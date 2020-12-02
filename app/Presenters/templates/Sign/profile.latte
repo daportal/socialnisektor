@@ -5,9 +5,9 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-12 col-md-10 text-center">
-                    <h1 class="display-3 mb-3">Můj profil</h1>
+                    <h1 class="display-3 mb-3">{_}Můj profil{/_}</h1>
                     <p class="lead px-5">
-                        Správa a nastavení uživatelského profilu
+                        {_}Správa a nastavení uživatelského profilu{/_}
                     </p>
                 </div>
             </div>
@@ -15,9 +15,9 @@
     </section>
     {if $user->isLoggedIn() && !$user->getIdentity()->verified}
         <div class="alert alert-warning alert-main mb-0 text-center font-weight-bold">
-            Váš email nebyl doposud ověřen! Prosím ověřte váš email kliknutím na odkaz, který jsme právě zaslali na váš email. Po ověření budou vaše inzeráty publikovány.
+            {_}Váš email nebyl doposud ověřen! Prosím ověřte váš email kliknutím na odkaz, který jsme právě zaslali na váš email. Po ověření budou vaše inzeráty publikovány.{/_}
 
-            <a n:href="resendVerify!" class="btn btn-outline-white btn-sm ml-2">Poslat ověřovací email znovu</a>
+            <a n:href="resendVerify!" class="btn btn-outline-white btn-sm ml-2">{_}Poslat ověřovací email znovu{/_}</a>
         </div>
     {/if}
 
