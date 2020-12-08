@@ -3,6 +3,7 @@
 namespace App\Presenters;
 
 use App\Models\Listings;
+use App\Models\Mailchimp;
 use App\Models\Mailer;
 use App\Models\MissingPasswordException;
 use App\Models\PaymentResultException;
@@ -27,6 +28,9 @@ final class SignPresenter extends BasePresenter
 
     /** @var Mailer @inject */
     public $mailer;
+
+    /** @var Mailchimp @inject */
+    public $mailchimp;
 
     public function actionCreate()
     {
@@ -212,7 +216,7 @@ final class SignPresenter extends BasePresenter
 
     public function promoSubmitted(Form $form, ArrayHash $values) : void
     {
-        $result = $this->authenticator->checkPromo($values->code, $this->getUser()->getId());
+        $result = $this->authenticator->checkPromo($values->code);
 
         if (!$result) {
             $this->flashMessage('Tento promokód neexistuje nebo již byl použit.', 'danger');
@@ -370,6 +374,7 @@ final class SignPresenter extends BasePresenter
             if ($this->getUser()->isLoggedIn() && is_numeric($values->id)) {
                 $this->listings->edit($values);
             } else {
+                $this->mailchimp->addContact($values->email, $values->place, 'zamestnavatel');
                 $this->listings->create($values);
             }
         } catch (UniqueConstraintViolationException $ex) {

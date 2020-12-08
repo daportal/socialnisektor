@@ -14,6 +14,7 @@ services:
 	authenticator: App\Models\Authenticator
 	listings: App\Models\Listings
 	recaptcha: App\Models\Recaptcha
+	mailchimp: App\Models\Mailchimp
 	cdn: App\Models\Cdn
 	thePay: App\Models\ThePay
 	settings: App\Models\Settings
