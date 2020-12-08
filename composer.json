@@ -24,7 +24,8 @@
 		"wildbit/postmark-php": "^2.11",
 		"aws/aws-sdk-php": "^3.151",
 		"paquettg/php-html-parser": "^3.0",
-		"sonata-project/google-authenticator": "^2.2"
+		"sonata-project/google-authenticator": "^2.2",
+		"mailchimp/marketing": "^3.0"
 	},
 	"require-dev": {
 		"nette/tester": "^2.0"

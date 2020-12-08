@@ -12,6 +12,10 @@
 	<link rel="icon" type="image/png" sizes="32x32" href="{$basePath}/favicon-32x32.png">
 	<link rel="icon" type="image/png" sizes="16x16" href="{$basePath}/favicon-16x16.png">
 	<link rel="mask-icon" href="{$basePath}/safari-pinned-tab.svg" color="#5bbad5">
+
+	<link rel="preload" as="font" type="font/woff2" href="{$basePath}/webfonts/fa-solid-900.woff2" crossorigin>
+	<link rel="preload" as="font" type="font/woff2" href="{$basePath}/webfonts/fa-light-300.woff2" crossorigin>
+
 	<meta name="msapplication-TileColor" content="#3872d0">
 	<meta name="theme-color" content="#3872d0">
 
@@ -24,7 +28,7 @@
 
 <body>
 	<header class="header-global position-relative">
-		<nav id="navbar-main" class="navbar navbar-main navbar-expand-lg headroom py-lg-3 navbar-dark navbar-theme-primary">
+		<nav id="navbar-main" class="navbar navbar-main navbar-expand-lg navbar-transparent navbar-dark navbar-theme-primary headroom py-lg-3 headroom">
 			<div class="container">
 				<a class="navbar-brand" href="{$basePath}/">
 					<img class="navbar-brand-dark common" src="{$basePath}/img/brand/light.png" alt="{$websiteName}">
@@ -180,7 +184,8 @@
 	<script src="{$basePath}/js/bootstrap.bundle.min.js"></script>
 	<script src="{$basePath}/js/js.cookie.js"></script>
 	<script src="{$basePath}/js/nette.ajax.js"></script>
-	<script src="{$basePath}/js/dashboard.js?v={$version}"></script>
+	<script src="{$basePath}/js/headroom.js/dist/headroom.min.js"></script>
+	<script src="{$basePath}/js/front.js?v={$version}"></script>
 
 	<!-- Google Tag Manager -->
 	<script n:syntax="off">(function(w,d,s,l,i){ w[l]=w[l]||[];w[l].push({'gtm.start':

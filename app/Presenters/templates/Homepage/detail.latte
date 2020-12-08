@@ -1,16 +1,31 @@
 {block title}{$listing->title} - {$listing->jobtitle}{/block}
 
 {block content}
-    <section class="section-header bg-primary text-white pb-4">
+    <section class="section-header bg-jobs text-white pb-4">
         <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-12 col-md-10 text-center">
-                    <h1 class="display-4 mb-3">{$listing->title}</h1>
-                    <p class="px-5">
-                        {$listing->jobtitle}<br>
-                        {$listing->user->company}
+            <div class="row justify-content-center listing-heading">
+                <div class="col-md col text-center">
+                    <a class="text-muted" n:ifset="$prev" n:href="Homepage:detail $prev->title, $prev->id">
+                        <i class="fal fa-angle-left fa-4x"></i>
+                        <small class="d-none d-md-block">Předchozí</small>
+                    </a>
+                </div>
+                <div class="col-md-8 col-8 text-center">
+                    <h1>{$listing->title}</h1>
+                    <h2 class="d-none d-md-block">{$listing->user->company}</h2>
+                </div>
+                <div class="col-md col text-center">
+                    <a class="text-muted" n:ifset="$next" n:href="Homepage:detail $next->title, $next->id">
+                        <i class="fal fa-angle-right fa-4x"></i>
+                        <small class="d-none d-md-block">Další</small>
+                    </a>
+                </div>
+                <div class="col-12">
+                    <p class="text-center mb-0">
+                        <a n:href="Homepage:" class="btn btn-sm btn-outline-white"><i class="fal fa-arrow-circle-left mr-2"></i> {_'Zpět na výpis'}</a>
+
                         {if $listing->user->paid == 1 && $listing->user->expiration >= new DateTime()}
-                        <br><span class="badge badge-warning badge-md text-uppercase">Premium</span>
+                            <span class="badge badge-warning badge-md text-uppercase">Premium</span>
                         {/if}
                     </p>
                 </div>
@@ -18,45 +33,34 @@
         </div>
     </section>
 
-    <section class="section section-lg content bg-white line-bottom-light pt-3 py-md-5">
+    <section class="section section-lg content bg-gradient-white line-bottom-light pt-3 py-md-5">
         <div class="container">
             <div class="row justify-content-center align-items-center">
-                <div class="col mb-4 d-flex justify-content-between d-md-none">
-                    <a class="text-muted text-hover-primary d-flex align-items-center" n:ifset="$prev" n:href="Homepage:detail $prev->title, $prev->id">
-                        <i class="fal fa-angle-left fa-2x mr-2"></i>
-                        <small>Předchozí inzerát</small>
-                    </a>
-                    <a class="text-muted text-hover-primary d-flex align-items-center" n:ifset="$next" n:href="Homepage:detail $next->title, $next->id">
-                        <small>Další inzerát</small>
-                        <i class="fal fa-angle-right fa-2x ml-2"></i>
-                    </a>
-                </div>
-                <div class="col text-center d-none d-md-block">
-                    <a class="text-muted text-hover-primary" n:ifset="$prev" n:href="Homepage:detail $prev->title, $prev->id">
-                        <i class="fal fa-angle-left fa-4x"></i><br>
-                        <small>Předchozí<br>inzerát</small>
-                    </a>
-                </div>
                 <div class="col-md-8">
                     <div class="row">
-                        <div class="col-12 mb-3">
+                        <div class="col-12">
+                            <h5 class="display-5">
+                                {$listing->jobtitle}<br>
+                                <small>{$listing->user->company}</small>
+                            </h5>
+
                             {$listing->content|noescape}
                             <hr class="w-100">
                         </div>
                         <div class="col-md-6">
                             <p>
-                                <strong><i class="fa fa-map-marker mr-1"></i> {_'Místo výkonu práce'}:</strong><br>{$listing->place}
+                                <strong><i class="fal fa-map-marker mr-1"></i> {_'Místo výkonu práce'}:</strong><br>{$listing->place}
                             </p>
 
-                            <p>
-                                <strong><i class="fa fa-money-bill mr-1"></i> {_'Odměna (rozpětí)'}:</strong><br>{$listing->salary_from|number:0,',',' '} - {$listing->salary_to|number:0,',',' '} Kč {if $listing->hourly}/ hod.{/if}
+                            <p class="mb-0">
+                                <strong><i class="fal fa-money-bill mr-1"></i> {_'Odměna (rozpětí)'}:</strong><br>{$listing->salary_from|number:0,',',' '} - {$listing->salary_to|number:0,',',' '} Kč {if $listing->hourly}/ hod.{/if}
                             </p>
                         </div>
                         <div class="col-md-6">
                             <strong>{_'Kontaktní údaje'}:</strong>
-                            {if $listing->user->contact}<br><i class="fa fa-user fa-fw mr-1"></i> {$listing->user->contact}{/if}
-                            <br><i class="fa fa-envelope fa-fw mr-1"></i> <a href="#" data-to="{$listing->user->email}" data-subject="{$listing->title}" class="reply-btn">{$listing->user->email}</a>
-                            {if $listing->user->phone}<br><i class="fa fa-phone fa-fw mr-1"></i> <a href="tel:{$listing->user->phone}">{$listing->user->phone}</a>{/if}
+                            {if $listing->user->contact}<br><i class="fal fa-user fa-fw mr-1"></i> {$listing->user->contact}{/if}
+                            <br><i class="fal fa-envelope fa-fw mr-1"></i> <a href="#" data-to="{$listing->user->email}" data-subject="{$listing->title}" class="reply-btn">{$listing->user->email}</a>
+                            {if $listing->user->phone}<br><i class="fal fa-phone fa-fw mr-1"></i> <a href="tel:{$listing->user->phone}">{$listing->user->phone}</a>{/if}
                         </div>
                         {if $listing->user->paid !== 0}
                             <div class="col-md-12">
@@ -71,22 +75,13 @@
                                         <p>
                                             {$listing->user->desc}
                                         </p>
-                                        <a n:if="$listing->user->web" href="{$listing->user->web}" class="btn btn-outline-secondary btn-sm"><i class="fa fa-globe mr-2"></i> {_'Web společnosti'}</a>
+                                        <a n:if="$listing->user->web" href="{$listing->user->web}" class="btn btn-outline-secondary btn-sm"><i class="fal fa-globe mr-2"></i> {_'Web společnosti'}</a>
                                         <a n:if="$listing->user->linkedin" href="{$listing->user->linkedin}" class="btn btn-outline-primary btn-sm"><i class="fab fa-linkedin mr-2"></i> {_'LinkedIn společnosti'}</a>
-                                    </div>
-                                    <div class="col" n:if="$listing->user->street != null && $listing->user->city != null && $listing->user->paid != 0">
-                                        <div class="mt-5" id="map"></div>
                                     </div>
                                 </div>
                             </div>
                         {/if}
                     </div>
-                </div>
-                <div class="col text-center d-none d-md-block">
-                    <a class="text-muted text-hover-primary" n:ifset="$next" n:href="Homepage:detail $next->title, $next->id">
-                        <i class="fal fa-angle-right fa-4x"></i><br>
-                        <small>Další<br>inzerát</small>
-                    </a>
                 </div>
                 <div class="col mt-4 d-flex justify-content-between d-md-none">
                     <a class="text-muted text-hover-primary d-flex align-items-center" n:ifset="$prev" n:href="Homepage:detail $prev->title, $prev->id">
@@ -101,6 +96,10 @@
             </div>
         </div>
     </section>
+
+    <div class="" n:if="$listing->user->street != null && $listing->user->city != null && $listing->user->paid != 0">
+        <div class="" id="map"></div>
+    </div>
 {/block}
 
 {block scripts}

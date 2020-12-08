@@ -1,0 +1,23 @@
+<svg id="add4e892-dc7d-463c-9a79-cd157cb9a3cb" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" width="852.18194"
+     height="617.72966" viewBox="0 0 852.18194 617.72966">
+    <rect y="294.36832" width="471.01315" height="92.99491" fill="#e6e6e6"/>
+    <rect y="147.42601" x="50" width="471.01315" height="92.99489" fill="#e6e6e6"/>
+    <rect width="471.01315" height="92.99489" fill="#e6e6e6"/>
+    <path d="M183.95009,224.08855H634.88131V151.17646H183.95009Z" transform="translate(-173.90903 -141.13517)"
+          fill="#fff"/>
+    <path d="M183.95009,371.83891H634.88131v-72.9121H183.95009Z" transform="translate(-123.90903 -141.13517)"
+          fill="#fff"/>
+    <path d="M183.95,518.457H634.88121V445.5449H183.95Z" transform="translate(-173.90903 -141.13517)" fill="#fff"/>
+
+    <circle cx="49.51675" cy="45.89359" r="27.77768" fill="#3872d0"/>
+    <rect x="115.94168" y="35.02405" width="274.15375" height="6.03863" fill="#3872d0"/>
+    <rect x="115.94168" y="50.72448" width="274.15375" height="6.03863" fill="#3872d0"/>
+
+    <circle cx="99.51675" cy="194.52731" r="27.77768" fill="#ccc"/>
+    <rect x="165.94168" y="183.65779" width="274.15375" height="6.03863" fill="#ccc"/>
+    <rect x="165.94168" y="199.35822" width="274.15375" height="6.03863" fill="#ccc"/>
+
+    <circle cx="49.51675" cy="341.46966" r="27.77769" fill="#ccc"/>
+    <rect x="115.94168" y="330.60012" width="274.15375" height="6.03863" fill="#ccc"/>
+    <rect x="115.94168" y="346.30056" width="274.15375" height="6.03863" fill="#ccc"/>
+</svg>

@@ -161,3 +161,81 @@
     font-size: 0.9rem;
   }
 }
+
+.listing-heading {
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1rem;
+  }
+
+  @media (max-width: breakpoint-max(md, $grid-breakpoints)) {
+    h1 {
+      font-size: 1rem;
+    }
+
+    .fa-4x {
+      font-size: 3rem;
+    }
+  }
+}
+
+.header-global {
+  z-index: 1021;
+}
+
+.navbar-theme-primary {
+  background: $primary;
+  border-bottom: 2px solid #25549f;
+}
+
+.bg-jobs {
+  &:before {
+    display: block;
+    content: ' ';
+    background: darken($primary, 5%);
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    background-image: url("/img/texture.png");
+  }
+}
+
+.mt-lg-n13 {
+  margin-top: -34rem !important;
+}
+
+.card-body {
+  h5 {
+    @media (max-width: breakpoint-max(md, $grid-breakpoints)) {
+      font-size: 1.15rem;
+    }
+  }
+
+  p {
+    @media (max-width: breakpoint-max(md, $grid-breakpoints)) {
+      font-size: 0.8rem;
+    }
+  }
+
+  .card-img {
+    @media (max-width: breakpoint-max(md, $grid-breakpoints)) {
+      max-height: 200px;
+      width: auto;
+      margin: 0 auto;
+    }
+  }
+}
+
+.dropdown-menu {
+  z-index: 1022;
+
+  @media (max-width: breakpoint-max(md, $grid-breakpoints)) {
+     max-height: calc(100vh - 150px);
+     overflow-y: auto;
+  }
+}

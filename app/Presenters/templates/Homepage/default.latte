@@ -1,80 +1,99 @@
 {block title}{if isset($activeRegion) && $activeRegion !== false}Nabídky práce {$regions[$activeRegion]} - {/if}Pracovní portál pro advokáty, notáře, koncipienty a další profese z oblasti práva{/block}
 
 {block content}
-<section class="section-header pb-13 mb-6 bg-gradient-primary text-white">
+<section class="section-header pb-13 mb-6 bg-jobs text-white">
 </section>
 
 <section class="section section-lg pt-5">
-    <div class="container mt-n14 mt-lg-n14 z-2">
-        <div class="row align-items-center justify-content-end mt-2 mt-md-0 mb-3 mb-md-4">
+    <div class="container mt-n14 mt-lg-n13 z-2">
+        <div class="row align-items-center justify-content-end mt-0 mt-md-0 mb-3 mb-md-4">
             {*}<div class="col-12 col-md-6 mb-3 mt-2 mt-md-0 mb-md-0 text-center text-md-left">
                 <div class="custom-control custom-switch">
                     <input type="checkbox" class="custom-control-input" id="requestNotifications">
                     <label class="custom-control-label text-white" for="requestNotifications">Chci dostávat upozornění na nové nabídky</label>
                 </div>
             </div>{*}
-            <div class="col-12 col-md-6 text-center text-md-right">
+            <div class="col-12 d-flex d-md-block text-right justify-content-between">
                 <div class="dropdown d-inline-block">
                     <a class="btn btn-link btn-sm text-white dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <i class="fal fa-map-marker mr-2"></i> {_'Lokalita'} <i class="fas fa-angle-down dropdown-arrow"></i>
+                        <i class="fal fa-map-marker mr-2"></i> {if $activeRegion}{$regions[$activeRegion]}{else}{_'Lokalita'}{/if} <i class="fas fa-angle-down dropdown-arrow"></i>
                     </a>
 
-                    <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
-                        <a class="dropdown-item" n:href="default,  $order, null">{_'Vše'}</a>
+                    <div class="dropdown-menu dropdown-menu-left dropdown-menu-md-right" aria-labelledby="dropdownMenuLink">
+                        <a class="dropdown-item {if !$activeRegion}active{/if}" n:href="default, $order, null">{_'Vše'}</a>
                         {foreach $regions as $key => $region}
-                            <a class="dropdown-item" n:href="default,  $order, $region">{$region}</a>
+                            <a class="dropdown-item {if $activeRegion == $key}active{/if}" n:href="default, $order, $region">{$region}</a>
                         {/foreach}
                     </div>
                 </div>
 
                 <div class="dropdown d-inline-block">
                     <a class="btn btn-link btn-sm text-white dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <i class="fal fa-money-bill mr-2"></i> {_'Odměna'} <i class="fas fa-angle-down dropdown-arrow"></i>
+                        <i class="fal fa-sort mr-2"></i> {_'Řadit dle'} <i class="fas fa-angle-down dropdown-arrow"></i>
                     </a>
 
-                    <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
-                        <a class="dropdown-item" n:href="default,  'salaryASC', $activeRegion ? $regions[$activeRegion] : null">{_'Vzestupně'}</a>
-                        <a class="dropdown-item" n:href="default,  'salaryDESC', $activeRegion ? $regions[$activeRegion] : null">{_'Sestupně'}</a>
-                    </div>
-                </div>
-
-                <div class="dropdown d-inline-block">
-                    <a class="btn btn-link btn-sm text-white dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <i class="fal fa-clock mr-2"></i> {_'Vloženo'} <i class="fas fa-angle-down dropdown-arrow"></i>
-                    </a>
-
-                    <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
-                        <a class="dropdown-item" n:href="default,  'insertedASC', $activeRegion ? $regions[$activeRegion] : null">{_'Vzestupně'}</a>
-                        <a class="dropdown-item" n:href="default,  '', $activeRegion ? $regions[$activeRegion] : null">{_'Sestupně'}</a>
+                    <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuLink">
+                        <h6 class="dropdown-header">Datum vložení</h6>
+                        <a class="dropdown-item {if $order == 'insertedASC'}active{/if}" n:href="default,  'insertedASC', $activeRegion ? $regions[$activeRegion] : null">{_'Od nejstarších'}</a>
+                        <a class="dropdown-item {if $order == ''}active{/if}" n:href="default,  '', $activeRegion ? $regions[$activeRegion] : null">{_'Od nejnovějších'}</a>
+                        <h6 class="dropdown-header">Odměna</h6>
+                        <a class="dropdown-item {if $order == 'salaryASC'}active{/if}" n:href="default,  'salaryASC', $activeRegion ? $regions[$activeRegion] : null">{_'Od nejnižší odměny'}</a>
+                        <a class="dropdown-item {if $order == 'salaryDESC'}active{/if}" n:href="default,  'salaryDESC', $activeRegion ? $regions[$activeRegion] : null">{_'Od nejvyšší odměny'}</a>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="row justify-content-center" n:snippet="listings" data-ajax-append="true">
-            {if count($listings) == 0}
-                <div class="col-md-6 text-center">
-                    <h1 class="text-white mb-5"><i class="fal fa-window-close fa-3x"></i></h1>
-                    <h2 class="text-white mb-4">{_}Bohužel, v této chvíli pro Vás nemáme žádné nabídky z této lokality{/_}</h2>
-                </div>
+        {if count($listings) == 0}
+        <div class="row justify-content-center" n:snippet="newsletter">
+            <div class="col-md-6 text-center d-none d-md-block">
+                <img src="{$basePath}/img/illustrations/list.svg">
+            </div>
 
-                <div class="col-12">
-                    <p class="text-center"><a href="{$basePath}/" class="btn btn-secondary"><i class="fal fa-eye mr-2"></i> {_}Zobrazit všechny nabídky{/_}</a></p>
-                </div>
-            {/if}
+            <div class="col-md-6 align-self-center">
+                <h4 class="text-center text-md-left text-white mb-3">
+                    {_}Bohužel, v této chvíli pro Vás nemáme žádné nabídky z této lokality.{/_}
+                    <small class="d-block mt-2 mt-md-0">{_}Nechte nám na sebe e-mail a dáme Vám vědět hned jakmile se nějaká objeví.{/_}</small>
+                </h4>
+
+                {ifset $formSuccess}
+                    <h1 class="text-center text-success"><i class="fal fa-check-circle fa-2x"></i></h1>
+                    <h4 class="text-center text-white">{_}Upozornění nastaveno{/_}</h4>
+                {/ifset}
+
+                {if !isset($formSuccess)}
+                {form newsletterForm, class => "d-flex flex-column mb-5 mb-lg-0 ajax"}
+                    <div class="form-row">
+                        <div class="col-md-7">
+                            {input email, class => 'form-control'}
+                        </div>
+                        <div class="col-md-5">
+                            <button n:name="save" class="btn btn-secondary mt-3 mt-md-0 btn-block" type="submit"><i class="fal fa-bell pt-1 pb-2 mr-2"></i> {_}Nastavit upozornění{/_}</button>
+                        </div>
+                    </div>
+                    {input region, value => $activeRegion}
+                {/form}
+                {/if}
+
+                <p class="text-left mt-3"><a href="{$basePath}/" class="btn btn-white btn-block"><i class="fal fa-eye mr-2"></i> {_}Zobrazit všechny nabídky{/_}</a></p>
+            </div>
+        </div>
+        {/if}
+
+        <div class="row justify-content-center" n:snippet="listings" data-ajax-append="true">
             {foreach $listings as $item}
                 {if $item->paid !== 0 && $item->expiration >= new DateTime()}
                     <div class="col-12">
                         <div class="card shadow-pixel bg-white border-light animate-up-3 text-gray mb-3">
-                            <div class="card-body py-0 px-3">
+                            <div class="card-body px-2 py-3 p-md-3">
                                 <div class="row align-items-center">
                                     <div class="col-sm-2 position-relative align-self-stretch d-flex">
                                         <img loading="lazy" class="card-img align-self-center px-5 py-5 py-md-0 px-md-2" src="{if @file($presenter->cdn->getAsset('logos/' . $item->user_id . '.png'))}{asset 'logos/' . $item->user_id}{else}/img/brand/dark{/if}.png" alt="{$item->company}">
                                         <span class="badge badge-warning badge-premium badge-md text-uppercase">Premium</span>
                                     </div>
-                                    <div class="col-sm-7">
+                                    <div class="col-sm-7 text-center text-md-left">
                                         <div class="card-body p-0 p-md-3 pl-md-0">
-                                            <h5>{$item->title}<br><small>{$item->jobtitle}</small></h5>
+                                            <h5>{$item->title}<small class="d-none d-md-block">{$item->jobtitle}</small></h5>
 
                                             <p class="mb-0 font-small">
                                                 {$item->desc}
@@ -82,7 +101,7 @@
                                         </div>
                                     </div>
                                     <div class="col-sm-3 text-center position-static">
-                                        <div class="py-3">
+                                        <div class="pt-3 py-md-3">
 
                                             <p class="mb-2 font-small">
                                                 <strong><i class="fa fa-map-marker mr-1"></i> {_'Místo'}:</strong><br>{$item->place}
@@ -104,17 +123,17 @@
                 {else}
                     <div class="col-12">
                         <div class="card shadow-soft bg-white border-light animate-up-3 text-gray mb-3">
-                            <div class="card-body py-3">
+                            <div class="card-body px-2 py-3 p-md-3">
                                 <div class="row align-items-center">
-                                    <div class="col-sm-9">
-                                        <h5>{$item->title}<br><small class="">{$item->jobtitle}</small></h5>
+                                    <div class="col-sm-9 text-center text-md-left">
+                                        <h5>{$item->title}<small class="d-none d-md-block">{$item->jobtitle}</small></h5>
 
                                         <p class="mb-0 font-small">
                                             {$item->desc}
                                         </p>
                                     </div>
                                     <div class="col-sm-3 text-center position-static">
-                                        <div class="py-3">
+                                        <div class="pt-3 py-md-3">
                                             <p class="mb-2 font-small">
                                                 <strong><i class="fa fa-map-marker mr-1"></i>{_'Místo'}:</strong><br>{$item->place}
                                             </p>
@@ -127,12 +146,41 @@
                         </div>
                     </div>
                 {/if}
+
+                {last}
+                    <div class="col-12">
+                        <div class="card shadow-softt bg-gradient-primary border-indigo text-white mb-3">
+                            <div class="card-body p-3 p-md-3">
+                                <div class="row align-items-center justify-content-center">
+                                    <div class="col-md-2 col-8">
+                                        <img class="pb-4 py-md-4" src="{$basePath}/img/illustrations/list-red.svg">
+                                    </div>
+                                    <div class="col-md-10 text-center text-md-left">
+                                        <h5>{_}Nezmeškejte už žádnou novou nabídku.<small class="d-block">Stačí zadat email a obdržíte pravidelný týdenní přehled nových nabídek.</small>{/_}</h5>
+
+                                        {form newsletterForm, class => "d-flex flex-column ajax"}
+                                            <div class="form-row">
+                                                <div class="col-md-9">
+                                                    {input email, class => 'form-control'}
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <button n:name="save" class="btn btn-outline-white mt-3 mt-md-0 btn-block" type="submit"><i class="fal fa-bell pt-1 pb-2 mr-2"></i> {_}Nastavit upozornění{/_}</button>
+                                                </div>
+                                            </div>
+                                            {input region, value => $activeRegion}
+                                        {/form}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {/last}
             {/foreach}
         </div>
 
         {snippet loader}
         <div class="text-center" n:if="$paginator->getPageCount() > 1 && !$paginator->isLast()">
-            <a n:href="loadMore! $paginator->getPage()" class="btn btn-secondary animate-up-2 ajax" data-ajax-append="true">{_'Načíst další'}</a>
+            <a n:href="loadMore! $paginator->getPage()" class="btn btn-secondary animate-up-2 ajax" data-ajax-append="true"><i class="fal fa-arrow-circle-down mr-2"></i> {_'Načíst další'}</a>
         </div>
         {/snippet}
     </div>
@@ -166,6 +214,14 @@
 
          $('.toast').on('hidden.bs.toast', function () {
              $(this).remove();
+         });
+
+         $.nette.ext('newsletter', {
+             success: function(payload, status, jqXHR, settings) {
+                 settings.nette.form.append(
+                     $('<div></div>').addClass('alert alert-success mt-3').text({_'Upozornění nastaveno'})
+                 );
+             }
          });
 
          setInterval(function () {
