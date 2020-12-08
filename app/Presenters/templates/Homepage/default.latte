@@ -71,6 +71,7 @@
                             <button n:name="save" class="btn btn-secondary mt-3 mt-md-0 btn-block" type="submit"><i class="fal fa-bell pt-1 pb-2 mr-2"></i> {_}Nastavit upozornění{/_}</button>
                         </div>
                     </div>
+                    <p class="text-white mt-2 mb-0 font-small">{_}Zadáním e-mailu souhlasíte se <a class="font-weight-bold" href="{$basePath}/privacy-policy">zásadami zpracování osobních údajů</a>.{/_}</p>
                     {input region, value => $activeRegion}
                 {/form}
                 {/if}
@@ -167,6 +168,8 @@
                                                     <button n:name="save" class="btn btn-outline-white mt-3 mt-md-0 btn-block" type="submit"><i class="fal fa-bell pt-1 pb-2 mr-2"></i> {_}Nastavit upozornění{/_}</button>
                                                 </div>
                                             </div>
+                                            <p class="text-white mt-2 mb-0 font-small">{_}Zadáním e-mailu souhlasíte se <a class="font-weight-bold" href="{$basePath}/privacy-policy">zásadami zpracování osobních údajů</a>.{/_}</p>
+
                                             {input region, value => $activeRegion}
                                         {/form}
                                     </div>
