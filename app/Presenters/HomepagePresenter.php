@@ -23,7 +23,7 @@ final class HomepagePresenter extends BasePresenter
     public function actionDefault(string $order = '', string $region = 'cr')
     {
         $this->paginator = new Paginator();
-        $this->paginator->setItemsPerPage(3);
+        $this->paginator->setItemsPerPage(10);
         $this->paginator->setItemCount($this->listings->getTotalCount(Helpers::falseToNull($region)));
 
         $this->template->activeRegion = array_search($region, Listings::REGIONS_TRANSFORMED);
