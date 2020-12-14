@@ -11,6 +11,9 @@ class Bootstrap
 {
 	public static function boot(): Configurator
 	{
+        $_SERVER['HTTPS'] = 'on';
+        $_SERVER['SERVER_PORT'] = '443';
+
 		$configurator = new Configurator;
 
 		//$configurator->setDebugMode('23.75.345.200'); // enable for your remote IP
