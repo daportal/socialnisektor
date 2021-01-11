@@ -60,7 +60,11 @@ final class SignPresenter extends BasePresenter
             $this->redirect('Sign:in');
         }
 
-        $this->template->listing = $listing = $this->listings->get($id);
+        try {
+            $this->template->listing = $listing = $this->listings->get($id);
+        } catch (\Exception $ex) {
+            $this->error($ex->getMessage(), IResponse::S404_NOT_FOUND);
+        }
 
         if ($this->getUser()->getId() != $listing->user_id) {
             $this->redirect('Homepage:');

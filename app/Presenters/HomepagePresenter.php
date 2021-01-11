@@ -5,6 +5,7 @@ namespace App\Presenters;
 use App\Models\Listings;
 use App\Models\Mailchimp;
 use Nette\Application\UI\Form;
+use Nette\Http\IResponse;
 use Nette\Utils\ArrayHash;
 use Nette\Utils\Helpers;
 use Nette\Utils\Paginator;
@@ -67,7 +68,11 @@ final class HomepagePresenter extends BasePresenter
 
     public function renderDetail($slug, int $id)
     {
-        $this->template->listing = $this->listings->get($id);
+        try {
+            $this->template->listing = $this->listings->get($id);
+        } catch (\Exception $ex) {
+            $this->error($ex->getMessage(), IResponse::S404_NOT_FOUND);
+        }
 
         $queue = $this->getSession('listings')->queue;
 

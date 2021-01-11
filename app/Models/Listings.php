@@ -256,12 +256,19 @@ final class Listings
 
     /**
      * @param int $id
-     * @return ActiveRow|null
+     * @return ActiveRow
      */
-    public function get(int $id) : ?ActiveRow
+    public function get(int $id) : ActiveRow
     {
+        $item = $this->database->table('listings')->get($id);
+
+        if (!$item) {
+            throw new \Exception('Record not found');
+        }
+
         $this->addClick($id);
-        return $this->database->table('listings')->get($id);
+
+        return $item;
     }
 
     /**
