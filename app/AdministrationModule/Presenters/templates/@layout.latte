@@ -59,6 +59,12 @@
                                 </a>
                             </li>
                             <li class="nav-item">
+                                <a class="nav-link {if $active == 'tfa'}active{/if}" n:href="Dashboard:tfa">
+                                    <i class="fal fa-lock-alt {if $active == 'tfa'}text-primary{else}text-default{/if}"></i>
+                                    <span class="nav-link-text">2FA setup</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
                                 <a class="nav-link" n:href="Sign:out">
                                     <i class="fal fa-sign-out text-default"></i>
                                     <span class="nav-link-text">Odhlásit se</span>
@@ -78,6 +84,7 @@
         <script src="{$basePath}/js/jquery.min.js"></script>
         <script src="{$basePath}/js/bootstrap.bundle.min.js"></script>
         <script src="{$basePath}/js/js.cookie.js"></script>
+        <script src="{$basePath}/js/nette.ajax.js"></script>
         <script src="{$basePath}/js/jquery.scrollbar/jquery.scrollbar.min.js"></script>
         <script src="{$basePath}/js/jquery-scroll-lock/dist/jquery-scrollLock.min.js"></script>
         <script src="{$basePath}/js/dashboard.js"></script>

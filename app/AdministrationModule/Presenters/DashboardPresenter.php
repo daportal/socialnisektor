@@ -31,6 +31,12 @@ final class DashboardPresenter extends BasePresenter
         $this->template->users = $this->users->getList()->order('registered DESC');
     }
 
+    public function renderTfa()
+    {
+        $this->template->qrcode = $this->authenticator->getQrCode();
+        $this->template->active = 'tfa';
+    }
+
     public function renderDetail(int $id)
     {
         $this->template->item = $this->users->get($id);

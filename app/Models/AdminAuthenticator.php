@@ -72,4 +72,15 @@ final class AdminAuthenticator implements IAuthenticator
         return $this->tfa->checkCode($secret->value, $code);
     }
 
+    public function getQrCode() : string
+    {
+        $secret = $this->database->table('settings')->where('key', 'tfaSecret')->fetch();
+
+        if (!$secret) {
+            return false;
+        }
+
+        return GoogleQrUrl::generate('administrace', $secret->value, 'PrávníPozice.cz');;
+    }
+
 }
