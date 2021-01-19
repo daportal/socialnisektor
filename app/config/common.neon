@@ -17,7 +17,7 @@ services:
 	mailchimp: App\Models\Mailchimp
 	cdn: App\Models\Cdn
 	thePay: App\Models\ThePay
-	settings: App\Models\Settings
+	settings: App\Models\Settings(@Nette\Database\Explorer, %recaptcha.siteKey%, %recaptcha.secretKey%)
 	mailer: App\Models\Mailer
 	translator: App\Models\Translator
 	router: App\Router\RouterFactory::createRouter

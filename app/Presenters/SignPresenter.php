@@ -120,7 +120,7 @@ final class SignPresenter extends BasePresenter
 
         if ($this->getUser()->isLoggedIn()) {
             $identity = $this->authenticator->updateUser($this->getUser()->getId(), ArrayHash::from([]));
-            $this->getUser()->getStorage()->setIdentity($identity);
+            $this->getUser()->login($identity);
         }
 
         $this->flashMessage('Váš email byl úspěšně ověřen.', 'success');
@@ -173,8 +173,7 @@ final class SignPresenter extends BasePresenter
 
             if ($result) {
                 $identity = $this->authenticator->updateUser($this->getUser()->getId(), ArrayHash::from([]));
-
-                $this->getUser()->getStorage()->setIdentity($identity);
+                $this->getUser()->login($identity);
             }
 
             $this->flashMessage('Platba byla úspěšně provedena. Doklad o zaplacení naleznete ve svém profilu.', 'success');
@@ -230,7 +229,7 @@ final class SignPresenter extends BasePresenter
         $expiration = new DateTime();
         $expiration->add(new \DateInterval('P14D'));
         $identity = $this->authenticator->updateUser($this->getUser()->getId(), ArrayHash::from(['paid' => 1, 'expiration' => $expiration]));
-        $this->getUser()->getStorage()->setIdentity($identity);
+        $this->getUser()->login($identity);
 
         $this->flashMessage('Promokód byl úspěšně aktivován.', 'success');
         $this->redirect('Sign:dashboard');
@@ -475,8 +474,7 @@ final class SignPresenter extends BasePresenter
 
         unset($values->image);
         $identity = $this->authenticator->updateUser($this->getUser()->getId(), $values);
-
-        $this->getUser()->getStorage()->setIdentity($identity);
+        $this->getUser()->login($identity);
 
         $this->flashMessage('Uloženo', 'success');
         $this->redirect('this');

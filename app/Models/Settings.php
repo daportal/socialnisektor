@@ -2,20 +2,22 @@
 
 namespace App\Models;
 
-use Nette\Database\Context;
+use Nette\Database\Explorer;
 
 final class Settings implements \ArrayAccess
 {
-    /** @var Context */
+    /** @var Explorer */
     private $database;
 
     /** @var array */
     private $data;
 
-    public function __construct(Context $database)
+    public function __construct(Explorer $database, string $recaptchaSiteKey, string $recaptchaSecretKey)
     {
         $this->database = $database;
         $this->data = $this->database->table('settings')->fetchPairs('key', 'value');
+        $this->data['recaptchaSiteKey'] = $recaptchaSiteKey;
+        $this->data['recaptchaSecretKey'] = $recaptchaSecretKey;
     }
 
     public function offsetExists($offset)
