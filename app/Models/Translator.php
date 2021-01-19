@@ -6,11 +6,10 @@ use Nette\Caching\Cache;
 use Nette\Caching\Storages\FileStorage;
 use Nette\Caching\Storages\SQLiteJournal;
 use Nette\Database\Context;
-use Nette\Localization\ITranslator;
 use Nette\SmartObject;
 use Nette\Utils\ArrayHash;
 
-final class Translator implements ITranslator
+final class Translator implements \Nette\Localization\Translator
 {
 
     use SmartObject;
