@@ -4,9 +4,9 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width">
 
-	<title>{ifset title}{include title|stripHtml} | {/ifset}{$websiteName}</title>
+	<title>{ifset title}{include title|stripHtml|truncate:72} | {/ifset}{$websiteName}</title>
 
-	<meta name="description" content="PrávníPozice.cz je pracovní portál nabízející volné pozice pro advokáty, notáře, koncipienty, exekutory a další profese spojené s právem.">
+	<meta name="description" content="{ifset desc}{include desc|stripHtml|strip}{else}PrávníPozice.cz je pracovní portál nabízející volné pozice pro advokáty, notáře, koncipienty, exekutory a další profese spojené s právem.{/ifset}">
 
 	<link rel="apple-touch-icon" sizes="180x180" href="{$basePath}/apple-touch-icon.png">
 	<link rel="icon" type="image/png" sizes="32x32" href="{$basePath}/favicon-32x32.png">
