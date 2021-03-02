@@ -221,9 +221,11 @@
 
          $.nette.ext('newsletter', {
              success: function(payload, status, jqXHR, settings) {
-                 settings.nette.form.append(
-                     $('<div></div>').addClass('alert alert-success mt-3').text({_'Upozornění nastaveno'})
-                 );
+                 if (settings.nette.form !== undefined) {
+                     settings.nette.form.append(
+                         $('<div></div>').addClass('alert alert-success mt-3').text({_'Upozornění nastaveno'})
+                     );
+                 }
              }
          });
 
