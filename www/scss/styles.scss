@@ -91,6 +91,45 @@
   }
 }
 
+.scale-down {
+  transform: scale(0.9);
+}
+
+.placeholder {
+  border-radius: .5rem;
+  border: 2px dashed white;
+  color: white;
+  text-align: center;
+  padding: 30px;
+  min-height: 150px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  z-index: 3;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.6;
+  z-index: 2;
+}
+
+.arrow-upgrade {
+  position: absolute;
+  right: -200px;
+  transform: rotate(115deg);
+  top: 29%;
+  height: 200px;
+  filter: invert(1);
+  z-index: 3;
+}
+
 .print-none {
   @media print {
     box-shadow: none !important;

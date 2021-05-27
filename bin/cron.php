@@ -8,11 +8,18 @@ $container = \App\Bootstrap::boot()
 \Tracy\Debugger::enable('production', __DIR__ . '/../log', null);
 
 $database = $container->getByType('Nette\Database\Context');
+$mailer = $container->getByType('App\Models\Mailer');
 
-$expired = $database->table('users')->where([
-    'expiration <= ?' => new DateTime()
+$date = new \Nette\Utils\DateTime();
+$date->sub(new \DateInterval('P14D'));
+
+$expired = $database->table('listings')->where([
+    'inserted <= ?' => $date,
+    'notified' => 0,
+    'promoted IS NULL'
 ]);
 
-foreach ($expired as $e) {
-    $e->update(['expiration' => null, 'paid' => 0]);
+foreach ($expired as $exp) {
+    $exp->update(['notified' => 1]);
+    $mailer->sendEmail($exp->user->email, 23660114, [ 'dummy' => 'value' ]);
 }

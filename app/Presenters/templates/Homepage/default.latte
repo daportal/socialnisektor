@@ -83,7 +83,7 @@
 
         <div class="row justify-content-center" n:snippet="listings" data-ajax-append="true">
             {foreach $listings as $item}
-                {if $item->paid !== 0 && $item->expiration >= new DateTime()}
+                {if $item->promoted && $item->promoted >= new DateTime()}
                     <div class="col-12">
                         <div class="card shadow-pixel bg-white border-light animate-up-3 text-gray mb-3">
                             <div class="card-body px-2 py-3 p-md-3">
@@ -221,7 +221,7 @@
 
          $.nette.ext('newsletter', {
              success: function(payload, status, jqXHR, settings) {
-                 if (settings.nette.form !== undefined) {
+                 if (settings.nette.form !== undefined && settings.nette.form !== null) {
                      settings.nette.form.append(
                          $('<div></div>').addClass('alert alert-success mt-3').text({_'Upozornění nastaveno'})
                      );

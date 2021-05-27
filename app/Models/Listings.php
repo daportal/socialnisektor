@@ -140,17 +140,20 @@ final class Listings
      */
     public function getList(int $limit, int $offset, string $region, string $order = 'inserted DESC') : array
     {
+        $date = new DateTime();
+        $date->sub(new \DateInterval('P14D'));
+
         if ($region !== 'cr') {
             return $this->database->query("
-                SELECT listings.*, users.expiration, users.paid, users.company FROM listings JOIN users ON listings.user_id = users.id 
+                SELECT listings.*, users.company FROM listings JOIN users ON listings.user_id = users.id 
                 WHERE users.verified = 1 AND place = ? 
-                ORDER BY users.paid DESC, users.expiration DESC, ? LIMIT ? OFFSET ?
+                ORDER BY listings.promoted DESC, ? LIMIT ? OFFSET ?
             ", $this->reverseSearch($region), new SqlLiteral($order), $limit, $offset)->fetchAll();
         } else {
             return $this->database->query("
-                SELECT listings.*, users.expiration, users.paid, users.company FROM listings JOIN users ON listings.user_id = users.id 
-                WHERE users.verified = 1 
-                ORDER BY users.paid DESC, users.expiration DESC, ? LIMIT ? OFFSET ?
+                SELECT listings.*, users.company FROM listings JOIN users ON listings.user_id = users.id 
+                WHERE users.verified = 1
+                ORDER BY listings.promoted DESC, ? LIMIT ? OFFSET ?
             ", new SqlLiteral($order), $limit, $offset)->fetchAll();
         }
     }
@@ -186,6 +189,9 @@ final class Listings
      */
     public function getTotalCount(?string $region) : int
     {
+        $date = new DateTime();
+        $date->sub(new \DateInterval('P14D'));
+
         if ($region !== 'cr') {
             return $this->database->query("
                 SELECT COUNT(*) FROM listings JOIN users ON listings.user_id = users.id WHERE users.verified = 1 AND place = ?
@@ -234,6 +240,7 @@ final class Listings
             $result[$item->id]['stats']['7dpremium'] = [self::estimate($result[$item->id]['stats']['7d'][0], 5.5, 115), self::estimate($result[$item->id]['stats']['7d'][1], 5.5, 59)];
 
             $result[$item->id] = ArrayHash::from($result[$item->id]);
+            $result[$item->id]['invoice'] = $item->related('invoices')->where('payment_id', 0)->order('created DESC')->fetch();
         }
 
         return $result;

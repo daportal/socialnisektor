@@ -34,15 +34,7 @@ final class SignPresenter extends BasePresenter
 
     public function actionCreate()
     {
-        if ($this->getUser()->isLoggedIn() && $this->getUser()->getIdentity()->paid != 2 && count($this->listings->getUserListings()) == 1) {
-            $this->flashMessage('Vyčerpali jste maximální možný počet inzerátů. Pro vložení více inzerátů prosím zvolte jeden z placených balíčků.', 'danger');
-            $this->redirect('dashboard');
-        }
 
-        if ($this->getUser()->isLoggedIn() && $this->getUser()->getIdentity()->paid == 2 && count($this->listings->getUserListings()) > 5) {
-            $this->flashMessage('Vyčerpali jste maximální možný počet inzerátů. Pro vložení více inzerátů nás prosím kontaktuje pro individuální nabídku.', 'danger');
-            $this->redirect('dashboard');
-        }
     }
 
     public function renderProfile()
@@ -52,6 +44,19 @@ final class SignPresenter extends BasePresenter
         }
 
         $this->template->invoices = $this->thePay->getInvoices($this->getUser()->getId());
+    }
+
+    public function renderPromote($id)
+    {
+        if (!$this->getUser()->isLoggedIn()) {
+            $this->redirect('Sign:in');
+        }
+
+        try {
+            $this->template->listing = $listing = $this->listings->get($id);
+        } catch (\Exception $ex) {
+            $this->error($ex->getMessage(), IResponse::S404_NOT_FOUND);
+        }
     }
 
     public function renderEdit($id)
@@ -133,33 +138,23 @@ final class SignPresenter extends BasePresenter
             $this->redirect('Sign:in');
         }
 
-        if ($this->getUser()->getIdentity()->company == '' || $this->getUser()->getIdentity()->ic == null || $this->getUser()->getIdentity()->street == null || $this->getUser()->getIdentity()->city == null || $this->getUser()->getIdentity()->zip == null) {
-            $this->flashMessage('Fakturační údaje jsou nekompletní, prosím doplňte je před tím, než budete pokračovat v objednávce.', 'danger');
-            $this->redirect('Sign:profile');
+        if ($this->getSession('promo')->value !== null) {
+            $price = ThePay::PLAN_1_SALE;
+        } else {
+            $price = ThePay::PLAN_1;
         }
 
-        switch ($id) {
-            case 1:
-                if ($this->getSession('promo')->value !== null) {
-                    $price = ThePay::PLAN_1_SALE;
-                } else {
-                    $price = ThePay::PLAN_1;
-                }
-                break;
-            case 2:
-                if ($this->getSession('promo')->value !== null) {
-                    $price = ThePay::PLAN_2_SALE;
-                } else {
-                    $price = ThePay::PLAN_2;
-                }
-                break;
-            default:
-                $this->error('Nesprávná hodnota balíčku', IResponse::S400_BAD_REQUEST);
-        }
+        $this->template->id = $id;
+        $this->template->price = $price;
+    }
 
-        $payment = $this->thePay->createPayment($this->getUser()->getId(), $this->getUser()->getIdentity()->email, $price);
+    public function handleLoadAres()
+    {
+        $ic = $this->getHttpRequest()->getPost('ic');
 
-        $this->template->gate = $this->thePay->render($payment);
+        $result = $this->authenticator->loadAresData($ic);
+
+        $this->sendJson([ 'result' => $result ]);
     }
 
     public function renderPayment()
@@ -378,7 +373,7 @@ final class SignPresenter extends BasePresenter
                 $this->listings->edit($values);
             } else {
                 $this->mailchimp->addContact($values->email, $values->place, 'zamestnavatel');
-                $this->listings->create($values);
+                $id = $this->listings->create($values);
             }
         } catch (UniqueConstraintViolationException $ex) {
             $this->flashMessage('Tento email je již přiřazen k uživatelskému účtu, pro vytvoření nového inzerátu se prosím přihlašte.', 'danger');
@@ -387,7 +382,11 @@ final class SignPresenter extends BasePresenter
             $this->redirect('Sign:setup');
         }
 
-        $this->redirect('Sign:dashboard');
+        if (isset($id)) {
+            $this->redirect('Sign:promote', ['id' => $id]);
+        } else {
+            $this->redirect('Sign:dashboard');
+        }
     }
 
     protected function createComponentSetup() : Form
@@ -415,6 +414,54 @@ final class SignPresenter extends BasePresenter
     {
         $this->authenticator->changePassword($this->getUser()->getId(), $values->password);
 
+        $id = $this->listings->getUserListings();
+
+        $this->redirect('Sign:promote', ['id' => array_key_first($id)]);
+    }
+
+    protected function createComponentOrder() : Form
+    {
+        $form = new Form();
+
+        $form->addHidden('id');
+
+        $form->addText('company', 'Název společnosti')
+            ->setHtmlAttribute('placeholder', 'Firma s.r.o.')
+            ->setRequired('Název společnosti je povinný.')
+            ->addRule(Form::MAX_LENGTH, 'Maximální délka popisku je %d znaků.', 250);
+
+        $form->addText('ic', 'IČ')
+            ->setHtmlAttribute('placeholder', '11223344')
+            ->addRule(Form::INTEGER, 'IČ musí být číslo.');
+
+        $form->addText('street', 'Ulice');
+
+        $form->addText('city', 'Město');
+
+        $form->addText('zip', 'PSČ')
+            ->addRule(Form::INTEGER, 'PSČ musí být číslo')
+            ->addRule(Form::LENGTH, 'PSČ musí mít 5 číslic.', 5);
+
+        $form->addSubmit('save');
+
+        $form->setDefaults($this->getUser()->getIdentity()->data);
+        $form->onSuccess[] = [$this, 'orderSubmitted'];
+        return $form;
+    }
+
+    public function orderSubmitted(Form $form, $values)
+    {
+        $listing = $values->id;
+        unset($values->id);
+
+        $identity = $this->authenticator->updateUser($this->getUser()->getId(), $values);
+
+        $this->fakturoid->createContact($this->getUser()->getId());
+        $this->fakturoid->createInvoice($this->getUser()->getId(), $listing);
+
+        $this->getUser()->login($identity);
+
+        $this->flashMessage('Na váš e-mail jsme vám zaslali objednávku společně se zálohovou fakturou, kterou stačí uhradit - poté dojde k aktivaci propagace vašeho inzerátu.', 'success');
         $this->redirect('Sign:dashboard');
     }
 

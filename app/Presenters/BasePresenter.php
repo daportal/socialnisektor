@@ -6,6 +6,7 @@ namespace App\Presenters;
 
 use App\Models\Authenticator;
 use App\Models\Cdn;
+use App\Models\Fakturoid;
 use App\Models\Listings;
 use App\Models\Mailer;
 use App\Models\Recaptcha;
@@ -38,6 +39,9 @@ abstract class BasePresenter extends Presenter
 
     /** @var Translator @inject */
     public $translator;
+
+    /** @var Fakturoid @inject */
+    public $fakturoid;
 
     public function beforeRender()
     {

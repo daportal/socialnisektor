@@ -28,14 +28,31 @@
         <div class="container">
             {include ../parts/flashes.latte}
 
+            {if count($listings) === 0}
+                <h3 class="text-center">Zatím nemáte žádné inzeráty</h3>
+                <div class="row justify-content-center">
+                    <div class="col-8 col-md-4 text-center">
+                        <img src="{$basePath}/img/illustrations/empty.png" class="img-fluid">
+                    </div>
+                </div>
+            {/if}
+
             {foreach $listings as $item}
-                <div class="card shadow-pixel bg-white border-light mb-3">
+                {var $expires = (clone $item->inserted)->add(new \DateInterval('P14D'))}
+                {if $item['promoted'] !== null}
+                    {var $expires = $item['promoted']}
+                {/if}
+
+                <div class="card shadow-pixel {if $item['promoted'] !== null && $item['promoted'] >= new DateTime()}bg-white border-danger{elseif $expires <= new DateTime()}border-light bg-light{else}bg-white border-light{/if} mb-3">
                     <div class="card-body">
                         <div class="row justify-content-between">
-                            <div class="col-md-5 ">
+                            <div class="col-md-6">
                                 <div>
                                     <h5>{$item->title}<br><small>{$item->jobtitle}</small></h5>
-                                    <p class="font-small">{_}Vloženo{/_}: {$item->inserted|date:'d. m. Y - H:i'}</p>
+                                    <p class="font-small">
+                                        {_}Vloženo{/_}: {$item->inserted|date:'d. m. Y - H:i'}<br>
+                                        {_}Platný do{/_}: {$expires|date:'d. m. Y - H:i'}
+                                    </p>
                                     <p class="font-small">
                                         <strong><i class="fal fa-fw fa-map-marker mr-1"></i> {_}Místo výkonu práce{/_}:</strong><br>{$item->place}
                                     </p>
@@ -51,108 +68,39 @@
                                 </div>
                             </div>
 
-                            <div class="col-md-7">
-                                <ul class="nav nav-pills nav-fill switcher mb-3" role="tablist" n:if="$user->getIdentity()->paid == 0">
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="#free{$item->id}" data-toggle="tab"><i class="fal fa-stop-circle mr-1"></i> {_}Nyní{/_}</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link active" href="#paid{$item->id}" data-toggle="tab"><i class="fal fa-arrow-alt-circle-up mr-1"></i> {_}Promovaný inzerát{/_}</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link" href="#premium{$item->id}" data-toggle="tab"><i class="fal fa-arrow-alt-circle-up mr-1"></i> {_}Prémiový inzerát{/_}</a>
-                                    </li>
-                                </ul>
+                            <div class="col-md-6">
+                                <h5>Statistiky</h5>
 
-                                <h5 n:if="$user->getIdentity()->paid != 0 && $user->getIdentity()->expiration >= new Nette\Utils\DateTime()">Statistiky</h5>
+                                <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
+                                    <tr>
+                                        <th class="text-right"><i class="fal fa-clock fa-fw mr-1"></i> {_}Časové období{/_}</th>
+                                        <th class="text-center"><i class="fal fa-eye fa-fw mr-1"></i> {_}Zobrazení{/_}</th>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-right">24 hodin</th>
+                                        <td class="text-center">{$item->stats['48h'][0]}x</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-right">3 dny</th>
+                                        <td class="text-center">{$item->stats['3d'][0]}x</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-right">7 dní</th>
+                                        <td class="text-center">{$item->stats['7d'][0]}x</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-right">Celkem</th>
+                                        <td class="text-center">{$item->stats['total'][0]}x</td>
+                                    </tr>
+                                </table>
 
-                                <div class="tab-content">
-                                    <div class="tab-pane {if $user->getIdentity()->paid != 0}active{/if}" id="free{$item->id}" role="tabpanel">
-                                        <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
-                                            <tr>
-                                                <th><i class="fal fa-clock fa-fw mr-1"></i> {_}Časové období{/_}</th>
-                                                <th class="text-center"><i class="fal fa-eye fa-fw mr-1"></i> {_}Zobrazení{/_}</th>
-                                                <th class="text-center"><i class="fal fa-mouse-pointer fa-fw mr-1 ml-3"></i> {_}Kliknutí{/_}</th>
-                                            </tr>
-                                            <tr>
-                                                <th>24 hodin</th>
-                                                <td class="text-center">{$item->stats['48h'][0]}x</td>
-                                                <td class="text-center">{$item->stats['48h'][1]}x</td>
-                                            </tr>
-                                            <tr>
-                                                <th>3 dny</th>
-                                                <td class="text-center">{$item->stats['3d'][0]}x</td>
-                                                <td class="text-center">{$item->stats['3d'][1]}x</td>
-                                            </tr>
-                                            <tr>
-                                                <th>7 dní</th>
-                                                <td class="text-center">{$item->stats['7d'][0]}x</td>
-                                                <td class="text-center">{$item->stats['7d'][1]}x</td>
-                                            </tr>
-                                            <tr>
-                                                <th>Celkem</th>
-                                                <td class="text-center">{$item->stats['total'][0]}x</td>
-                                                <td class="text-center">{$item->stats['total'][1]}x</td>
-                                            </tr>
-                                        </table>
-                                    </div>
-                                    <div class="tab-pane {if $user->getIdentity()->paid == 0}active{/if}" id="paid{$item->id}" role="tabpanel">
-                                        <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
-                                            <tr>
-                                                <th><i class="fal fa-clock fa-fw mr-1"></i> {_}Časové období{/_}</th>
-                                                <th class="text-center"><i class="fal fa-eye fa-fw mr-1"></i> {_}Zobrazení{/_}</th>
-                                                <th class="text-center"><i class="fal fa-mouse-pointer fa-fw mr-1 ml-3"></i> {_}Kliknutí{/_}</th>
-                                            </tr>
-                                            <tr>
-                                                <th>24 hodin</th>
-                                                <td class="text-center"><s class="text-muted">{$item->stats['48h'][0]}x</s> <span class="text-primary">{$item->stats['48hpaid'][0]}x</span></td>
-                                                <td class="text-center"><s class="text-muted">{$item->stats['48h'][1]}x</s> <span class="text-primary">{$item->stats['48hpaid'][1]}x</span></td>
-                                            </tr>
-                                            <tr>
-                                                <th>3 dny</th>
-                                                <td class="text-center"><s class="text-muted">{$item->stats['3d'][0]}x</s> <span class="text-primary">{$item->stats['3dpaid'][0]}x</span></td>
-                                                <td class="text-center"><s class="text-muted">{$item->stats['3d'][1]}x</s> <span class="text-primary">{$item->stats['3dpaid'][1]}x</span></td>
-                                            </tr>
-                                            <tr>
-                                                <th>7 dní</th>
-                                                <td class="text-center"><s class="text-muted">{$item->stats['7d'][0]}x</s> <span class="text-primary">{$item->stats['7dpaid'][0]}x</span></td>
-                                                <td class="text-center"><s class="text-muted">{$item->stats['7d'][1]}x</s> <span class="text-primary">{$item->stats['7dpaid'][1]}x</span></td>
-                                            </tr>
-                                        </table>
-                                        <p class="font-small mt-3">
-                                            {_}Po ověření vaší emailové adresy bude váš inzerát publikován v režimu zdarma vkládané inzerce. Pokud je ve vašem městě či kraji více publikovaných nabídek práce pro právníky, doporučujeme vám zvážit některou z forem placené propagace, a to buď zakoupením promovaného inzerátu nebo prémiového inzerátu.{/_}  Více k tomu <a n:href="Homepage:pricing#faq" target="_blank">zde</a>.
-                                        </p>
-                                        <p class="text-center"><a n:href="Sign:pay 1" class="btn btn-secondary mt-2">{_}Zakoupit promovaný inzerát{/_} <i class="fal fa-arrow-right ml-3"></i></a></p>
-                                    </div>
-                                    <div class="tab-pane" id="premium{$item->id}" role="tabpanel">
-                                        <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
-                                            <tr>
-                                                <th><i class="fal fa-clock fa-fw mr-1"></i> {_}Časové období{/_}</th>
-                                                <th class="text-center"><i class="fal fa-eye fa-fw mr-1"></i> {_}Zobrazení{/_}</th>
-                                                <th class="text-center"><i class="fal fa-mouse-pointer fa-fw mr-1 ml-3"></i> {_}Kliknutí{/_}</th>
-                                            </tr>
-                                            <tr>
-                                                <th>24 hodin</th>
-                                                <td class="text-center"><s class="text-muted">{$item->stats['48h'][0]}x</s> <span class="text-secondary">{$item->stats['48hpremium'][0]}x</span></td>
-                                                <td class="text-center"><s class="text-muted">{$item->stats['48h'][1]}x</s> <span class="text-secondary">{$item->stats['48hpremium'][1]}x</span></td>
-                                            </tr>
-                                            <tr>
-                                                <th>3 dny</th>
-                                                <td class="text-center"><s class="text-muted">{$item->stats['3d'][0]}x</s> <span class="text-secondary">{$item->stats['3dpremium'][0]}x</span></td>
-                                                <td class="text-center"><s class="text-muted">{$item->stats['3d'][1]}x</s> <span class="text-secondary">{$item->stats['3dpremium'][1]}x</span></td>
-                                            </tr>
-                                            <tr>
-                                                <th>7 dní</th>
-                                                <td class="text-center"><s class="text-muted">{$item->stats['7d'][0]}x</s> <span class="text-secondary">{$item->stats['7dpremium'][0]}x</span></td>
-                                                <td class="text-center"><s class="text-muted">{$item->stats['7d'][1]}x</s> <span class="text-secondary">{$item->stats['7dpremium'][1]}x</span></td>
-                                            </tr>
-                                        </table>
-                                        <p class="font-small mt-3">
-                                            {_}Po ověření vaší emailové adresy bude váš inzerát publikován v režimu zdarma vkládané inzerce. Pokud je ve vašem městě či kraji více publikovaných nabídek práce pro právníky, doporučujeme vám zvážit některou z forem placené propagace, a to buď zakoupením promovaného inzerátu nebo prémiového inzerátu.{/_}  Více k tomu <a n:href="Homepage:pricing#faq" target="_blank">zde</a>.
-                                        </p>
-                                        <p class="text-center"><a n:href="Sign:pay 2" class="btn btn-secondary mt-2">{_}Zakoupit prémiový inzerát{/_} <i class="fal fa-arrow-right ml-3"></i></a></p>
-                                    </div>
-                                </div>
+                                {if !$item['invoice']}
+                                    <p class="text-center"><a n:href="Sign:pay $item->id" class="btn btn-secondary mt-3">{_}Zakoupit promovaný inzerát{/_} <i class="fal fa-badge-check ml-3"></i></a></p>
+                                {elseif $item['promoted'] !== null && $item['promoted'] >= new DateTime()}
+                                    <p class="text-center font-weight-bold text-danger mt-4"><i class="fal fa-check-double"></i> {_}Propagace aktivní do:{/_} {$item['promoted']|date:'d.m.Y - H:i'}</p>
+                                {else}
+                                    <p class="text-center mt-3">{_}Propagace inzerátu objednána. Fakturu a pokyny k uhrazení naleznete v e-mailu.{/_}</p>
+                                {/if}
                             </div>
                         </div>
                     </div>

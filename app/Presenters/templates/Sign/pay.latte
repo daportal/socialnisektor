@@ -1,42 +1,102 @@
 {block title}Objednávka služeb{/block}
 
 {block content}
-    <section class="section-header bg-jobs text-white py-5">
-    </section>
-    <section class="section bg-soft section-lg pt-5">
+    <section class="section-header bg-jobs text-white pb-4">
         <div class="container">
             <div class="row justify-content-center">
-                <div class="col-12 col-lg-10">
-                    <h3 class="text-center mb-4">{_}Zvolte si prosím platební metodu{/_}</h3>
-                    {$gate|noescape}
-                    <hr>
-                </div>
-                <div class="col-md-6 text-center">
-                    <p><a class="btn btn-outline-primary" href="mailto:info@pravnipozice.cz?subject=Žádost o zálohový list na služby PrávníPozice.cz">{_}Chcete poslat na email zálohový list?{/_}</a></p>
-                    <p class="font-small">
-                        {_}Fakturu naleznete ihned po uhrazení částky ve svém profilu.
-                        Pokud pro platbu potřebujete vystavit od nás zálohový list, napište si prosím o něj zde. Zálohové listy vystavujeme a zasíláme na vyžádání.{/_}
+                <div class="col-12 col-md-10 text-center">
+                    <h1 class="display-3 mb-3">{_}Objednávka propagace{/_}</h1>
+                    <p class="lead px-5">
+                        {_}Zkontrolujte prosím své fakturační údaje{/_}
                     </p>
-
-                    <p>{_}Platební bránu poskytuje společnost:{/_}</p>
-                    <img src="{$basePath}/img/brand/thepay.png" alt="ThePay" width="135">
-
-                    <div class="row align-items-center justify-content-center mt-4">
-                        <div class="col-2">
-                            <img src="{$basePath}/img/brand/visa_fc.png" alt="ThePay">
-                        </div>
-                        <div class="col-2">
-                            <img src="{$basePath}/img/brand/Verified_by_Visa.png" alt="ThePay">
-                        </div>
-                        <div class="col-2">
-                            <img src="{$basePath}/img/brand/mc_vrt_opt_pos_73_3x.png" alt="ThePay">
-                        </div>
-                        <div class="col-2">
-                            <img src="{$basePath}/img/brand/mc_securecode_156px_width.png" alt="ThePay">
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
     </section>
+    <section class="section bg-soft section-lg pt-5">
+        <div class="container">
+            {form order}
+                {input id, value => $id}
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="form-group">
+                            {label company /}
+                            <div class="input-group input-group-merge input-group-alternative">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fal fa-building"></i></span>
+                                </div>
+                                {input company, class => 'form-control'}
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            {label ic /}
+                            <div class="input-group input-group-merge input-group-alternative">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fal fa-id-card"></i></span>
+                                </div>
+                                {input ic, class => 'form-control'}
+                                <div class="input-group-append">
+                                    <a href="#" class="btn btn-primary d-flex align-items-center" id="ares">Načíst z ARESu</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            {label street /}
+                            <div class="input-group input-group-merge input-group-alternative">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fal fa-map-marked-alt"></i></span>
+                                </div>
+                                {input street, class => 'form-control'}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-8 form-group">
+                                {label city /}
+                                <div class="input-group input-group-merge input-group-alternative">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fal fa-map-marked-alt"></i></span>
+                                    </div>
+                                    {input city, class => 'form-control'}
+                                </div>
+                            </div>
+                            <div class="col-4 form-group">
+                                {label zip /}
+                                <div class="input-group input-group-merge input-group-alternative">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fal fa-mail-bulk"></i></span>
+                                    </div>
+                                    {input zip, class => 'form-control'}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <h4 class="mb-3">Propagace inzerátu č. {$id} na 30 dní - {$price|number:0:',':' '} Kč</h4>
+
+                            <button type="submit" n:name="save" class="btn btn-secondary animate-up-2"><i class="fal fa-check-circle mr-2"></i> Objednat propagaci</button>
+                        </div>
+                    </div>
+                </div>
+            {/form}
+        </div>
+    </section>
+{/block}
+
+{block scripts}
+    <script>
+        $('#ares').on('click', function (e) {
+            e.preventDefault();
+
+            var ic = $('#frm-order-ic').val();
+            $(this).html('<i class="fal fa-spin fa-spinner"></i>');
+
+            $.post({link loadAres!}, { ic: ic }, function (data) {
+                for (var i in data.result) {
+                    $('input[name="' + i + '"]').val(data.result[i]);
+                }
+
+                $('#ares').html('Načíst z ARESu');
+            })
+        });
+    </script>
 {/block}

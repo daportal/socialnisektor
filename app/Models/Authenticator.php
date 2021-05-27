@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use GuzzleHttp\Client;
 use Nette\Database\Context;
 use Nette\Database\Table\ActiveRow;
 use Nette\Database\Table\Selection;
@@ -210,6 +211,31 @@ final class Authenticator implements IAuthenticator
     public function deleteNotificationsToken(string $token) : void
     {
         $this->database->table('notifications')->where('token', $token)->delete();
+    }
+
+    public function loadAresData(string $ic) : array
+    {
+        $client = new Client();
+
+        $result = $client->get('https://wwwinfo.mfcr.cz/cgi-bin/ares/darv_std.cgi?ico=' . $ic);
+
+        $body = new \SimpleXMLElement($result->getBody());
+
+        $ns = $body->getDocNamespaces();
+        $data = $body->children($ns['are']);
+
+        if (intval($data->Odpoved->Pocet_zaznamu[0]) > 0) {
+            $address = $data->Odpoved->Zaznam->Identifikace->Adresa_ARES->children($ns['dtt']);
+
+            return [
+                'company' => strval($data->Odpoved->Zaznam->Obchodni_firma[0]),
+                'street' => strval($address->Nazev_ulice) . ' ' . strval($address->Cislo_domovni),
+                'city' => strval($address->Nazev_obce),
+                'zip' => strval($address->PSC)
+            ];
+        }
+
+        return [];
     }
 
     /**

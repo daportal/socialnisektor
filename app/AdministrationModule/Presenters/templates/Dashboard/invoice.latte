@@ -35,13 +35,13 @@
                                 <h5>Odběratel:</h5>
                                 <div>
                                     <ul class="list-group simple-list">
-                                        <li class="list-group-item font-weight-normal">{$user->getIdentity()->company}</li>
-                                        <li class="list-group-item font-weight-normal">IČ: {$user->getIdentity()->ic}</li>
+                                        <li class="list-group-item font-weight-normal">{$invoice->user->company}</li>
+                                        <li class="list-group-item font-weight-normal">IČ: {$invoice->user->ic}</li>
                                         <li class="list-group-item font-weight-normal">
-                                            {$user->getIdentity()->street}, {$user->getIdentity()->city} {$user->getIdentity()->zip}
+                                            {$invoice->user->street}, {$invoice->user->city} {$invoice->user->zip}
                                         </li>
                                         <li class="list-group-item font-weight-normal">
-                                            <a class="font-weight-bold text-primary" href="#">{$user->getIdentity()->email}</a>
+                                            <a class="font-weight-bold text-primary" href="#">{$invoice->user->email}</a>
                                         </li>
                                     </ul>
                                 </div>

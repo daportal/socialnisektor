@@ -83,7 +83,7 @@
                                         </div>
                                         <div class="row">
                                             <div class="col form-group">
-                                                <i n:if="$user->getIdentity()->paid == 0" class="fa fa-lock text-warning mr-2" data-toggle="tooltip" title="Tato položka se zobrazuje pouze u placených plánů. Pro více informací, klikněte."></i> {label web /}
+                                                {label web /}
                                                 <div class="input-group input-group-merge input-group-alternative">
                                                     <div class="input-group-prepend">
                                                         <span class="input-group-text"><i class="fal fa-globe"></i></span>
@@ -92,7 +92,7 @@
                                                 </div>
                                             </div>
                                             <div class="col form-group">
-                                                <i n:if="$user->getIdentity()->paid == 0" class="fa fa-lock text-warning mr-2" data-toggle="tooltip" title="Tato položka se zobrazuje pouze u placených plánů. Pro více informací, klikněte."></i> {label linkedin /}
+                                                {label linkedin /}
                                                 <div class="input-group input-group-merge input-group-alternative">
                                                     <div class="input-group-prepend">
                                                         <span class="input-group-text"><i class="fab fa-linkedin"></i></span>
@@ -107,14 +107,14 @@
                                             <img class="img-fluid" src="{asset 'logos/' . $user->getId() . '.png'}">
                                         {/if}
                                         <div class="form-group">
-                                            <i n:if="$user->getIdentity()->paid == 0" class="fal fa-lock text-warning mr-2" data-toggle="tooltip" title="Tato položka se zobrazuje pouze u placených plánů. Pro více informací, klikněte."></i> {label image /}
+                                            {label image /}
                                             <div class="custom-file">
                                                 <input type="file" class="custom-file-input" n:name="image">
                                                 <label class="custom-file-label" n:name="image">Vyberte obrázek</label>
                                             </div>
                                         </div>
                                         <div class="form-group">
-                                            <i n:if="$user->getIdentity()->paid == 0" class="fal fa-lock text-warning mr-2" data-toggle="tooltip" title="Tato položka se zobrazuje pouze u placených plánů. Pro více informací, klikněte."></i> {label desc /}
+                                            {label desc /}
                                             <div class="input-group input-group-merge input-group-alternative">
                                                 <div class="input-group-prepend">
                                                     <span class="input-group-text"><i class="fal fa-align-left"></i></span>
@@ -162,6 +162,7 @@
                         </div>
                     </div>
                 </div>
+                {*}
                 <div n:if="!empty($invoices)" class="col-md-6">
                     <div class="card bg-soft border-light px-3 pt-3 pb-0 mb-4">
                         <div class="card-body p-0">
@@ -179,6 +180,7 @@
                         </div>
                     </div>
                 </div>
+                {*}
             </div>
         </div>
     </section>
