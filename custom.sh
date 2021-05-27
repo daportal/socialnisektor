@@ -7,6 +7,9 @@ echo "parameters:" >> /data/www/default/app/config/local.neon
 echo "  recaptcha:" >> /data/www/default/app/config/local.neon
 echo "    siteKey: '$siteKey'" >> /data/www/default/app/config/local.neon
 echo "    secretKey: '$secretKey'" >> /data/www/default/app/config/local.neon
+echo "  fakturoid:" >> /data/www/default/app/config/local.neon
+echo "    key: 'e8eb710a7fbeb2e06f6a6342bf97e421b5cc0d74'" >> /data/www/default/app/config/local.neon
+echo "    slug: 'testamentor'" >> /data/www/default/app/config/local.neon
 echo "" >> /data/www/default/app/config/local.neon
 echo "database:" >> /data/www/default/app/config/local.neon
 echo "  dsn: 'mysql:host=$db_host;dbname=$db_name'" >> /data/www/default/app/config/local.neon

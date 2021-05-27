@@ -6,6 +6,12 @@ application:
 	mapping:
 		*: App\*Module\Presenters\*Presenter
 
+http:
+    headers:
+        X-Powered-By: ''
+        X-XSS-Protection: "1; mode=block"
+        Strict-Transport-Security: "max-age=63072000; includeSubDomains; preload"
+    proxy: 10.133.88.136
 
 session:
 	expiration: 14 days
