@@ -138,6 +138,7 @@ final class Fakturoid
                     'due' => 10,
                     'proforma' => true,
                     'enabled_reminders' => false,
+                    'attachment' => 'data:application/pdf;base64,' . base64_encode(file_get_contents('offer.pdf')),
                     'lines' => [
                         'name' => 'Propagace inzerátu č. ' . $listing_id . ' na 30 dní',
                         'quantity' => 1,

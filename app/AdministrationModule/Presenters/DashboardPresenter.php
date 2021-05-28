@@ -48,6 +48,13 @@ final class DashboardPresenter extends BasePresenter
         $this->template->invoice = $this->thePay->getInvoice($id);
     }
 
+    public function handleActivate(int $listing_id)
+    {
+        $this->listings->promote($listing_id);
+
+        $this->redirect('this');
+    }
+
     public function handleVerify(int $id)
     {
         $this->users->get($id)->update(['verified' => 1]);

@@ -40,7 +40,8 @@ final class SignPresenter extends BasePresenter
         try {
             $this->getUser()->setExpiration('14 days');
             $this->getUser()->login($values->username, $values->password);
-            $this->getUser()->getStorage()->setAuthenticated(false);
+            $this->getSession('tfa')->user_id = $this->getUser()->getId();
+            $this->getUser()->getStorage()->clearAuthentication(false);
         } catch (AuthenticationException $ex) {
             $this->flashMessage($ex->getMessage(), 'danger');
             $this->redirect('this');
@@ -65,8 +66,11 @@ final class SignPresenter extends BasePresenter
 
     public function tfaSubmitted(Form $form, $values)
     {
+        $user = $this->getSession('tfa')->user_id;
+
         if ($this->authenticator->checkTfa($values->code)) {
-            $this->getUser()->getStorage()->setAuthenticated(true);
+            $identity = $this->authenticator->getIdentity($user);
+            $this->getUser()->login($identity);
             $this->redirect('Dashboard:');
         } else {
             $this->flashMessage('Nesprávný kód.', 'danger');

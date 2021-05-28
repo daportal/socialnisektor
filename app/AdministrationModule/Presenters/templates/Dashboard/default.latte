@@ -38,7 +38,7 @@
                                     <th scope="row">
                                         <div class="media align-items-center">
                                             <a href="#" class="avatar bg-white mr-3">
-                                                <img alt="{$item->email}" src="{if @file($presenter->cdn->getAsset('logos/' . $item->id . '.png'))}{asset 'logos/' . $item->id}{else}/img/brand/dark{/if}.png">
+                                                <img alt="{$item->email}" src="{asset 'logos/' . $item->id}.png">
                                             </a>
                                             <div class="media-body">
                                                 <span class="name mb-0 text-sm">{$item->email}</span>

@@ -8,7 +8,7 @@
                     <h6 class="h2 text-white d-inline-block mb-0">Uživatel - {$item->email}<br><small>{$item->company}</small></h6>
                 </div>
                 <div class="col-lg-3 col-5">
-                    <img class="img-fluid bg-white rounded p-3" alt="{$item->email}" src="{if @file($presenter->cdn->getAsset('logos/' . $item->id . '.png'))}{asset 'logos/' . $item->id}{else}/img/brand/dark{/if}.png">
+                    <img class="img-fluid bg-white rounded p-3" alt="{$item->email}" src="{asset 'logos/' . $item->id}.png">
                 </div>
             </div>
         </div>
@@ -102,101 +102,36 @@
                     {foreach $listings as $listing}
                         <div class="d-flex w-1OO align-items-center justify-content-between">
                             <h4>{$listing->title}<br><small>{$listing->jobtitle}</small></h4>
-                            <a n:href=":Homepage:detail $listing->title, $listing->id" target="_blank" class="btn btn-sm btn-primary">Zobrazit inzerát</a>
+
+                            <div>
+                                <a n:href="activate! $listing->id" n:if="$listing->promoted === null || $listing->promoted <= new DateTime()" class="btn btn-sm btn-warning">Aktivovat inzerát</a>
+                                <a n:href=":Homepage:detail $listing->title, $listing->id" target="_blank" class="btn btn-sm btn-primary">Zobrazit inzerát</a>
+                            </div>
                         </div>
                         <p class="small">Vloženo: {$listing->inserted|date:'d. m. Y - H:i'}</p>
 
-                        <ul class="nav nav-pills nav-fill switcher mb-3" role="tablist">
-                            <li class="nav-item">
-                                <a class="nav-link active" href="#free{$listing->id}" data-toggle="tab"><i class="fal fa-stop-circle mr-1"></i> Nyní</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#paid{$listing->id}" data-toggle="tab"><i class="fal fa-arrow-alt-circle-up mr-1"></i> Promovaný inzerát</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#premium{$listing->id}" data-toggle="tab"><i class="fal fa-arrow-alt-circle-up mr-1"></i> Prémiový inzerát</a>
-                            </li>
-                        </ul>
-
-                        <div class="tab-content mb-5">
-                            <div class="tab-pane active" id="free{$listing->id}" role="tabpanel">
-                                <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
-                                    <tr>
-                                        <th><i class="fal fa-clock fa-fw mr-1"></i> Časové období</th>
-                                        <th class="text-center"><i class="fal fa-eye fa-fw mr-1"></i> Zobrazení</th>
-                                        <th class="text-center"><i class="fal fa-mouse-pointer fa-fw mr-1 ml-3"></i> Kliknutí</th>
-                                    </tr>
-                                    <tr>
-                                        <th>24 hodin</th>
-                                        <td class="text-center">{$listing->stats['48h'][0]}x</td>
-                                        <td class="text-center">{$listing->stats['48h'][1]}x</td>
-                                    </tr>
-                                    <tr>
-                                        <th>3 dny</th>
-                                        <td class="text-center">{$listing->stats['3d'][0]}x</td>
-                                        <td class="text-center">{$listing->stats['3d'][1]}x</td>
-                                    </tr>
-                                    <tr>
-                                        <th>7 dní</th>
-                                        <td class="text-center">{$listing->stats['7d'][0]}x</td>
-                                        <td class="text-center">{$listing->stats['7d'][1]}x</td>
-                                    </tr>
-                                    <tr>
-                                        <th>Celkem</th>
-                                        <td class="text-center">{$listing->stats['total'][0]}x</td>
-                                        <td class="text-center">{$listing->stats['total'][1]}x</td>
-                                    </tr>
-                                </table>
-                            </div>
-                            <div class="tab-pane" id="paid{$listing->id}" role="tabpanel">
-                                <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
-                                    <tr>
-                                        <th><i class="fal fa-clock fa-fw mr-1"></i> Časové období</th>
-                                        <th class="text-center"><i class="fal fa-eye fa-fw mr-1"></i> Zobrazení</th>
-                                        <th class="text-center"><i class="fal fa-mouse-pointer fa-fw mr-1 ml-3"></i> Kliknutí</th>
-                                    </tr>
-                                    <tr>
-                                        <th>24 hodin</th>
-                                        <td class="text-center"><s class="text-muted">{$listing->stats['48h'][0]}x</s> <span class="text-primary">{$listing->stats['48hpaid'][0]}x</span></td>
-                                        <td class="text-center"><s class="text-muted">{$listing->stats['48h'][1]}x</s> <span class="text-primary">{$listing->stats['48hpaid'][1]}x</span></td>
-                                    </tr>
-                                    <tr>
-                                        <th>3 dny</th>
-                                        <td class="text-center"><s class="text-muted">{$listing->stats['3d'][0]}x</s> <span class="text-primary">{$listing->stats['3dpaid'][0]}x</span></td>
-                                        <td class="text-center"><s class="text-muted">{$listing->stats['3d'][1]}x</s> <span class="text-primary">{$listing->stats['3dpaid'][1]}x</span></td>
-                                    </tr>
-                                    <tr>
-                                        <th>7 dní</th>
-                                        <td class="text-center"><s class="text-muted">{$listing->stats['7d'][0]}x</s> <span class="text-primary">{$listing->stats['7dpaid'][0]}x</span></td>
-                                        <td class="text-center"><s class="text-muted">{$listing->stats['7d'][1]}x</s> <span class="text-primary">{$listing->stats['7dpaid'][1]}x</span></td>
-                                    </tr>
-                                </table>
-                            </div>
-                            <div class="tab-pane" id="premium{$listing->id}" role="tabpanel">
-                                <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
-                                    <tr>
-                                        <th><i class="fal fa-clock fa-fw mr-1"></i> Časové období</th>
-                                        <th class="text-center"><i class="fal fa-eye fa-fw mr-1"></i> Zobrazení</th>
-                                        <th class="text-center"><i class="fal fa-mouse-pointer fa-fw mr-1 ml-3"></i> Kliknutí</th>
-                                    </tr>
-                                    <tr>
-                                        <th>24 hodin</th>
-                                        <td class="text-center"><s class="text-muted">{$listing->stats['48h'][0]}x</s> <span class="text-danger">{$listing->stats['48hpremium'][0]}x</span></td>
-                                        <td class="text-center"><s class="text-muted">{$listing->stats['48h'][1]}x</s> <span class="text-danger">{$listing->stats['48hpremium'][1]}x</span></td>
-                                    </tr>
-                                    <tr>
-                                        <th>3 dny</th>
-                                        <td class="text-center"><s class="text-muted">{$listing->stats['3d'][0]}x</s> <span class="text-danger">{$listing->stats['3dpremium'][0]}x</span></td>
-                                        <td class="text-center"><s class="text-muted">{$listing->stats['3d'][1]}x</s> <span class="text-danger">{$listing->stats['3dpremium'][1]}x</span></td>
-                                    </tr>
-                                    <tr>
-                                        <th>7 dní</th>
-                                        <td class="text-center"><s class="text-muted">{$listing->stats['7d'][0]}x</s> <span class="text-danger">{$listing->stats['7dpremium'][0]}x</span></td>
-                                        <td class="text-center"><s class="text-muted">{$listing->stats['7d'][1]}x</s> <span class="text-danger">{$listing->stats['7dpremium'][1]}x</span></td>
-                                    </tr>
-                                </table>
-                            </div>
-                        </div>
+                        <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
+                            <tr>
+                                <th><i class="fal fa-clock fa-fw mr-1"></i> Časové období</th>
+                                <th class="text-center"><i class="fal fa-eye fa-fw mr-1"></i> Zobrazení</th>
+                            </tr>
+                            <tr>
+                                <th>24 hodin</th>
+                                <td class="text-center">{$listing->stats['48h'][0]}x</td>
+                            </tr>
+                            <tr>
+                                <th>3 dny</th>
+                                <td class="text-center">{$listing->stats['3d'][0]}x</td>
+                            </tr>
+                            <tr>
+                                <th>7 dní</th>
+                                <td class="text-center">{$listing->stats['7d'][0]}x</td>
+                            </tr>
+                            <tr>
+                                <th>Celkem</th>
+                                <td class="text-center">{$listing->stats['total'][0]}x</td>
+                            </tr>
+                        </table>
                         {sep}<hr>{/sep}
                     {/foreach}
                 </div>

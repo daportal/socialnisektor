@@ -91,6 +91,16 @@ final class Listings
         return $id;
     }
 
+    public function promote(int $id) : void
+    {
+        $date = new DateTime();
+        $date->add(new \DateInterval('P30D'));
+
+        $this->database->table('listings')->get($id)->update([
+            'promoted' => $date
+        ]);
+    }
+
     /**
      * @param ArrayHash $values
      */

@@ -8,6 +8,7 @@ use Nette\Security\IAuthenticator;
 use Nette\Security\Identity;
 use Nette\Security\IIdentity;
 use Nette\Security\Passwords;
+use Nette\Security\SimpleIdentity;
 use Nette\SmartObject;
 use Sonata\GoogleAuthenticator\GoogleAuthenticator;
 use Sonata\GoogleAuthenticator\GoogleQrUrl;
@@ -59,6 +60,13 @@ final class AdminAuthenticator implements IAuthenticator
         $identity = $row->toArray();
         unset($identity['password']);
         return new Identity($row->id, 0, $identity);
+    }
+
+    public function getIdentity(int $id) : SimpleIdentity
+    {
+        $user = $this->database->table('admin_users')->get($id);
+
+        return new SimpleIdentity($id, 0, $user->toArray());
     }
 
     public function checkTfa($code) : bool
