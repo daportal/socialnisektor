@@ -1,0 +1,52 @@
+{block head}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+{/block}
+
+{block title}
+    Mapa advokátních kanceláří a advokátů
+{/block}
+    Mapa advokátních kanceláří a advokátů - nabídka volných pracovních pozic
+{block desc}
+
+{/block}
+
+{block content}
+    <div id="map" style="height: 80vh"></div>
+{/block}
+
+{block scripts}
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDC5C0EljU-N_2mYPdXZzubOqAX3CjrHzI" async defer></script>
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.gridlayer.googlemutant@latest/dist/Leaflet.GoogleMutant.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
+    <script>
+        $(function () {
+            var mymap = L.map('map').setView([49.8037633, 15.4749126], 8);
+
+            L.gridLayer
+                .googleMutant({
+                    type: "roadmap",
+                })
+                .addTo(mymap);
+
+            var markers = L.markerClusterGroup();
+
+            $.get({plink getLocations!}, function (data) {
+                for (var i in data.locations) {
+                    var lat = data.locations[i].lat;
+                    var lng = data.locations[i].lng;
+
+                    if (lat && lng) {
+                        var marker = L.marker(new L.LatLng(lat, lng), { title: data.locations[i].name });
+                        marker.bindPopup(data.locations[i].name + '<p class="text-center mb-0 mt-3 text-white"><a href="/spolecnost/'+data.locations[i].slug+'/'+data.locations[i].ic+'" class="btn btn-primary btn-sm text-white">Volné pozice</a></p>');
+                        markers.addLayer(marker);
+                    }
+                }
+
+                mymap.addLayer(markers);
+            });
+        });
+    </script>
+{/block}

@@ -1,0 +1,46 @@
+{block content}
+    <section class="section-header bg-jobs text-white pb-4">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-10 text-center">
+                    <h1 class="display-3 mb-3">Seznam advokátních kanceláří{ifset $letterFilter} od {$letterFilter|upper}{/ifset}</h1>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section section-lg bg-white line-bottom-light py-5">
+        <div class="container">
+            <div class="row">
+                {foreach $offices as $office}
+                    {var $letter = strtolower($office->letter)}
+
+                    {ifchanged $letter}
+                        <div class="col-12 mt-4">
+                            <h2 class="text-uppercase">{$letter}</h2>
+                        </div>
+
+                        {var $count = 0}
+                    {/ifchanged}
+
+                    {if $count === 10 && !isset($letterFilter)}
+                        <div class="col-12 text-center">
+                            <a n:href="Directory:list $letter" class="btn btn-outline-secondary my-4">Zobrazit všechny od {$letter|upper}</a>
+                        </div>
+                    {/if}
+
+                    {var $count = $count + 1}
+
+                    {if !isset($letterFilter)}
+                        {continueIf $count > 9}
+                    {/if}
+
+                    <div class="col-sm-4">
+                        <h3 class="h6">
+                            <a n:href="Directory:office $office->ic, $office->name">{$office->name}</a>
+                        </h3>
+                    </div>
+                {/foreach}
+            </div>
+        </div>
+    </section>
+{/block}

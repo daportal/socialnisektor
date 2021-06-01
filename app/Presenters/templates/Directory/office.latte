@@ -1,0 +1,71 @@
+{block title}
+    {$office->name} - pracovní nabídky
+{/block}
+{block desc}
+    {$office->name}, {$office->street} {$office->street_no}, {$office->city} {$office->zip} - pracovní nabídky
+{/block}
+
+{block content}
+    <section class="section-header bg-jobs text-white pb-4">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-10 text-center">
+                    <h1 class="display-3 mb-3">{$office->name}<br><small>pracovní nabídky</small></h1>
+                    <p class="lead px-5">
+                        {$office->street} {$office->street_no}, {$office->city} {$office->zip}
+                        {if $office->www}<br><a class="btn btn-outline-light btn-sm" href="{$office->www}" target="_blank">Webové stránky</a>{/if}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section section-lg bg-white line-bottom-light py-5">
+        <div class="container">
+            {if count($listings) === 0}
+                <div class="alert alert-danger">
+                    {$office->name} nemá v současné době vypsané žádné volné pozice. Podívejte se na aktuálně otevřené pozice jiných společností.
+                </div>
+            {/if}
+
+            {foreach $listings as $item}
+                <div class="card shadow-soft bg-white border-light animate-up-3 text-gray mb-3">
+                    <div class="card-body px-2 py-3 p-md-3">
+                        <div class="row align-items-center">
+                            <div class="col-sm-9 text-center text-md-left">
+                                <h5>{$item->title}<small class="d-none d-md-block">{$item->jobtitle}</small></h5>
+
+                                <p class="mb-0 font-small">
+                                    {$item->desc}
+                                </p>
+                            </div>
+                            <div class="col-sm-3 text-center position-static">
+                                <div class="pt-3 py-md-3">
+                                    <p class="mb-2 font-small">
+                                        <strong><i class="fa fa-map-marker mr-1"></i>{_'Místo'}:</strong><br>{$item->place}
+                                    </p>
+
+                                    <a n:href="Homepage:detail $item->title, $item->id" class="btn btn-secondary text-nowrap stretched-link"><i class="fal fa-search mr-2"></i> {_'Odměna a podrobnosti'}</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {/foreach}
+
+            <div class="card shadow-softt bg-gradient-primary border-indigo text-white mb-3">
+                <div class="card-body p-3 p-md-3">
+                    <div class="row align-items-center justify-content-center">
+                        <div class="col-md-2 col-8">
+                            <img class="pb-4 py-md-4" src="{$basePath}/img/illustrations/list-red.svg">
+                        </div>
+                        <div class="col-md-10 text-center text-md-left">
+                            <h5>{_}Podívejte se na aktuálně otevřené pozice jiných společností.<small class="d-block">Na portálu PrávníPozice.cz najdete každý týden desítky nových pracovních nabídek.</small>{/_}</h5>
+
+                            <a n:href="Homepage:" class="btn btn-secondary mt-4">Zobrazit aktuální volné pozice</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{/block}

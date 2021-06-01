@@ -141,6 +141,29 @@ final class Listings
         return $html->saveHtml();
     }
 
+    public function getOffices(string $letter = '') : array
+    {
+        if ($letter === '') {
+            return $this->database->table('offices')->order('name')->fetchAll();
+        }
+
+        return $this->database->table('offices')->where('LOWER(name) LIKE ?', "$letter%")->order('name')->fetchAll();
+    }
+
+    public function getOffice(int $ic) : ?array
+    {
+        $office = $this->database->table('offices')->where('ic', $ic)->fetch();
+
+        if (!$office) {
+            return null;
+        }
+
+        $users = $this->database->table('users')->where('ic', $ic)->fetchPairs('id', 'id');
+        $listings = $this->database->table('listings')->where('user_id IN ?', $users)->fetchAll();
+
+        return [$office, $listings];
+    }
+
     /**
      * @param int $limit
      * @param int $offset

@@ -41,6 +41,15 @@ final class RouterFactory
             ]
         ]);
 
+        $router->addRoute('/spolecnost/<name>/<ic>', [
+            'presenter' => 'Directory',
+            'action' => 'office',
+            'name' => [
+                Route::FILTER_IN => 'Nette\Utils\Strings::webalize',
+                Route::FILTER_OUT => 'Nette\Utils\Strings::webalize'
+            ]
+        ]);
+
         $router->withModule('Administration')
             ->addRoute('administration/<presenter>/<action>[/<id>]', 'Dashboard:default');
 
