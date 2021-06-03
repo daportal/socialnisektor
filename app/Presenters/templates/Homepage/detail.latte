@@ -66,7 +66,7 @@
                             {if $listing->user->phone}<br><i class="fal fa-phone fa-fw mr-1"></i> <a href="tel:{$listing->user->phone}">{$listing->user->phone}</a>{/if}
                         </div>
 
-                        {if $listing->user->paid !== 0}
+                        {if $listing->promoted !== null && $listings->promoted > new Nette\Utils\DateTime()}
                             <div class="col-md-12">
                                 <hr class="w-100">
 
