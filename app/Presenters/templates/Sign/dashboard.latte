@@ -99,7 +99,7 @@
                                 {elseif $item['promoted'] !== null && $item['promoted'] >= new DateTime()}
                                     <p class="text-center font-weight-bold text-danger mt-4"><i class="fal fa-check-double"></i> {_}Propagace aktivní do:{/_} {$item['promoted']|date:'d.m.Y - H:i'}</p>
                                 {else}
-                                    <p class="text-center mt-3">{_}Propagace inzerátu objednána. Fakturu a pokyny k uhrazení naleznete v e-mailu.{/_}</p>
+                                    <p class="text-center mt-3">{_}Propagace objednána. Bližší pokyny k dokončení objednávky byly zaslány emailem.{/_}</p>
                                 {/if}
                             </div>
                         </div>
