@@ -461,7 +461,7 @@ final class SignPresenter extends BasePresenter
 
         $this->getUser()->login($identity);
 
-        $this->flashMessage('Na váš e-mail jsme vám zaslali objednávku společně se zálohovou fakturou, kterou stačí uhradit - poté dojde k aktivaci propagace vašeho inzerátu.', 'success');
+        $this->flashMessage('Na váš e-mail jsme vám právě zaslali zálohovou fakturu. Po jejím uhrazení dojde k propagaci vašeho inzerátu a zároveň obdržíte řádný daňový doklad (fakturu). Pokud potřebujete interně dodržet jiný postup (nabídka / objednávka) před samotnou úhradou, dejte nám prosím vědět na email info@PravniPozice.cz. Odpovídáme obratem a rádi vám vyhovíme.', 'success');
         $this->redirect('Sign:dashboard');
     }
 
