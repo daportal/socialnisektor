@@ -25,7 +25,7 @@
                     <p class="text-center mb-0">
                         <a n:href="Homepage:" class="btn btn-sm btn-outline-white"><i class="fal fa-arrow-circle-left mr-2"></i> {_'Zpět na výpis'}</a>
 
-                        {if $listing->promoted !== null && $listings->promoted > new Nette\Utils\DateTime()}
+                        {if $listing->promoted !== null && $listing->promoted > new Nette\Utils\DateTime()}
                             <span class="badge badge-warning badge-md text-uppercase">Premium</span>
                         {/if}
                     </p>
@@ -66,7 +66,7 @@
                             {if $listing->user->phone}<br><i class="fal fa-phone fa-fw mr-1"></i> <a href="tel:{$listing->user->phone}">{$listing->user->phone}</a>{/if}
                         </div>
 
-                        {if $listing->promoted !== null && $listings->promoted > new Nette\Utils\DateTime()}
+                        {if $listing->promoted !== null && $listing->promoted > new Nette\Utils\DateTime()}
                             <div class="col-md-12">
                                 <hr class="w-100">
 
@@ -101,13 +101,13 @@
         </div>
     </section>
 
-    <div class="" n:if="$listing->user->street != null && $listing->user->city != null && $listing->promoted !== null && $listings->promoted > new Nette\Utils\DateTime()">
+    <div class="" n:if="$listing->user->street != null && $listing->user->city != null && $listing->promoted !== null && $listing->promoted > new Nette\Utils\DateTime()">
         <div class="" id="map"></div>
     </div>
 {/block}
 
 {block scripts}
-    <script n:if="$listing->user->street != null && $listing->user->city != null && $listing->promoted !== null && $listings->promoted > new Nette\Utils\DateTime()" defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDC5C0EljU-N_2mYPdXZzubOqAX3CjrHzI&callback=initMap"></script>
+    <script n:if="$listing->user->street != null && $listing->user->city != null && $listing->promoted !== null && $listing->promoted > new Nette\Utils\DateTime()" defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDC5C0EljU-N_2mYPdXZzubOqAX3CjrHzI&callback=initMap"></script>
     <script>
         $('.reply-btn').on('click', function (e) {
             e.preventDefault();
