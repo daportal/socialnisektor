@@ -44,37 +44,40 @@ foreach ($json as $record) {
 */
 
 
-/*
-$offices = $database->table('offices')->where('street IS NULL');
+$offices = $database->table('offices')->where('form', 's.r.o.');
+
 
 $client = new \GuzzleHttp\Client();
 
 foreach ($offices as $office) {
-    $result = $client->get('https://wwwinfo.mfcr.cz/cgi-bin/ares/darv_std.cgi?ico=' . $office->ic);
+    $result = $client->get('https://wwwinfo.mfcr.cz/cgi-bin/ares/darv_or.cgi?ico=' . $office->ic);
     $body = new \SimpleXMLElement($result->getBody());
 
     $ns = $body->getDocNamespaces();
     $data = $body->children($ns['are']);
 
-    echo $office->ic . ": " . intval($data->Odpoved->Pocet_zaznamu[0]) . "\n";
+    $g = new \Haltuf\Genderer\Genderer();
 
-    if (intval($data->Odpoved->Pocet_zaznamu[0]) > 0) {
-        $address = $data->Odpoved->Zaznam->Identifikace->Adresa_ARES->children($ns['dtt']);
-
-        $office->update([
-            'street' => strval($address->Nazev_ulice),
-            'street_no' => strval($address->Cislo_domovni),
-            'city' => strval($address->Nazev_obce),
-            'zip' => strval($address->PSC)
-        ]);
-    } else {
-        $office->delete();
+    foreach ($data->Odpoved->children($ns['D'])->Vypis_OR->SSV->children($ns['D']) as $key => $so) {
+        if ($key === 'SS') {
+            $database->table('spolecnici')->insert([
+                'office_id' => $office->id,
+                'title' => (string)$so->FO->TP,
+                'first_name' => (string)$so->FO->J,
+                'last_name' => (string)$so->FO->P,
+                'birthdate' => (string)$so->FO->DN,
+                'street' => (string)$so->FO->B->NU . ' ' . (string)$so->FO->B->CD,
+                'city' => (string)$so->FO->B->N,
+                'zip' => (string)$so->FO->B->PSC,
+                'region' => (string)$so->FO->B->NOK,
+                'country' => (string)$so->FO->B->NS,
+                'sex' => $g->getGender((string)$so->FO->J . ' ' . (string)$so->FO->P)
+            ]);
+        }
     }
-
-    //sleep(1);
 }
-*/
 
+/*
 const API_KEY = 'AIzaSyDGK2EH6FNcXuTITSYOVdQuuC_-ZbiRrg4';
 
 $client = new \GuzzleHttp\Client();
@@ -98,3 +101,4 @@ foreach ($offices as $office) {
         ]);
     }
 }
+*/

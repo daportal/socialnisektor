@@ -56,7 +56,17 @@
                             </p>
 
                             <p class="mb-0">
-                                <strong><i class="fal fa-money-bill mr-1"></i> {_'Odměna (rozpětí)'}:</strong><br>{$listing->salary_from|number:0,',',' '} - {$listing->salary_to|number:0,',',' '} Kč {if $listing->hourly}/ hod.{/if}
+                                <strong><i class="fal fa-money-bill mr-1"></i> {_'Odměna (rozpětí)'}:</strong><br>
+
+                                {if $listing->salary_from === 0 && $listing->salary_to === 0}
+                                    neuvedeno
+                                {elseif $listing->salary_from === 0 && $listing->salary_to !== 0}
+                                    až {$listing->salary_to|number:0,',',' '} Kč {if $listing->hourly}/ hod.{/if}
+                                {elseif $listing->salary_from !== 0 && $listing->salary_to === 0}
+                                    {$listing->salary_from|number:0,',',' '} Kč {if $listing->hourly}/ hod.{/if} a více
+                                {else}
+                                    {$listing->salary_from|number:0,',',' '} - {$listing->salary_to|number:0,',',' '} Kč {if $listing->hourly}/ hod.{/if}
+                                {/if}
                             </p>
                         </div>
                         <div class="col-md-6">
