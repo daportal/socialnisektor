@@ -27,5 +27,6 @@ if [ $cron -eq 1 ]; then
   #echo "*/5 * * * * root chown -R www:www /app/*" >> /etc/crontab
 fi
 
+chown -R application:application /app
 touch /var/log/cron.log
 #anacron

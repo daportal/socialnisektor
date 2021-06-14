@@ -4,4 +4,6 @@ COPY . /app
 
 ENV WEB_DOCUMENT_ROOT=/app/www
 
-RUN apt install cron && chmod 755 /app/custom.sh && bash /app/custom.sh && chown -R application:application /app
+RUN apt install cron && chmod 755 /app/custom.sh
+
+CMD /app/custom.sh
