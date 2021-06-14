@@ -4,9 +4,8 @@ COPY . /app
 
 ENV WEB_DOCUMENT_ROOT=/app/www
 
-RUN apt install cron
+RUN apt install cron && chmod 755 /app/custom.sh
 
 ADD cron.conf /etc/supervisor.d/cron.conf
-ADD custom.sh /custom.sh
 
-CMD ["/custom.sh"]
+CMD ["/app/custom.sh"]
