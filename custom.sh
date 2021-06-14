@@ -28,4 +28,4 @@ if [ $cron -eq 1 ]; then
 fi
 
 touch /var/log/cron.log
-anacron
+#anacron

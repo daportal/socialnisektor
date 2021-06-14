@@ -1,11 +1,11 @@
-FROM registry.gitlab.com/premium-partners/web-server/alpine:latest
+FROM webdevops/php-nginx:7.4
 
-COPY . /data/www/default
+COPY . /app
+
+ENV WEB_DOCUMENT_ROOT=/app/www
+
+RUN apt install cron
 
 ADD cron.conf /etc/supervisor.d/cron.conf
-
-ADD custom.sh /custom.sh
-
-RUN chmod 755 /custom.sh
 
 CMD ["/custom.sh"]
