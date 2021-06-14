@@ -30,5 +30,3 @@ fi
 chown -R application:application /app
 touch /var/log/cron.log
 #anacron
-
-/entrypoint
