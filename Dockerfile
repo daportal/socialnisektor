@@ -4,6 +4,6 @@ COPY . /app
 
 ENV WEB_DOCUMENT_ROOT=/app/www
 
-RUN apt install cron && chmod 755 /app/custom.sh
+ADD custom.sh /entrypoint.d/custom.sh
 
-ENTRYPOINT ["/app/custom.sh"]
+RUN apt install cron && chmod 755 /entrypoint.d/custom.sh
