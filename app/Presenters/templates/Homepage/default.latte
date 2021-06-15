@@ -189,6 +189,7 @@
     </div>
 </section>
 
+{*}
 <div class="toasts d-none d-md-block">
     {foreach $toasts as $toast}
         <div class="toast" role="alert" aria-live="assertive" aria-atomic="true">
@@ -206,11 +207,13 @@
         </div>
     {/foreach}
 </div>
+{*}
 {/block}
 
 {block scripts}
 <script>
     $(function() {
+        {*}
          $('.toast').toast({
              delay: 15000
          });
@@ -218,6 +221,7 @@
          $('.toast').on('hidden.bs.toast', function () {
              $(this).remove();
          });
+         {*}
 
          $.nette.ext('newsletter', {
              success: function(payload, status, jqXHR, settings) {
@@ -229,9 +233,11 @@
              }
          });
 
+        {*}
          setInterval(function () {
              $('.toast:not(.show):last').toast('show');
          }, 5200);
+        {*}
     });
 </script>
 {/block}
