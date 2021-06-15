@@ -106,6 +106,11 @@ final class HomepagePresenter extends BasePresenter
         $this->template->settings = $this->settings;
     }
 
+    public function renderStats()
+    {
+
+    }
+
     public function createComponentPromo() : Form
     {
         $form = new Form();
