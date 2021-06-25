@@ -2,11 +2,11 @@
 kind: Service
 apiVersion: v1
 metadata:
-  name: doks-example
+  name: pravni-pozice-balancer
 spec:
   type: LoadBalancer
   selector:
-    app: doks-example
+    app: pravni-pozice
   ports:
     - name: http
       protocol: TCP
@@ -16,20 +16,38 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: doks-example
+  name: pravni-pozice
 spec:
-  replicas: 2
   selector:
     matchLabels:
-      app: doks-example
+      app: pravni-pozice
+  strategy:
+    type: Recreate
   template:
     metadata:
       labels:
-        app: doks-example
+        app: pravni-pozice
     spec:
       containers:
-        - name: nginx
-          image: digitalocean/doks-example
+        - image: registry.gitlab.com/drahosfilip/pravni-pozice/latest:master
+          name: pravni-pozice
+          env:
+            - name: siteKey
+              value: "6LesvqMZAAAAAE8fXxzqsc0esyFyeh1sKblmzPf7"
+            - name: secretKey
+              value: "6LesvqMZAAAAAFAj137M4MpkXurEnagK58pBi02s"
+            - name: db_host
+              value: "private-db-mysql-b-rounds-do-user-1481057-0.db.ondigitalocean.com:25060"
+            - name: db_name
+              value: "db_pravnipozice_cz"
+            - name: db_user
+              value: "dbu_pravnipozice_cz"
+            - name: db_password
+              value: "lyhj8kcy9ady9taj"
+            - name: cron
+              value: "0"
           ports:
             - containerPort: 80
               protocol: TCP
+      imagePullSecrets:
+        - name: regcred
