@@ -11,7 +11,7 @@ $database = $container->getByType('Nette\Database\Context');
 $mailer = $container->getByType('App\Models\Mailer');
 
 $date = new \Nette\Utils\DateTime();
-$date->sub(new \DateInterval('P14D'));
+$date->sub(new \DateInterval('P10D'));
 
 $expired = $database->table('listings')->where([
     'inserted <= ?' => $date,
