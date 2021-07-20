@@ -38,7 +38,7 @@
             {/if}
 
             {foreach $listings as $item}
-                {var $expires = (clone $item->inserted)->add(new \DateInterval('P14D'))}
+                {var $expires = (clone $item->inserted)->add(new \DateInterval('P10D'))}
                 {if $item['promoted'] !== null}
                     {var $expires = $item['promoted']}
                 {/if}
@@ -71,28 +71,76 @@
                             <div class="col-md-6">
                                 <h5>{_}Dosavadní statistiky{/_}</h5>
 
-                                <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
-                                    <tr>
-                                        <th class="text-right"><i class="fal fa-clock fa-fw mr-1"></i> {_}Časové období{/_}</th>
-                                        <th class="text-center"><i class="fal fa-eye fa-fw mr-1"></i> {_}Zobrazení{/_}</th>
-                                    </tr>
-                                    <tr>
-                                        <th class="text-right">24 hodin</th>
-                                        <td class="text-center">{$item->stats['48h'][0]}x</td>
-                                    </tr>
-                                    <tr>
-                                        <th class="text-right">3 dny</th>
-                                        <td class="text-center">{$item->stats['3d'][0]}x</td>
-                                    </tr>
-                                    <tr>
-                                        <th class="text-right">7 dní</th>
-                                        <td class="text-center">{$item->stats['7d'][0]}x</td>
-                                    </tr>
-                                    <tr>
-                                        <th class="text-right">Celkem</th>
-                                        <td class="text-center">{$item->stats['total'][0]}x</td>
-                                    </tr>
-                                </table>
+                                {if $item['promoted'] !== null && $item['promoted'] >= new DateTime()}
+                                    <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
+                                        <tr>
+                                            <th class="text-right"><i class="fal fa-clock fa-fw mr-1"></i> {_}Časové období{/_}</th>
+                                            <th class="text-center"><i class="fal fa-eye fa-fw mr-1"></i> {_}Zobrazení{/_}</th>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-right">24 hodin</th>
+                                            <td class="text-center">{$item->stats['48h'][0]}x</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-right">3 dny</th>
+                                            <td class="text-center">{$item->stats['3d'][0]}x</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-right">7 dní</th>
+                                            <td class="text-center">{$item->stats['7d'][0]}x</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-right">Celkem</th>
+                                            <td class="text-center">{$item->stats['total'][0]}x</td>
+                                        </tr>
+                                    </table>
+                                {elseif $expires <= new DateTime()}
+                                    <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
+                                        <tr>
+                                            <th class="text-right"><i class="fal fa-clock fa-fw mr-1"></i> {_}Časové období{/_}</th>
+                                            <th class="text-center"><i class="fal fa-eye fa-fw mr-1"></i> {_}Zobrazení{/_}</th>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-right">24 hodin</th>
+                                            <td class="text-center"><i class="fal fa-lock fa-fw"></i></td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-right">3 dny</th>
+                                            <td class="text-center"><i class="fal fa-lock fa-fw"></i></td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-right">7 dní</th>
+                                            <td class="text-center"><i class="fal fa-lock fa-fw"></i></td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-right">Celkem</th>
+                                            <td class="text-center"><i class="fal fa-lock fa-fw"></i></td>
+                                        </tr>
+                                    </table>
+                                {else}
+                                    <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
+                                        <tr>
+                                            <th class="text-right"><i class="fal fa-clock fa-fw mr-1"></i> {_}Časové období{/_}</th>
+                                            <th class="text-center"><i class="fal fa-eye fa-fw mr-1"></i> {_}Zobrazení{/_}</th>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-right">24 hodin</th>
+                                            <td class="text-center">{$item->stats['48h'][0]}x</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-right">3 dny</th>
+                                            <td class="text-center">{$item->stats['3d'][0]}x</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-right">7 dní</th>
+                                            <td class="text-center">{$item->stats['7d'][0]}x</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-right">Celkem</th>
+                                            <td class="text-center">{$item->stats['total'][0]}x</td>
+                                        </tr>
+                                    </table>
+                                {/if}
 
                                 {if !$item['invoice']}
                                     <p class="text-center"><a n:href="Sign:pay $item->id" class="btn btn-secondary mt-3">{_}Zakoupit promovaný inzerát{/_} <i class="fal fa-badge-check ml-3"></i></a></p>
