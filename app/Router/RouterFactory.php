@@ -41,7 +41,9 @@ final class RouterFactory
             ]
         ]);
 
-        $router->addRoute('/spolecnost/<name>/<ic>', [
+        $router->addRoute('/spolecnost/<name>/<ic>', 'Directory:office', $router::ONE_WAY);
+
+        $router->addRoute('/advokat-pravnik/<name>/<ic>', [
             'presenter' => 'Directory',
             'action' => 'office',
             'name' => [
