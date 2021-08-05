@@ -164,6 +164,15 @@ final class Listings
         return [$office, $listings];
     }
 
+    public function getPremium() : array
+    {
+        return $this->database->query("
+            SELECT listings.*, users.company FROM listings JOIN users ON listings.user_id = users.id 
+            WHERE users.verified = 1 AND listings.promoted > ?
+            ORDER BY RAND() DESC LIMIT ?
+        ", new DateTime(), 4)->fetchAll();
+    }
+
     /**
      * @param int $limit
      * @param int $offset

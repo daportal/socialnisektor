@@ -50,12 +50,14 @@ final class HomepagePresenter extends BasePresenter
 
         $this->getSession('listings')->queue = $this->listings->getList(80, 0, $region, $orderBy);
         $this->template->listings = $listings = $this->listings->getList($this->paginator->getLength(), $this->paginator->getOffset(), $region, $orderBy);
+        $this->template->premium = $this->listings->getPremium();
 
         foreach ($listings as $item) {
             $this->listings->addView($item->id);
         }
 
         $this->template->toasts = $this->listings->getRandom();
+        $this->template->active = 'listings';
     }
 
     public function handleLoadMore(int $page)
@@ -104,11 +106,12 @@ final class HomepagePresenter extends BasePresenter
         }
 
         $this->template->settings = $this->settings;
+        $this->template->active = 'about';
     }
 
     public function renderStats()
     {
-
+        $this->template->active = 'stats';
     }
 
     public function createComponentPromo() : Form

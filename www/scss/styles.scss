@@ -277,3 +277,17 @@
      overflow-y: auto;
   }
 }
+
+.card-danger {
+  box-shadow: 0.2rem 0.2rem 0 $danger !important;
+
+  .badge-danger {
+    left: -52px;
+    top: 50%;
+    transform: translate(0, -50%) rotate(-90deg);
+  }
+}
+
+.navbar-dark .navbar-nav .show>.nav-link, .navbar-dark .navbar-nav .active>.nav-link, .navbar-dark .navbar-nav .nav-link.show, .navbar-dark .navbar-nav .nav-link.active {
+  font-weight: 800;
+}
