@@ -21,5 +21,5 @@ $expired = $database->table('listings')->where([
 
 foreach ($expired as $exp) {
     $exp->update(['notified' => 1]);
-    $mailer->sendEmail($exp->user->email, 23660114, [ 'dummy' => 'value' ]);
+    $mailer->sendEmail($exp->user->email, 23660114, [ 'id' => $exp->id ]);
 }

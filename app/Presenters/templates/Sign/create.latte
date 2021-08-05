@@ -128,26 +128,6 @@
                             </div>
                             <div class="row">
                                 <div class="col-md form-group">
-                                    {label salary_from /}
-                                    <div class="input-group input-group-merge input-group-alternative">
-                                        <div class="input-group-prepend">
-                                            <span class="input-group-text"><i class="fal fa-money-check-alt"></i></span>
-                                        </div>
-                                        {input salary_from, class => 'form-control'}
-                                    </div>
-                                    <small class="form-text text-muted">{_}Spodní hranice rozpětí odměny.{/_}</small>
-                                </div>
-                                <div class="col-md form-group">
-                                    {label salary_to /}
-                                    <div class="input-group input-group-merge input-group-alternative">
-                                        <div class="input-group-prepend">
-                                            <span class="input-group-text"><i class="fal fa-money-check-alt"></i></span>
-                                        </div>
-                                        {input salary_to, class => 'form-control'}
-                                    </div>
-                                    <small class="form-text text-muted">{_}Horní hranice rozpětí odměny.{/_}</small>
-                                </div>
-                                <div class="col-md form-group">
                                     {label place /}
                                     <div class="input-group input-group-merge input-group-alternative">
                                         <div class="input-group-prepend">
@@ -158,6 +138,22 @@
                                     <small class="form-text text-muted">{_}Zadejte město nebo kraj.{/_}</small>
                                 </div>
                             </div>
+
+                            <div class="form-group">
+                                <label class="mb-5">Odměna od - do (Kč)</label>
+
+                                <div id="input-slider-range"></div>
+                                <div class="row d-none">
+                                    <div class="col-6">
+                                        <span class="range-slider-value value-low" id="input-slider-range-value-low"></span>
+                                    </div>
+                                    <div class="col-6 text-right">
+                                        <span class="range-slider-value value-high" id="input-slider-range-value-high"></span>
+                                    </div>
+                                </div>
+                                <small class="form-text text-muted">{_}Zadejte rozpětí odměny. Minimální rozpětí je 5 000 Kč a maximální 40 000 Kč. V případě hodinové sazby je minimální rozpětí 40 Kč a maximální 300 Kč.{/_}</small>
+                            </div>
+
                             <div class="form-group form-check mt-0 text-left">
                                 <input type="checkbox" class="form-check-input" n:name="hourly">
                                 <label class="form-check-label form-check-sign-white" n:name="hourly">{_}Hodinová sazba{/_}</label>
@@ -241,9 +237,15 @@
 {block scripts}
     <script src="https://www.google.com/recaptcha/api.js?render={$recaptchaSitekey}"></script>
     <script src="https://cdn.tiny.cloud/1/wwpy3fwut7ipgqyrm3xe3fuvs1g0unpd39r3gmjjbcv1ckz2/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
+    <script src="{$basePath}/js/nouislider/distribute/nouislider.min.js"></script>
     <script src="{$basePath}/js/cs.js"></script>
 
     <script>
+        var c = document.getElementById("input-slider-range"),
+            d = document.getElementById("input-slider-range-value-low"),
+            e = document.getElementById("input-slider-range-value-high"),
+            f = [d, e];
+
         $(function () {
             tinymce.init({
                 selector: '.editor',
@@ -255,6 +257,93 @@
                 language: 'cs',
                 content_css : 'writer'
             });
+
+            if ($("#input-slider-range")[0]) {
+                noUiSlider.create(c, {
+                    start: [30000, 45000],
+                    connect: true,
+                    margin: 5000,
+                    limit: 40000,
+                    step: 1000,
+                    tooltips: true,
+                    behaviour: 'drag',
+                    format: {
+                        to: function (value) {
+                            let label = new Intl.NumberFormat('cs-CZ', { style: 'currency', currency: 'CZK', maximumSignificantDigits: 5 }).format(value);
+
+                            if (value === 100000) {
+                                label += ' a více';
+                            }
+
+                            return label;
+                        },
+                        from: function (value) {
+                            return Number(value);
+                        }
+                    },
+                    range: {
+                        min: 10000,
+                        max: 100000
+                    }
+                }), c.noUiSlider.on("set", function(values, handle, unencoded) {
+                    $('input[name="salary_from"]').val(unencoded[0]);
+                    $('input[name="salary_to"]').val(unencoded[1]);
+                })
+            }
+        });
+
+        $('#frm-create-hourly').on('change', function () {
+            if ($(this).prop('checked')) {
+                c.noUiSlider.updateOptions({
+                    start: [140, 200],
+                    range: {
+                        min: 80,
+                        max: 1000
+                    },
+                    step: 10,
+                    margin: 40,
+                    limit: 300,
+                    format: {
+                        to: function (value) {
+                            let label = new Intl.NumberFormat('cs-CZ', { style: 'currency', currency: 'CZK', maximumSignificantDigits: 5 }).format(value);
+
+                            if (value === 1000) {
+                                label += ' a více';
+                            }
+
+                            return label;
+                        },
+                        from: function (value) {
+                            return Number(value);
+                        }
+                    },
+                });
+            } else {
+                c.noUiSlider.updateOptions({
+                    start: [30000, 45000],
+                    range: {
+                        min: 10000,
+                        max: 100000
+                    },
+                    step: 1000,
+                    margin: 5000,
+                    limit: 40000,
+                    format: {
+                        to: function (value) {
+                            let label = new Intl.NumberFormat('cs-CZ', { style: 'currency', currency: 'CZK', maximumSignificantDigits: 5 }).format(value);
+
+                            if (value === 100000) {
+                                label += ' a více';
+                            }
+
+                            return label;
+                        },
+                        from: function (value) {
+                            return Number(value);
+                        }
+                    },
+                });
+            }
         });
 
         $('#previewModal').on('show.bs.modal', function (event) {

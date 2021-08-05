@@ -331,13 +331,11 @@ final class SignPresenter extends BasePresenter
             ->setRequired('Musíte uvést místo výkonu práce.')
             ->addRule(Form::MAX_LENGTH, 'Maximální délka místa výkonu práce je %d znaků.', 160);
 
-        $form->addText('salary_from', 'Odměna od (Kč)')
-            ->setHtmlAttribute('placeholder', '30000')
+        $form->addHidden('salary_from', '30000')
             ->setRequired(false)
             ->addRule(Form::INTEGER, 'Mzdové rozpětí musí být celé číslo.');
 
-        $form->addText('salary_to', 'Odměna do (Kč)')
-            ->setHtmlAttribute('placeholder', '60000')
+        $form->addHidden('salary_to', '45000')
             ->setRequired(false)
             ->addRule(Form::INTEGER, 'Mzdové rozpětí musí být celé číslo.');
 
