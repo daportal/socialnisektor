@@ -167,9 +167,10 @@ final class Listings
     public function getPremium() : array
     {
         return $this->database->query("
-            SELECT listings.*, users.company FROM listings JOIN users ON listings.user_id = users.id 
+            SELECT listings.*, users.company, listings_stats.views + listings_stats.clicks views FROM listings JOIN users ON listings.user_id = users.id 
+            JOIN listings_stats ON listings.id = listings_stats.listing_id
             WHERE users.verified = 1 AND listings.promoted > ?
-            ORDER BY RAND() DESC LIMIT ?
+            ORDER BY RAND() DESC, listings_stats.date DESC LIMIT ?
         ", new DateTime(), 4)->fetchAll();
     }
 
@@ -188,7 +189,7 @@ final class Listings
         if ($region !== 'cr') {
             return $this->database->query("
                 SELECT listings.*, users.company FROM listings JOIN users ON listings.user_id = users.id 
-                WHERE users.verified = 1 AND place = ? 
+                WHERE users.verified = 1 AND place = ?
                 ORDER BY listings.promoted DESC, ? LIMIT ? OFFSET ?
             ", $this->reverseSearch($region), new SqlLiteral($order), $limit, $offset)->fetchAll();
         } else {

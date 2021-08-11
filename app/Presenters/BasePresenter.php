@@ -48,7 +48,7 @@ abstract class BasePresenter extends Presenter
         parent::beforeRender();
 
         $this->template->setTranslator($this->translator);
-        $this->template->version = '2.7';
+        $this->template->version = '2.8';
         $this->template->websiteName = $this->settings['websiteName'];
         $this->template->websiteEmail = $this->settings['websiteEmail'];
         $this->template->recaptchaSitekey = $this->settings['recaptchaSiteKey'];

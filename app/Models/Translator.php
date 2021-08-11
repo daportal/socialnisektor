@@ -47,10 +47,10 @@ final class Translator implements \Nette\Localization\Translator
             $this->cache->remove('translations');
             $this->translations[sha1($message)] = $message;
 
-            return $message;
+            return sprintf($message, ...$parameters);
         }
 
-        return $this->translations[sha1($message)];
+        return sprintf($this->translations[sha1($message)], ...$parameters);
     }
 
     public function getTranslations() : array
