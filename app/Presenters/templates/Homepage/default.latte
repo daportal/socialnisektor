@@ -156,19 +156,16 @@
                         <div class="card shadow-soft bg-white border-light animate-up-3 text-gray mb-3">
                             <div class="card-body px-2 py-3 p-md-3">
                                 <div class="row align-items-center">
-                                    <div class="col-sm-9 text-center text-md-left">
-                                        <h6>{$item->title}<small class="d-none d-md-block">{$item->jobtitle}</small></h6>
+                                    <div class="col-sm-8 text-center text-md-left">
+                                        <h6 class="m-0">{$item->title}<small class="d-none d-md-block">{$item->jobtitle}</small></h6>
 
-                                        <p class="mb-0 font-small">
+                                        {*}<p class="mb-0 font-small">
                                             {$item->desc}
-                                        </p>
+                                        </p>{*}
                                     </div>
-                                    <div class="col-sm-3 text-center position-static">
+                                    <div class="col-sm-2 text-center position-static">
                                         <div class="pt-3 py-md-0">
-                                            <p class="mb-2 font-small">
-                                                <strong><i class="fa fa-map-marker mr-1"></i></strong> {$item->place}
-                                            </p>
-                                            <p class="mb-2 font-small">
+                                            <p class="mb-0 font-small">
                                                 <strong><i class="fa fa-money-bill mr-1"></i></strong>
                                                 {if $item->salary_from === 0 && $item->salary_to === 0}
                                                     neuvedeno
@@ -180,9 +177,14 @@
                                                     {$item->salary_from|number:0,',',' '} - {$item->salary_to|number:0,',',' '} Kč {if $item->hourly}/ hod.{/if}
                                                 {/if}
                                             </p>
-
-                                            <a n:href="Homepage:detail $item->title, $item->id" class="text-danger text-nowrap stretched-link"><i class="fal fa-search mr-2"></i> {_'Podrobnosti'}</a>
                                         </div>
+                                    </div>
+                                    <div class="col-sm-2 text-center position-static">
+                                        <p class="mb-2 font-small">
+                                            <strong><i class="fa fa-map-marker mr-1"></i></strong> {$item->place}
+                                        </p>
+
+                                        <a n:href="Homepage:detail $item->title, $item->id" class="text-danger text-nowrap stretched-link"><i class="fal fa-search mr-2"></i> {_'Podrobnosti'}</a>
                                     </div>
                                 </div>
                             </div>
