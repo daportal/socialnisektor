@@ -9,14 +9,20 @@ use Nette\Configurator;
 
 class Bootstrap
 {
-	public static function boot(): Configurator
-	{
-        //$_SERVER['HTTPS'] = 'on';
-        //$_SERVER['SERVER_PORT'] = '443';
+    const ALLOWED_IPS = ['90.178.21.210'];
 
+    public static function boot(): Configurator
+	{
 		$configurator = new Configurator;
 
-		//$configurator->setDebugMode('90.178.21.210'); // enable for your remote IP
+        $ip = $_SERVER['HTTP_X_REAL_IP'] ?? ($_SERVER['REMOTE_ADDR'] ?? '');
+
+        if(isset($_COOKIE['nette-debug']) && is_string($_COOKIE['nette-debug']) && in_array($ip, self::ALLOWED_IPS)){
+            $configurator->setDebugMode(true);
+        } else {
+            $configurator->setDebugMode(false);
+        }
+
 		$configurator->enableTracy(__DIR__ . '/../log');
 
 		$configurator->setTimeZone('Europe/Prague');
