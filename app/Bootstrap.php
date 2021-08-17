@@ -16,7 +16,7 @@ class Bootstrap
 
 		$configurator = new Configurator;
 
-		$configurator->setDebugMode('90.178.21.210'); // enable for your remote IP
+		//$configurator->setDebugMode('90.178.21.210'); // enable for your remote IP
 		$configurator->enableTracy(__DIR__ . '/../log');
 
 		$configurator->setTimeZone('Europe/Prague');
