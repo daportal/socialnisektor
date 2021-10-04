@@ -23,7 +23,7 @@ echo "    lazy: false" >> /app/app/config/local.neon
 #sed -i "s/index.*/index     index.php;\n try_files \$uri \$uri\/ \/index.php?\$args;/" /etc/nginx/hosts.d/default.conf
 
 if [ $cron -eq 1 ]; then
-  echo "*/5 * * * * root /usr/local/bin/php /app/bin/cron.php >> /var/log/cron.log 2>&1" >> /etc/crontab
+  echo "*/30 * * * * root /usr/local/bin/php /app/bin/cron.php >> /var/log/cron.log 2>&1" >> /etc/crontab
 fi
 
 chown -R application:application /app
