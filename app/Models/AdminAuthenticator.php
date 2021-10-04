@@ -2,10 +2,8 @@
 
 namespace App\Models;
 
-use Nette\Database\Context;
+use Nette\Database\Explorer;
 use Nette\Security\AuthenticationException;
-use Nette\Security\IAuthenticator;
-use Nette\Security\Identity;
 use Nette\Security\IIdentity;
 use Nette\Security\Passwords;
 use Nette\Security\SimpleIdentity;
@@ -13,37 +11,32 @@ use Nette\SmartObject;
 use Sonata\GoogleAuthenticator\GoogleAuthenticator;
 use Sonata\GoogleAuthenticator\GoogleQrUrl;
 
-final class AdminAuthenticator implements IAuthenticator
+final class AdminAuthenticator implements \Nette\Security\Authenticator
 {
 
     use SmartObject;
 
-    /** @var Context */
-    private $database;
-
     /** @var Passwords */
-    private $passwords;
+    private Passwords $passwords;
 
     /** @var GoogleAuthenticator */
-    private $tfa;
+    private GoogleAuthenticator $tfa;
 
-    public function __construct(Context $database)
+    public function __construct(private Explorer $database)
     {
-        $this->database = $database;
         $this->passwords = new Passwords();
         $this->tfa = new GoogleAuthenticator();
     }
 
     /**
-     * @param array $credentials
+     * @param string $user
+     * @param string $password
      * @return IIdentity
      * @throws AuthenticationException
      */
-    public function authenticate(array $credentials): IIdentity
+    public function authenticate(string $user, string $password): IIdentity
     {
-        list($username, $password) = $credentials;
-
-        $row = $this->database->table('admin_users')->where('username', strtolower($username))->fetch();
+        $row = $this->database->table('admin_users')->where('username', strtolower($user))->fetch();
 
         if (!$row) {
             throw new AuthenticationException('Nesprávné údaje.');
@@ -59,7 +52,7 @@ final class AdminAuthenticator implements IAuthenticator
 
         $identity = $row->toArray();
         unset($identity['password']);
-        return new Identity($row->id, 0, $identity);
+        return new SimpleIdentity($row->id, 0, $identity);
     }
 
     public function getIdentity(int $id) : SimpleIdentity

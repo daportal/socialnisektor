@@ -12,7 +12,7 @@ final class WebhooksPresenter extends BasePresenter
 {
 
     /** @var ThePay @inject */
-    public $thePay;
+    public ThePay $thePay;
 
     public function actionPayment()
     {

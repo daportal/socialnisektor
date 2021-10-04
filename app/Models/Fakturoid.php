@@ -6,38 +6,25 @@ use GuzzleHttp\Client;
 use Nette\Database\Explorer;
 use Nette\SmartObject;
 use Nette\Utils\Json;
-use stringEncode\Exception;
+use Tracy\Debugger;
+use Tracy\ILogger;
 
 final class Fakturoid
 {
 
     use SmartObject;
 
-    /** @var string */
-    private $key;
-
-    /** @var string */
-    private $slug;
-
     /** @var Client */
-    private $client;
+    private Client $client;
 
-    /** @var Explorer */
-    private $database;
-
-    public function __construct(Explorer $database, string $key, string $slug)
+    public function __construct(private Explorer $database, private string $key, private string $slug)
     {
-        $this->database = $database;
-
-        $this->key = $key;
-        $this->slug = $slug;
-
         $this->client = new Client([
             'base_uri' => 'https://app.fakturoid.cz/api/v2/'
         ]);
     }
 
-    public function createContact(int $user_id) : int
+    public function createContact(int $user_id) : ?int
     {
         $user = $this->database->table('users')->get($user_id);
 
@@ -86,8 +73,8 @@ final class Fakturoid
                 return $record_id;
             }
 
-            dump($ex);
-            dump($ex->getMessage());
+            Debugger::log($ex->getMessage(), ILogger::ERROR);
+            return null;
         }
     }
 
@@ -108,11 +95,12 @@ final class Fakturoid
 
             return $json[0]->id;
         } catch (\Exception $ex) {
+            Debugger::log($ex->getMessage(), ILogger::ERROR);
             return null;
         }
     }
 
-    public function createInvoice(int $user_id, int $listing_id) : int
+    public function createInvoice(int $user_id, int $listing_id) : ?int
     {
         $contact_id = $this->findContact($user_id);
 
@@ -161,7 +149,8 @@ final class Fakturoid
 
             return $json->id;
         } catch (\Exception $ex) {
-            dump($ex);
+            Debugger::log($ex->getMessage(), ILogger::ERROR);
+            return null;
         }
     }
 }

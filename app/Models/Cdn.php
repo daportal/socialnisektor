@@ -16,22 +16,22 @@ final class Cdn
     use SmartObject;
 
     /** @var string */
-    private $bucket;
+    private string $bucket;
 
     /** @var string */
-    private $endpoint;
+    private string $endpoint;
 
     /** @var string */
-    private $key;
+    private string $key;
 
     /** @var string */
-    private $secret;
+    private string $secret;
 
     /** @var string */
-    private $region;
+    private string $region;
 
     /** @var string */
-    private $cdn_bucket;
+    private string $cdn_bucket;
 
     public function __construct()
     {

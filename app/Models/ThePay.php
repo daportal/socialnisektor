@@ -2,54 +2,50 @@
 
 namespace App\Models;
 
-use Nette\Database\Context;
+use Nette\Database\Explorer;
 use Nette\Database\Table\ActiveRow;
 use Nette\Database\Table\Selection;
 use Nette\Database\UniqueConstraintViolationException;
 use Nette\SmartObject;
 use Nette\Utils\DateTime;
 use Nette\Utils\Random;
+use TpInvalidParameterException;
+use TpInvalidSignatureException;
+use TpMerchantConfig;
+use TpMissingParameterException;
+use TpPayment;
 
 final class ThePay
 {
     use SmartObject;
 
-    /** @var Settings */
-    private $settings;
-
-    /** @var \TpMerchantConfig */
-    private $config;
-
-    /** @var Context */
-    private $database;
+    /** @var TpMerchantConfig */
+    private TpMerchantConfig $config;
 
     const PLAN_1 = 3900;
     const PLAN_2 = 8900;
     const PLAN_1_SALE = 2730;
     const PLAN_2_SALE = 5340;
 
-    public function __construct(Settings $settings, Context $database)
+    public function __construct(private Settings $settings, private Explorer $database)
     {
-        $this->config = new \TpMerchantConfig();
+        $this->config = new TpMerchantConfig();
         $this->config->merchantId = $settings['thePayMerchantId'];
         $this->config->accountId = $settings['thePayAccountId'];
         $this->config->password = $settings['thePayPassword'];
         $this->config->gateUrl = $settings['thePayGateUrl'];
-
-        $this->settings = $settings;
-        $this->database = $database;
     }
 
     /**
      * @param int $user_id
      * @param string $email
      * @param float $price
-     * @return \TpPayment
-     * @throws \TpInvalidParameterException
+     * @return TpPayment
+     * @throws TpInvalidParameterException
      */
-    public function createPayment(int $user_id, string $email, float $price) : \TpPayment
+    public function createPayment(int $user_id, string $email, float $price) : TpPayment
     {
-        $payment = new \TpPayment($this->config);
+        $payment = new TpPayment($this->config);
 
         $payment->setValue($price);
         $payment->setCustomerEmail($email);
@@ -65,8 +61,8 @@ final class ThePay
      * @param array $payload
      * @return bool
      * @throws PaymentResultException
-     * @throws \TpInvalidSignatureException
-     * @throws \TpMissingParameterException
+     * @throws TpInvalidSignatureException
+     * @throws TpMissingParameterException
      */
     public function process(array $payload) : bool
     {
@@ -146,10 +142,10 @@ final class ThePay
     }
 
     /**
-     * @param \TpPayment $payment
+     * @param TpPayment $payment
      * @return string
      */
-    public function render(\TpPayment $payment) : string
+    public function render(TpPayment $payment) : string
     {
         $helper = new \TpDivMerchantHelper($payment);
         $helper->disableButtonCss();

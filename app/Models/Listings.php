@@ -2,36 +2,23 @@
 
 namespace App\Models;
 
-use Nette\Database\Context;
+use Nette\Database\Explorer;
 use Nette\Database\SqlLiteral;
 use Nette\Database\Table\ActiveRow;
 use Nette\InvalidArgumentException;
+use Nette\Security\AuthenticationException;
 use Nette\Security\User;
 use Nette\SmartObject;
 use Nette\Utils\ArrayHash;
 use Nette\Utils\DateTime;
-use Nette\Utils\Html;
 use Nette\Utils\Random;
+use Nette\Utils\Strings;
+use stringEncode\Exception;
+use Tracy\Debugger;
 
 final class Listings
 {
-
     use SmartObject;
-
-    /** @var Context */
-    private $database;
-
-    /** @var Authenticator */
-    private $authenticator;
-
-    /** @var User */
-    private $user;
-
-    /** @var Mailer */
-    private $mailer;
-
-    /** @var Settings */
-    private $settings;
 
     const REGIONS = [1 => "Hlavní město Praha", "Karlovarský kraj", "Ústecký kraj", "Liberecký kraj", "Plzeňský kraj", "Středočeský kraj", "Jihočeský kraj", "Královehradecký kraj", "Pardubický kraj", "kraj Vysočina", "Moravskoslezský kraj", "Olomoucký kraj", "Jihomoravský kraj", "Zlínský kraj"];
 
@@ -39,20 +26,21 @@ final class Listings
 
     const JURISTIC_REGIONS = ['Praha' => 1, 'Karlovy Vary' => 2, 'Ústí nad Labem' => 3, 'Liberec' => 4, 'Plzeň' => 5, 'Středočeský' => 6, 'České Budějovice' => 7, 'Hradec Králové' => 8, 'Pardubice' => 9, 'Jihlava' => 10, 'Ostrava' => 11, 'Olomouc' => 12, 'Brno' => 13, 'Zlín' => 14];
 
-    public function __construct(Context $database, Authenticator $authenticator, User $user, Mailer $mailer, Settings $settings)
-    {
-        $this->database = $database;
-        $this->authenticator = $authenticator;
-        $this->user = $user;
-        $this->mailer = $mailer;
-        $this->settings = $settings;
+    public function __construct(
+        private Explorer $database,
+        private Authenticator $authenticator,
+        private User $user,
+        private Mailer $mailer,
+        private Settings $settings
+    ) {
+
     }
 
     /**
      * @param ArrayHash $values
      * @return int
      * @throws MissingPasswordException
-     * @throws \Nette\Security\AuthenticationException
+     * @throws AuthenticationException
      */
     public function create(ArrayHash $values): int
     {
@@ -69,8 +57,8 @@ final class Listings
             'jobtitle' => $values->jobtitle,
             'desc' => $values->desc,
             'place' => $values->place,
-            'salary_from' => $values->salary_from,
-            'salary_to' => $values->salary_to,
+            'salary_from' => $values->no_salary ? 0 : $values->salary_from,
+            'salary_to' => $values->no_salary ? 0 : $values->salary_to,
             'hourly' => $values->hourly,
             'content' => $this->normalizeHtml($values->content)
         ])->getPrimary();
@@ -89,6 +77,44 @@ final class Listings
         }
 
         return $id;
+    }
+
+    public function createFromScrape(array $values) : ?ActiveRow
+    {
+        $user = $this->database->table('users')->where(['email' => $values['email']])->fetch();
+
+        if (!$user) {
+            $user = $this->database->table('users')->insert([
+                'email' => $values['email'],
+                'scraped' => new DateTime(),
+                'registered' => new DateTime(),
+                'company' => $values['company'],
+                'phone' => $values['phone'],
+                'verified' => 1
+            ]);
+
+            $token = Random::generate(32);
+
+            while ($this->database->table('listings')->where('token', $token)->fetch()) {
+                $token = Random::generate(32);
+            }
+
+            $listing = $this->database->table('listings')->insert([
+                'scraped' => new DateTime(),
+                'inserted' => new DateTime(),
+                'title' => $values['title'],
+                'jobtitle' => $values['jobtitle'],
+                'desc' => Strings::truncate(strip_tags($values['content']), 120),
+                'place' => $values['place'],
+                'content' => $values['content'],
+                'user_id' => $user->id,
+                'token' => $token
+            ]);
+
+            return $listing;
+        }
+
+        return null;
     }
 
     public function promote(int $id) : void
@@ -117,11 +143,27 @@ final class Listings
             'jobtitle' => $values->jobtitle,
             'desc' => $values->desc,
             'place' => $values->place,
-            'salary_from' => $values->salary_from,
-            'salary_to' => $values->salary_to,
+            'salary_from' => $values->no_salary ? 0 : $values->salary_from,
+            'salary_to' => $values->no_salary ? 0 : $values->salary_to,
             'hourly' => $values->hourly,
             'content' => $this->normalizeHtml($values->content)
         ]);
+    }
+
+    public function checkJuristicId(string $id) : bool
+    {
+        $exist = $this->database->table('juristic_log')->where(['juristic_id' => $id])->fetch();
+
+        if (!$exist) {
+            $this->database->table('juristic_log')->insert([
+                'juristic_id' => $id,
+                'date_time' => new DateTime()
+            ]);
+
+            return true;
+        }
+
+        return false;
     }
 
     private function normalizeHtml(string $input) : string
@@ -167,17 +209,16 @@ final class Listings
     public function getPremium() : array
     {
         return $this->database->query("
-            SELECT listings.*, users.company, listings_stats.views + listings_stats.clicks views FROM listings JOIN users ON listings.user_id = users.id 
-            JOIN listings_stats ON listings.id = listings_stats.listing_id
+            SELECT DISTINCT listings.*, users.company, users.image FROM listings JOIN users ON listings.user_id = users.id 
             WHERE users.verified = 1 AND listings.promoted > ?
-            ORDER BY RAND() DESC, listings_stats.date DESC LIMIT ?
+            ORDER BY RAND() DESC LIMIT ?
         ", new DateTime(), 4)->fetchAll();
     }
 
     /**
      * @param int $limit
      * @param int $offset
-     * @param int $region
+     * @param string $region
      * @param string $order
      * @return array
      */
@@ -188,15 +229,15 @@ final class Listings
 
         if ($region !== 'cr') {
             return $this->database->query("
-                SELECT listings.*, users.company FROM listings JOIN users ON listings.user_id = users.id 
+                SELECT listings.*, users.company, users.image FROM listings JOIN users ON listings.user_id = users.id 
                 WHERE users.verified = 1 AND place = ?
-                ORDER BY listings.promoted DESC, ? LIMIT ? OFFSET ?
+                ORDER BY listings.promoted DESC, listings.scraped ASC, ? LIMIT ? OFFSET ?
             ", $this->reverseSearch($region), new SqlLiteral($order), $limit, $offset)->fetchAll();
         } else {
             return $this->database->query("
-                SELECT listings.*, users.company FROM listings JOIN users ON listings.user_id = users.id 
+                SELECT listings.*, users.company, users.image FROM listings JOIN users ON listings.user_id = users.id 
                 WHERE users.verified = 1
-                ORDER BY listings.promoted DESC, ? LIMIT ? OFFSET ?
+                ORDER BY listings.promoted DESC, listings.scraped ASC, ? LIMIT ? OFFSET ?
             ", new SqlLiteral($order), $limit, $offset)->fetchAll();
         }
     }
@@ -215,9 +256,6 @@ final class Listings
         ")->fetchAll();
     }
 
-    /**
-     * @return array
-     */
     public function getTop() : array
     {
         return $this->database->query("
@@ -227,9 +265,6 @@ final class Listings
         ", new DateTime())->fetchAll();
     }
 
-    /**
-     * @return int
-     */
     public function getTotalCount(?string $region) : int
     {
         $date = new DateTime();
@@ -246,11 +281,10 @@ final class Listings
         }
     }
 
-    /**
-     * @return array
-     */
     public function getUserListings(?int $user_id = null) : array
     {
+        $all = $this->getList(100000, 0, 'cr', 'inserted DESC');
+
         if ($user_id === null) {
             $listings = $this->database->table('listings')->where('user_id', $this->user->getId())->order('inserted DESC');
         } else {
@@ -284,6 +318,14 @@ final class Listings
 
             $result[$item->id] = ArrayHash::from($result[$item->id]);
             $result[$item->id]['invoice'] = $item->related('invoices')->where('payment_id', 0)->order('created DESC')->fetch();
+
+            $result[$item->id]['position'] = 0;
+
+            foreach ($all as $position => $listing) {
+                if ($listing->id === $item->id) {
+                    $result[$item->id]['position'] = $position + 1;
+                }
+            }
         }
 
         return $result;
@@ -304,10 +346,6 @@ final class Listings
         return round($base * $coef);
     }
 
-    /**
-     * @param int $id
-     * @return ActiveRow
-     */
     public function get(int $id) : ActiveRow
     {
         $item = $this->database->table('listings')->get($id);
@@ -319,6 +357,11 @@ final class Listings
         $this->addClick($id);
 
         return $item;
+    }
+
+    public function getByToken(string $token) : ?ActiveRow
+    {
+        return $this->database->table('listings')->where('token', $token)->fetch();
     }
 
     /**

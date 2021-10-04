@@ -20,28 +20,28 @@ abstract class BasePresenter extends Presenter
 {
 
     /** @var Authenticator @inject */
-    public $authenticator;
+    public Authenticator $authenticator;
 
     /** @var Listings @inject */
-    public $listings;
+    public Listings $listings;
 
     /** @var Recaptcha @inject */
-    public $recaptcha;
+    public Recaptcha $recaptcha;
 
     /** @var Settings @inject */
-    public $settings;
+    public Settings $settings;
 
     /** @var Mailer @inject */
-    public $mailer;
+    public Mailer $mailer;
 
     /** @var Cdn @inject */
-    public $cdn;
+    public Cdn $cdn;
 
     /** @var Translator @inject */
-    public $translator;
+    public Translator $translator;
 
     /** @var Fakturoid @inject */
-    public $fakturoid;
+    public Fakturoid $fakturoid;
 
     public function beforeRender()
     {
@@ -63,25 +63,25 @@ abstract class BasePresenter extends Presenter
         }
     }
 
-    public function handleSaveToken()
+    public function handleSaveToken() : void
     {
         $this->authenticator->saveNotificationsToken($this->getRequest()->getPost('token'), null);
         $this->sendJson([]);
     }
 
-    public function handleDeleteToken()
+    public function handleDeleteToken() : void
     {
         $this->authenticator->deleteNotificationsToken($this->getRequest()->getPost('token'));
         $this->sendJson([]);
     }
 
-    public function handleCheckToken()
+    public function handleCheckToken() : void
     {
         $result = $this->authenticator->checkNotificationsToken($this->getRequest()->getPost('token'));
         $this->sendJson(['status' => $result]);
     }
 
-    public function handleResendVerify()
+    public function handleResendVerify() : void
     {
         $token = $this->authenticator->createVerification($this->getUser()->getId());
 

@@ -28,28 +28,7 @@
             {/if}
 
             {foreach $listings as $item}
-                <div class="card shadow-soft bg-white border-light animate-up-3 text-gray mb-3">
-                    <div class="card-body px-2 py-3 p-md-3">
-                        <div class="row align-items-center">
-                            <div class="col-sm-9 text-center text-md-left">
-                                <h5>{$item->title}<small class="d-none d-md-block">{$item->jobtitle}</small></h5>
-
-                                <p class="mb-0 font-small">
-                                    {$item->desc}
-                                </p>
-                            </div>
-                            <div class="col-sm-3 text-center position-static">
-                                <div class="pt-3 py-md-3">
-                                    <p class="mb-2 font-small">
-                                        <strong><i class="fa fa-map-marker mr-1"></i>{_'Místo'}:</strong><br>{$item->place}
-                                    </p>
-
-                                    <a n:href="Homepage:detail $item->title, $item->id" class="btn btn-secondary text-nowrap stretched-link"><i class="fal fa-search mr-2"></i> {_'Odměna a podrobnosti'}</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                {include ../parts/listing.latte, item => $item}
             {/foreach}
 
             <div class="card shadow-softt bg-gradient-primary border-indigo text-white mb-3">

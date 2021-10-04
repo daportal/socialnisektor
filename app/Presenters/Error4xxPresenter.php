@@ -27,5 +27,7 @@ final class Error4xxPresenter extends Nette\Application\UI\Presenter
 
         $this->template->setTranslator($this->translator);
 		$this->template->setFile(is_file($file) ? $file : __DIR__ . '/templates/Error/4xx.latte');
+        $this->template->active = '';
+        $this->template->websiteName = '';
 	}
 }

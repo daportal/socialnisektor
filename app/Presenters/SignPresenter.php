@@ -7,6 +7,7 @@ use App\Models\Mailchimp;
 use App\Models\Mailer;
 use App\Models\MissingPasswordException;
 use App\Models\PaymentResultException;
+use App\Models\Scrapers\Juristic;
 use App\Models\ThePay;
 use Nette\Application\UI\Form;
 use Nette\Database\UniqueConstraintViolationException;
@@ -16,25 +17,58 @@ use Nette\Security\AuthenticationException;
 use Nette\Utils\ArrayHash;
 use Nette\Utils\DateTime;
 use Nette\Utils\Image;
-use Nette\Utils\Strings;
 use Nette\Utils\Validators;
 use PHPHtmlParser\Dom;
+use Tracy\Debugger;
+use Tracy\ILogger;
 
 final class SignPresenter extends BasePresenter
 {
 
     /** @var ThePay @inject */
-    public $thePay;
+    public ThePay $thePay;
 
     /** @var Mailer @inject */
-    public $mailer;
+    public Mailer $mailer;
 
     /** @var Mailchimp @inject */
-    public $mailchimp;
+    public Mailchimp $mailchimp;
+
+    /** @var Juristic @inject */
+    public Juristic $juristic;
 
     public function actionCreate()
     {
 
+    }
+
+    public function renderDelete(string $id)
+    {
+        $listing = $this->listings->getByToken($id);
+
+        if (!$listing) {
+            $this->error('Inzerát nenalezen');
+        }
+
+        $listing->delete();
+    }
+
+    public function renderActivate(string $id)
+    {
+        $listing = $this->listings->getByToken($id);
+
+        if (!$listing) {
+            $this->error('Inzerát nenalezen');
+        }
+
+        $defaults = $listing->toArray();
+
+        unset($defaults['salary_from']);
+        unset($defaults['salary_to']);
+
+        $this['activate']->setDefaults($defaults);
+
+        $this->template->id = $id;
     }
 
     public function renderProfile()
@@ -248,6 +282,11 @@ final class SignPresenter extends BasePresenter
         ]);
     }
 
+    public function actionTest()
+    {
+        $this->juristic->scrape();
+    }
+
     public function handleImport()
     {
         $url = $this->getRequest()->getPost('url');
@@ -261,21 +300,15 @@ final class SignPresenter extends BasePresenter
                 ]);
             }
 
-            $dom = new Dom();
-            $dom->loadFromUrl($url);
+            try {
+                $data = $this->juristic->extract($url);
+            } catch (\Exception $ex) {
+                Debugger::log($ex->getMessage(), ILogger::ERROR);
 
-            $tds = $dom->find('td');
-
-            $data = [
-                'company' => $tds[3]->text,
-                'jobtitle' => $tds[1]->text,
-                'place' => isset(Listings::JURISTIC_REGIONS[$tds[13]->text]) ? Listings::REGIONS[Listings::JURISTIC_REGIONS[$tds[13]->text]] : 'Hlavní město Praha',
-                'email' => $tds[25]->text,
-                'contact' => $tds[23]->text,
-                'phone' => $tds[27]->text,
-                'title' => $dom->find('h1')[0]->text,
-                'content' => $tds[7]->innerHtml
-            ];
+                $this->sendJson([
+                    'result' => 'Neočekávaná chyba při načítání inzerátu.'
+                ]);
+            }
 
             $this->sendJson([
                 'result' => 'ok',
@@ -286,6 +319,87 @@ final class SignPresenter extends BasePresenter
                 'result' => 'Zadaná hodnota není platná url adresa!'
             ]);
         }
+    }
+
+    protected function createComponentActivate() : Form
+    {
+        $form = new Form();
+
+        $form->addHidden('id');
+
+        $form->addText('title', 'Titulek inzerátu')
+            ->setHtmlAttribute('placeholder', 'Hledáme posilu do přátelského kolektivu renomované AK')
+            ->setRequired('Musíte zadat titulek inzerátu.')
+            ->addRule(Form::MAX_LENGTH, 'Maximální délka popisku je %d znaků.', 140);
+
+        $form->addText('company', 'Kdo hledá')
+            ->setHtmlAttribute('placeholder', 'Firma s.r.o.')
+            ->setRequired('Musíte zadat název společnosti/organizace.')
+            ->addRule(Form::MAX_LENGTH, 'Maximální délka popisku je %d znaků.', 250);
+
+        $form->addText('jobtitle', 'Název pozice')
+            ->setHtmlAttribute('placeholder', 'Advokátní koncipient')
+            ->setRequired('Musíte zadat název pozice.')
+            ->addRule(Form::MAX_LENGTH, 'Maximální délka názvu pozice je %d znaků.', 80);
+
+        $form->addTextArea('desc', 'Úvodní popisek', 10, 5)
+            ->setRequired('Musíte zadat popisek.')
+            ->addRule(Form::MAX_LENGTH, 'Maximální délka úvodního popisku je %d znaků.', 350);
+
+        $form->addSelect('place', 'Místo výkonu práce')
+            ->setItems(Listings::REGIONS, false)
+            ->setHtmlAttribute('placeholder', 'Praha')
+            ->setRequired('Musíte uvést místo výkonu práce.')
+            ->addRule(Form::MAX_LENGTH, 'Maximální délka místa výkonu práce je %d znaků.', 160);
+
+        $form->addTextArea('content', 'Text inzerátu', 10, 10);
+
+        $form->addHidden('salary_from', 30000)
+            ->setRequired(false)
+            ->addRule(Form::INTEGER, 'Mzdové rozpětí musí být celé číslo.');
+
+        $form->addHidden('salary_to', 45000)
+            ->setRequired(false)
+            ->addRule(Form::INTEGER, 'Mzdové rozpětí musí být celé číslo.');
+
+        $form->addCheckbox('no_salary', 'Nechci uvádět mzdové rozpětí.');
+
+        $form->addCheckbox('hourly', 'Hodinová sazba');
+
+        $form->addCheckbox('terms')
+            ->setRequired('Musíte souhlasit s podmínkami služby.')
+            ->addRule(Form::EQUAL, 'Bez udělení souhlasu s podmínkami používání a ochrany osobních údajů není možné formulář odeslat.', true);
+
+        $form->addSubmit('submit');
+
+        $form->onSuccess[] = [$this, 'activateSubmitted'];
+        return $form;
+    }
+
+    public function activateSubmitted(Form $form, $values) : void
+    {
+        $listing = $this->listings->getByToken($values->id);
+
+        if (!$listing) {
+            $this->error('Inzerát nenalezen');
+        }
+
+        $listing->update([
+            'title' => $values->title,
+            'jobtitle' => $values->jobtitle,
+            'desc' => $values->desc,
+            'place' => $values->place,
+            'content' => $values->content,
+            'salary_from' => $values->no_salary === 1 ? 0 : $values->salary_from,
+            'salary_to' => $values->no_salary === 1 ? 0 : $values->salary_to,
+            'hourly' => $values->hourly,
+            'scraped' => null
+        ]);
+
+        $identity = $this->authenticator->updateUser($listing->user_id, ArrayHash::from(['company' => $values->company]));
+
+        $this->getUser()->login($identity);
+        $this->redirect('Sign:dashboard');
     }
 
     protected function createComponentCreate() : Form
@@ -338,6 +452,8 @@ final class SignPresenter extends BasePresenter
         $form->addHidden('salary_to', '45000')
             ->setRequired(false)
             ->addRule(Form::INTEGER, 'Mzdové rozpětí musí být celé číslo.');
+
+        $form->addCheckbox('no_salary', 'Nechci uvádět mzdové rozpětí.');
 
         $form->addTextArea('content', 'Text inzerátu', 10, 10);
 
@@ -515,6 +631,8 @@ final class SignPresenter extends BasePresenter
             $image->resize(400, 400, Image::FIT);
 
             $this->cdn->upload('logos/' . $this->getUser()->getId() . '.png', $image->toString(Image::PNG), 'image/png');
+
+            $this->authenticator->updateUser($this->getUser()->getId(), ArrayHash::from(['image' => 1]));
         }
 
         unset($values->image);

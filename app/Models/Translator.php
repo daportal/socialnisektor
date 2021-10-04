@@ -4,8 +4,7 @@ namespace App\Models;
 
 use Nette\Caching\Cache;
 use Nette\Caching\Storages\FileStorage;
-use Nette\Caching\Storages\SQLiteJournal;
-use Nette\Database\Context;
+use Nette\Database\Explorer;
 use Nette\SmartObject;
 use Nette\Utils\ArrayHash;
 
@@ -14,7 +13,7 @@ final class Translator implements \Nette\Localization\Translator
 
     use SmartObject;
 
-    /** @var Context */
+    /** @var Explorer */
     private $database;
 
     /** @var Cache */
@@ -23,7 +22,7 @@ final class Translator implements \Nette\Localization\Translator
     /** @var array */
     private $translations;
 
-    public function __construct(Context $database)
+    public function __construct(Explorer $database)
     {
         $this->database = $database;
 

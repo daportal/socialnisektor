@@ -14,7 +14,7 @@ final class Mailchimp
     use SmartObject;
 
     /** @var ApiClient */
-    private $client;
+    private ApiClient $client;
 
     public function __construct()
     {

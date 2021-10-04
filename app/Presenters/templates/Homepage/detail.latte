@@ -46,7 +46,15 @@
                             </h5>
 
                             {$listing->content|noescape}
-                            <p class="text-center"><a href="#" data-to="{$listing->user->email}" data-subject="{$listing->title}" class="reply-btn btn btn-outline-danger mt-2"><i class="fal fa-reply mr-2"></i> Odpovědět na inzerát</a></p>
+
+                            {if $listing->scraped}
+                                {if $listing->scraped < $expired}
+                                    <p class="text-center"><strong>{_'Tento inzerát je starší než 3 měsíce.'}</strong></p>
+                                {/if}
+                            {else}
+                                <p class="text-center"><a href="#" data-to="{$listing->user->email}" data-subject="{$listing->title}" class="reply-btn btn btn-outline-danger mt-2"><i class="fal fa-reply mr-2"></i> Odpovědět na inzerát</a></p>
+                            {/if}
+
                             <hr class="w-100">
                         </div>
 
@@ -69,11 +77,28 @@
                                 {/if}
                             </p>
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-md-6" n:snippet="contact">
                             <strong>{_'Kontaktní údaje'}:</strong>
-                            {if $listing->user->contact}<br><i class="fal fa-user fa-fw mr-1"></i> {$listing->user->contact}{/if}
-                            <br><i class="fal fa-envelope fa-fw mr-1"></i> <a href="#" data-to="{$listing->user->email}" data-subject="{$listing->title}" class="reply-btn">{$listing->user->email}</a>
-                            {if $listing->user->phone}<br><i class="fal fa-phone fa-fw mr-1"></i> <a href="tel:{$listing->user->phone}">{$listing->user->phone}</a>{/if}
+
+                            {if $listing->scraped && !isset($formSuccess)}
+                                {if $listing->scraped >= $expired}
+
+                                    {form newsletterForm}
+                                        <div class="form-group">
+                                            <label>{_'Pro zobrazení kontaktních údajů zadejte prosím Váš e-mail.'}</label>
+                                            {input email, class => 'form-control'}
+                                        </div>
+                                        <div class="form-group">
+                                            <button type="submit" n:name="save" class="btn btn-outline-danger">{_'Zobrazit'}</button>
+                                        </div>
+                                        <p class="mt-2 mb-0 font-small">{_}Zadáním e-mailu souhlasíte se <a class="font-weight-bold" href="{$basePath}/privacy-policy">zásadami zpracování osobních údajů</a>.{/_}</p>
+                                    {/form}
+                                {/if}
+                            {else}
+                                {if $listing->user->contact}<br><i class="fal fa-user fa-fw mr-1"></i> {$listing->user->contact}{/if}
+                                <br><i class="fal fa-envelope fa-fw mr-1"></i> <a href="#" data-to="{$listing->user->email}" data-subject="{$listing->title}" class="reply-btn">{$listing->user->email}</a>
+                                {if $listing->user->phone}<br><i class="fal fa-phone fa-fw mr-1"></i> <a href="tel:{$listing->user->phone}">{$listing->user->phone}</a>{/if}
+                            {/if}
                         </div>
 
                         {if $listing->promoted !== null && $listing->promoted > new Nette\Utils\DateTime()}
@@ -82,7 +107,7 @@
 
                                 <div class="row align-items-center">
                                     <div class="col-8 col-md-4">
-                                        <img loading="lazy" class="rounded img-fluid mb-3 mb-md-0" src="{if @file($presenter->cdn->getAsset('logos/' . $listing->user_id . '.png'))}{asset 'logos/' . $listing->user_id}{else}/img/brand/dark{/if}.png" alt="{$listing->user->company}">
+                                        <img loading="lazy" class="rounded img-fluid mb-3 mb-md-0" src="{if $listing->user->image}{asset 'logos/' . $listing->user_id}{else}/img/brand/dark{/if}.png" alt="{$listing->user->company}">
                                     </div>
                                     <div class="col-md-8">
                                         <h4>{$listing->user->company}</h4>

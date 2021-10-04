@@ -3,47 +3,40 @@
 namespace App\Models;
 
 use GuzzleHttp\Client;
-use Nette\Database\Context;
+use Nette\Database\Explorer;
 use Nette\Database\Table\ActiveRow;
 use Nette\Database\Table\Selection;
-use Nette\Database\UniqueConstraintViolationException;
 use Nette\Security\AuthenticationException;
-use Nette\Security\IAuthenticator;
-use Nette\Security\Identity;
 use Nette\Security\IIdentity;
 use Nette\Security\Passwords;
+use Nette\Security\SimpleIdentity;
 use Nette\SmartObject;
 use Nette\Utils\ArrayHash;
 use Nette\Utils\DateTime;
 use Nette\Utils\Random;
 
-final class Authenticator implements IAuthenticator
+final class Authenticator implements \Nette\Security\Authenticator
 {
 
     use SmartObject;
 
-    /** @var Context */
-    private $database;
-
     /** @var Passwords */
-    private $passwords;
+    private Passwords $passwords;
 
-    public function __construct(Context $database)
+    public function __construct(private Explorer $database)
     {
-        $this->database = $database;
         $this->passwords = new Passwords();
     }
 
     /**
-     * @param array $credentials
+     * @param string $user
+     * @param string $password
      * @return IIdentity
      * @throws AuthenticationException
      */
-    public function authenticate(array $credentials): IIdentity
+    public function authenticate(string $user, string $password): IIdentity
     {
-        list($email, $password) = $credentials;
-
-        $row = $this->database->table('users')->where('email', strtolower($email))->fetch();
+        $row = $this->database->table('users')->where('email', strtolower($user))->fetch();
 
         if (!$row) {
             throw new AuthenticationException('User does not exist.');
@@ -59,7 +52,7 @@ final class Authenticator implements IAuthenticator
 
         $identity = $row->toArray();
         unset($identity['password']);
-        return new Identity($row->id, 0, $identity);
+        return new SimpleIdentity($row->id, 0, $identity);
     }
 
     /**
@@ -67,8 +60,8 @@ final class Authenticator implements IAuthenticator
      * @param string $password
      * @param string $company
      * @param string|null $phone
+     * @param string|null $contact
      * @return int
-     * @throws UniqueConstraintViolationException
      */
     public function createUser(string $email, string $password, string $company, ?string $phone = null, ?string $contact = null): int
     {
@@ -150,9 +143,9 @@ final class Authenticator implements IAuthenticator
     /**
      * @param int $id
      * @param ArrayHash $values
-     * @return Identity
+     * @return SimpleIdentity
      */
-    public function updateUser(int $id, ArrayHash $values) : Identity
+    public function updateUser(int $id, ArrayHash $values) : SimpleIdentity
     {
         foreach ($values as $key => $value) {
             if ($value === '') {
@@ -166,7 +159,7 @@ final class Authenticator implements IAuthenticator
 
         $identity = $row->toArray();
         unset($identity['password']);
-        return new Identity($row->id, 0, $identity);
+        return new SimpleIdentity($row->id, 0, $identity);
     }
 
     public function checkPromo(string $code) : bool
@@ -190,7 +183,7 @@ final class Authenticator implements IAuthenticator
      */
     public function checkEmail(string $email) : bool
     {
-        return $this->database->table('users')->where('email', $email)->fetch() ? true : false;
+        return (bool)$this->database->table('users')->where('email', $email)->fetch();
     }
 
     /**
@@ -219,20 +212,24 @@ final class Authenticator implements IAuthenticator
 
         $result = $client->get('https://wwwinfo.mfcr.cz/cgi-bin/ares/darv_std.cgi?ico=' . $ic);
 
-        $body = new \SimpleXMLElement($result->getBody());
+        try {
+            $body = new \SimpleXMLElement($result->getBody());
 
-        $ns = $body->getDocNamespaces();
-        $data = $body->children($ns['are']);
+            $ns = $body->getDocNamespaces();
+            $data = $body->children($ns['are']);
 
-        if (intval($data->Odpoved->Pocet_zaznamu[0]) > 0) {
-            $address = $data->Odpoved->Zaznam->Identifikace->Adresa_ARES->children($ns['dtt']);
+            if (intval($data->Odpoved->Pocet_zaznamu[0]) > 0) {
+                $address = $data->Odpoved->Zaznam->Identifikace->Adresa_ARES->children($ns['dtt']);
 
-            return [
-                'company' => strval($data->Odpoved->Zaznam->Obchodni_firma[0]),
-                'street' => strval($address->Nazev_ulice) . ' ' . strval($address->Cislo_domovni),
-                'city' => strval($address->Nazev_obce),
-                'zip' => strval($address->PSC)
-            ];
+                return [
+                    'company' => strval($data->Odpoved->Zaznam->Obchodni_firma[0]),
+                    'street' => strval($address->Nazev_ulice) . ' ' . strval($address->Cislo_domovni),
+                    'city' => strval($address->Nazev_obce),
+                    'zip' => strval($address->PSC)
+                ];
+            }
+        } catch (\Exception $ex) {
+
         }
 
         return [];
@@ -244,7 +241,7 @@ final class Authenticator implements IAuthenticator
      */
     public function checkNotificationsToken(string $token) : bool
     {
-        return $this->database->table('notifications')->where('token', $token)->fetch() ? true : false;
+        return (bool)$this->database->table('notifications')->where('token', $token)->fetch();
     }
 
     /**

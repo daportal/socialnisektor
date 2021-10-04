@@ -4,7 +4,6 @@ namespace App\Presenters;
 
 use Nette\Utils\ArrayHash;
 use Nette\Utils\Strings;
-use Tracy\Debugger;
 
 final class DirectoryPresenter extends BasePresenter
 {
@@ -39,7 +38,7 @@ final class DirectoryPresenter extends BasePresenter
         }, $offices);
     }
 
-    public function handleGetLocations()
+    public function handleGetLocations() : void
     {
         $locations = array_map(function ($item) {
             if ($item->lat === null || $item->lng === null) {

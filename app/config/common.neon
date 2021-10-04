@@ -19,7 +19,7 @@ session:
 services:
 	authenticator: App\Models\Authenticator
 	listings: App\Models\Listings
-	recaptcha: App\Models\Recaptcha
+	recaptcha: App\Models\Recaptcha(%recaptcha.secretKey%)
 	mailchimp: App\Models\Mailchimp
 	cdn: App\Models\Cdn
 	thePay: App\Models\ThePay
@@ -27,6 +27,7 @@ services:
 	fakturoid: App\Models\Fakturoid(@Nette\Database\Explorer, %fakturoid.key%, %fakturoid.slug%)
 	mailer: App\Models\Mailer
 	translator: App\Models\Translator
+	juristic: App\Models\Scrapers\Juristic
 	router: App\Router\RouterFactory::createRouter
 	-
 	    factory: App\Models\AdminAuthenticator

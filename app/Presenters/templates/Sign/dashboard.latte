@@ -44,6 +44,10 @@
                 {/if}
 
                 <div class="card shadow-pixel {if $item['promoted'] !== null && $item['promoted'] >= new DateTime()}bg-white border-danger{elseif $expires <= new DateTime()}border-light bg-light{else}bg-white border-light{/if} mb-3">
+                    <div class="bg-gradient-{if $item['promoted'] !== null && $item['promoted'] >= new DateTime()}danger{else}warning{/if} text-white px-3 py-2 rounded-top d-flex align-items-center border-light border-bottom">
+                        <span class="mr-3">{_'Pozice inzerátu:'}</span>
+                        <span class="h3 m-0">{$item['position']}.</span>
+                    </div>
                     <div class="card-body">
                         <div class="row justify-content-between">
                             <div class="col-md-6">

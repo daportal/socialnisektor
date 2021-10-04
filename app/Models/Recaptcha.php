@@ -6,30 +6,26 @@ use GuzzleHttp\Client;
 use Nette\DI\Container;
 use Nette\SmartObject;
 use Nette\Utils\Json;
+use Nette\Utils\JsonException;
 
 final class Recaptcha
 {
     use SmartObject;
 
     /** @var Client */
-    private $client;
+    private Client $client;
 
-    /** @var string */
-    private $secret;
-
-    public function __construct(Container $container)
+    public function __construct(private string $secret)
     {
         $this->client = new Client([
             'base_uri' => 'https://www.google.com/recaptcha/api/'
         ]);
-
-        $this->secret = $container->getParameters()['recaptcha']['secretKey'];
     }
 
     /**
      * @param string $token
      * @return bool
-     * @throws \Nette\Utils\JsonException
+     * @throws JsonException
      */
     public function verify(string $token) : bool
     {

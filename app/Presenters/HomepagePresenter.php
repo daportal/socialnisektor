@@ -7,6 +7,7 @@ use App\Models\Mailchimp;
 use Nette\Application\UI\Form;
 use Nette\Http\IResponse;
 use Nette\Utils\ArrayHash;
+use Nette\Utils\DateTime;
 use Nette\Utils\Helpers;
 use Nette\Utils\Paginator;
 
@@ -14,10 +15,10 @@ final class HomepagePresenter extends BasePresenter
 {
 
     /** @var Paginator */
-    private $paginator;
+    private Paginator $paginator;
 
     /** @var Mailchimp @inject */
-    public $mailchimp;
+    public Mailchimp $mailchimp;
 
     public function actionDefault(string $order = '', string $region = 'cr')
     {
@@ -33,20 +34,12 @@ final class HomepagePresenter extends BasePresenter
 
     public function renderDefault(string $order = '', string $region = 'cr')
     {
-        switch ($order) {
-            case '':
-                $orderBy = 'inserted DESC';
-                break;
-            case 'insertedASC':
-                $orderBy = 'inserted ASC';
-                break;
-            case 'salaryDESC':
-                $orderBy = 'salary_to DESC';
-                break;
-            case 'salaryASC':
-                $orderBy = 'salary_to ASC';
-                break;
-        }
+        $orderBy = match ($order) {
+            '' => 'inserted DESC',
+            'insertedASC' => 'inserted ASC',
+            'salaryDESC' => 'salary_to DESC',
+            'salaryASC' => 'salary_to ASC',
+        };
 
         $this->getSession('listings')->queue = $this->listings->getList(80, 0, $region, $orderBy);
         $this->template->listings = $listings = $this->listings->getList($this->paginator->getLength(), $this->paginator->getOffset(), $region, $orderBy);
@@ -60,7 +53,7 @@ final class HomepagePresenter extends BasePresenter
         $this->template->active = 'listings';
     }
 
-    public function handleLoadMore(int $page)
+    public function handleLoadMore(int $page) : void
     {
         $this->paginator->setPage($page + 1);
 
@@ -97,6 +90,8 @@ final class HomepagePresenter extends BasePresenter
             $iterator->next();
             $this->template->next = $iterator->current();
         }
+
+        $this->template->expired = (new DateTime())->sub(new \DateInterval('P3M'));
     }
 
     public function renderPricing()
@@ -139,6 +134,29 @@ final class HomepagePresenter extends BasePresenter
         $this->getSession('promo')->value = $values->code;
         $this->getSession('promo')->setExpiration('40 minutes');
         $this->redirect('this');
+    }
+
+    protected function createComponentUnlockForm() : Form
+    {
+        $form = new Form();
+
+        $form->addText('email', 'Email')
+            ->setHtmlAttribute('placeholder', 'Váš email')
+            ->setRequired('Musíte vyplnít Váš email.')
+            ->addRule(Form::EMAIL, 'Musíte vyplnit platnou emailovou adresu.');
+
+        $form->addSubmit('save');
+
+        $form->onSuccess[] = [$this, 'unlockSubmitted'];
+        return $form;
+    }
+
+    public function unlockSubmitted(Form $form, $values) : void
+    {
+        $this->mailchimp->addContact($values->email);
+
+        $this->template->formSuccess = true;
+        $this->redrawControl('contact');
     }
 
     protected function createComponentNewsletterForm() : Form
