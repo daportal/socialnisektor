@@ -10,12 +10,12 @@
                 </div>
                 <div class="col-sm-2 text-center position-static">
                     <div class="pt-3 py-md-0">
-                        <p class="mb-0 font-small {if $item->salary_from === 0 && $item->salary_to === 0}text-danger{/if}">
+                        <p class="mb-0 font-small">
                             <strong>
                                 {if $item->salary_from === 0 && $item->salary_to === 0}
                                     <span class="fa-stack">
                                       <i class="fas fa-money-bill fa-stack-1x text-dark"></i>
-                                      <i class="fas fa-ban fa-stack-2x text-danger"></i>
+                                      <i class="fas fa-ban fa-stack-2x"></i>
                                     </span>
                                 {else}
                                     <i class="fa fa-money-bill mr-1"></i>
