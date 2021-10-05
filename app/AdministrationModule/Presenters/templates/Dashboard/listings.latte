@@ -1,0 +1,111 @@
+{block content}
+
+<div class="header bg-primary pb-6">
+    <div class="container-fluid">
+        <div class="header-body">
+            <div class="row align-items-center justify-content-between py-4">
+                <div class="col-lg-6 col-7">
+                    <h6 class="h2 text-white d-inline-block mb-0">Přehled</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid mt--6">
+    <div class="row">
+        <div class="col">
+            <div class="card">
+                <div class="card-header border-0 d-flex align-items-center justify-content-between">
+                    <h3 class="mb-0">Inzeráty</h3>
+
+                    {form filters, class => 'd-flex align-items-center ajax'}
+                        <div class="btn-group-toggle mr-3" data-toggle="buttons">
+                            <label class="btn btn-outline-primary btn-sm">
+                                <input type="checkbox" n:name="promoted"> Pouze promované
+                            </label>
+                        </div>
+                        <div class="btn-group-toggle" data-toggle="buttons">
+                            <label class="btn btn-outline-primary btn-sm">
+                                <input type="checkbox" n:name="scraped"> Pouze automatické
+                            </label>
+                        </div>
+                        {input submit, class => 'd-none'}
+                    {/form}
+                </div>
+                <div class="table-responsive">
+                    <table class="table align-items-center table-flush">
+                        <thead class="thead-light">
+                            <tr>
+                                <th scope="col">Název / pozice</th>
+                                <th scope="col">Společnost</th>
+                                <th scope="col">Datum vložení</th>
+                                <th scope="col">Promovaný</th>
+                                <th scope="col">Automatický</th>
+                                <th scope="col"></th>
+                            </tr>
+                        </thead>
+                        <tbody class="list" n:snippet="results">
+                            {foreach $listings as $item}
+                                <tr>
+                                    <th scope="row">
+                                        <div class="media align-items-center">
+                                            <div class="media-body">
+                                                <span class="name mb-0 text-sm">
+                                                    {$item->title|truncate:50}
+                                                </span><br>
+                                                <span class="text-sm font-weight-light">
+                                                    {$item->jobtitle|truncate:50}
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <td>{$item->user->company|truncate:50}</td>
+                                    <td>{$item->inserted|date:'d.m.Y - H:i'}</td>
+                                    <td>
+                                        <span class="badge badge-dot mr-4">
+                                            {if $item->promoted}
+                                                <i class="bg-success"></i> <span class="status">ano - {$item->promoted|date:'d.m.Y'}</span>
+                                            {else}
+                                                <i class="bg-warning"></i> <span class="status">ne</span>
+                                            {/if}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-dot mr-4">
+                                            {if $item->scraped}
+                                                <i class="bg-success"></i> <span class="status">ano - {$item->scraped|date:'d.m.Y'}</span>
+                                            {else}
+                                                <i class="bg-warning"></i> <span class="status">ne</span>
+                                            {/if}
+                                        </span>
+                                    </td>
+                                    <td class="text-right">
+                                        <div class="dropdown">
+                                            <a class="btn btn-sm btn-icon-only text-light" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                <i class="fas fa-ellipsis-v"></i>
+                                            </a>
+                                            <div class="dropdown-menu dropdown-menu-right dropdown-menu-arrow">
+                                                <a class="dropdown-item" n:href="detail $item->user_id">Zobrazit detail</a>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {/foreach}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{/block}
+
+{block scripts}
+<script>
+    $('#frm-filters input[type="checkbox"]').on('change', function () {
+        $('#frm-filters input[type="submit"]').click();
+    });
+</script>
+{/block}

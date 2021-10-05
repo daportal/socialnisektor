@@ -15,6 +15,7 @@ http:
 
 session:
 	expiration: 14 days
+	debugger: true
 
 services:
 	authenticator: App\Models\Authenticator

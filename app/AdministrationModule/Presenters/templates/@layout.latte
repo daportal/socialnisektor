@@ -18,7 +18,7 @@
         {block head}{/block}
     </head>
 
-    <body>
+    <body class="bg-white">
         <nav class="sidenav navbar navbar-vertical  fixed-left  navbar-expand-xs navbar-light bg-white" id="sidenav-main" n:if="$user->isLoggedIn()">
             <div class="scrollbar-inner">
                 <div class="sidenav-header  d-flex  align-items-center">
@@ -45,6 +45,12 @@
                                 <a class="nav-link {if $active == 'dashboard'}active{/if}" n:href="Dashboard:">
                                     <i class="fal fa-tachometer {if $active == 'dashboard'}text-primary{else}text-default{/if}"></i>
                                     <span class="nav-link-text">Přehled</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {if $active == 'listings'}active{/if}" n:href="Dashboard:listings">
+                                    <i class="fal fa-address-card {if $active == 'listings'}text-primary{else}text-default{/if}"></i>
+                                    <span class="nav-link-text">Inzeráty</span>
                                 </a>
                             </li>
                             <li class="nav-item">
@@ -81,9 +87,9 @@
             {include content}
         </div>
 
-        <script src="https://browser.sentry-cdn.com/6.4.1/bundle.tracing.min.js" integrity="sha384-hddl7X3flGhIMJgLUpwZDzLOWf8GDApKvKos/jS4z7Uz/sejXA0thkp9JCZgoDG4" crossorigin="anonymous"></script>
         <script src="https://nette.github.io/resources/js/3/netteForms.min.js"></script>
         <script src="{$basePath}/js/jquery.min.js"></script>
+        <script src="{$basePath}/js/nette.ajax.js"></script>
         <script src="{$basePath}/js/bootstrap.bundle.min.js"></script>
         <script src="{$basePath}/js/js.cookie.js"></script>
         <script src="{$basePath}/js/nette.ajax.js"></script>
@@ -91,15 +97,12 @@
         <script src="{$basePath}/js/jquery-scroll-lock/dist/jquery-scrollLock.min.js"></script>
         <script src="{$basePath}/js/dashboard.js"></script>
 
-        <script>
-            Sentry.init({
-                dsn: "https://a964f9f2c8724dd4a80586eb24333002@o694795.ingest.sentry.io/5775250",
-                integrations: [new Sentry.Integrations.BrowserTracing()],
-                tracesSampleRate: 1.0,
-            });
-        </script>
-
 	    {block scripts}
+            <script>
+                $(function () {
+                    $.nette.init();
+                });
+            </script>
         {/block}
     </body>
 </html>

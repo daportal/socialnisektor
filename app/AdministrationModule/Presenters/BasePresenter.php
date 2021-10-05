@@ -11,19 +11,20 @@ abstract class BasePresenter extends Presenter
 {
 
     /** @var AdminAuthenticator @inject */
-    public $authenticator;
+    public AdminAuthenticator $authenticator;
 
     /** @var Cdn @inject */
-    public $cdn;
+    public Cdn $cdn;
 
     /** @var Settings @inject */
-    public $settings;
+    public Settings $settings;
 
     public function checkRequirements($element): void
     {
         $user = $this->getUser();
         $user->getStorage()->setNamespace('admin');
         $user->setAuthenticator($this->authenticator);
+
         parent::checkRequirements($element);
     }
 

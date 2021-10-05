@@ -24,10 +24,6 @@
 'use strict';
 
 var Layout = (function() {
-	$(function () {
-		$.nette.init();
-	});
-
 	$('.navbar-main .dropdown').on('hide.bs.dropdown', function () {
         var $this = $(this).find('.dropdown-menu');
 

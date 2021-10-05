@@ -8,7 +8,7 @@
                     <h6 class="h2 text-white d-inline-block mb-0">Uživatel - {$item->email}<br><small>{$item->company}</small></h6>
                 </div>
                 <div class="col-lg-3 col-5">
-                    <img class="img-fluid bg-white rounded p-3" alt="{$item->email}" src="{asset 'logos/' . $item->id}.png">
+                    <img n:if="$item->image" class="img-fluid bg-white rounded p-3" alt="{$item->email}" src="{asset 'logos/' . $item->id}.png">
                 </div>
             </div>
         </div>
@@ -44,9 +44,9 @@
                             {/if}
                         </span>
                         <br>
-                        <strong>Placený:</strong>
+                        <strong>Automatický:</strong>
                         <span class="badge badge-dot ml-2">
-                            {if $item->paid != 0}
+                            {if $item->scraped}
                                 <i class="bg-success"></i> <span class="status small">ano</span>
                             {else}
                                 <i class="bg-warning"></i> <span class="status small">ne</span>

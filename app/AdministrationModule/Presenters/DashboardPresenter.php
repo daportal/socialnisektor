@@ -5,6 +5,7 @@ namespace App\AdministrationModule\Presenters;
 use App\Models\Authenticator;
 use App\Models\Listings;
 use App\Models\ThePay;
+use Nette\Application\UI\Form;
 
 final class DashboardPresenter extends BasePresenter
 {
@@ -26,9 +27,19 @@ final class DashboardPresenter extends BasePresenter
         $this->template->active = 'dashboard';
     }
 
-    public function renderDefault()
+    public function actionDefault()
     {
         $this->template->users = $this->users->getList()->order('registered DESC');
+    }
+
+    public function actionListings()
+    {
+        $this->template->listings = $this->listings->getAll(false, false);
+    }
+
+    public function renderListings()
+    {
+        $this->template->active = 'listings';
     }
 
     public function renderTfa()
@@ -59,6 +70,45 @@ final class DashboardPresenter extends BasePresenter
     {
         $this->users->get($id)->update(['verified' => 1]);
         $this->redirect('this');
+    }
+
+    protected function createComponentSearch() : Form
+    {
+        $form = new Form();
+
+        $form->addText('term');
+
+        $form->addSubmit('search');
+
+        $form->onSuccess[] = [$this, 'searchSubmitted'];
+        return $form;
+    }
+
+    public function searchSubmitted(Form $form, $values) : void
+    {
+        $this->template->users = $this->users->getList()->where('email LIKE ?', "%{$values->term}%")->order('registered DESC');
+
+        $this->redrawControl('results');
+    }
+
+    protected function createComponentFilters() : Form
+    {
+        $form = new Form();
+
+        $form->addCheckbox('promoted');
+        $form->addCheckbox('scraped');
+
+        $form->addSubmit('submit');
+
+        $form->onSuccess[] = [$this, 'filtersSubmitted'];
+        return $form;
+    }
+
+    public function filtersSubmitted(Form $form, $values) : void
+    {
+        $this->template->listings = $this->listings->getAll($values->promoted, $values->scraped);
+
+        $this->redrawControl('results');
     }
 
 }

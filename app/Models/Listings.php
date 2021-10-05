@@ -224,9 +224,6 @@ final class Listings
      */
     public function getList(int $limit, int $offset, string $region, string $order = 'inserted DESC') : array
     {
-        $date = new DateTime();
-        $date->sub(new \DateInterval('P14D'));
-
         if ($region !== 'cr') {
             return $this->database->query("
                 SELECT listings.*, users.company, users.image FROM listings JOIN users ON listings.user_id = users.id 
@@ -242,6 +239,23 @@ final class Listings
         }
     }
 
+    public function getAll(bool $promoted, bool $scraped)
+    {
+        $where = [];
+
+        if ($promoted) {
+            $where[] = 'promoted IS NOT NULL';
+        }
+
+        if ($scraped) {
+            $where[] = 'scraped IS NOT NULL';
+        }
+
+        return $this->database->table('listings')
+            ->where($where)
+            ->order('inserted DESC');
+    }
+
     private function reverseSearch(string $webalized) : string
     {
         $id = array_search($webalized, self::REGIONS_TRANSFORMED);
@@ -249,11 +263,14 @@ final class Listings
         return self::REGIONS[$id];
     }
 
-    public function getRandom() : array
+    public function getRandom(int $limit = 10) : array
     {
+        $now = new DateTime();
+        $now->sub(new \DateInterval('P14D'));
+
         return $this->database->query("
-            SELECT listings.*, users.company FROM listings JOIN users ON listings.user_id = users.id ORDER BY RAND() DESC LIMIT 10
-        ")->fetchAll();
+            SELECT listings.*, users.company FROM listings JOIN users ON listings.user_id = users.id WHERE listings.inserted > ? AND users.verified = 1 ORDER BY RAND() DESC LIMIT ?
+        ", $now, $limit)->fetchAll();
     }
 
     public function getTop() : array

@@ -154,31 +154,16 @@
     </div>
 </section>
 
-{*}
 <div class="toasts d-none d-md-block">
-    {foreach $toasts as $toast}
-        <div class="toast" role="alert" aria-live="assertive" aria-atomic="true">
-            <div class="toast-header bg-gradient-warning text-white">
-                <i class="fal fa-search mr-2"></i>
-                <strong class="mr-auto">{_'Zobrazení inzerátu'}</strong>
-                <small class="text-muted">před {rand(2, 59)} minutami</small>
-                <button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="toast-body">
-                {_'Někdo si prohlédl nabídku'} <strong>{$toast->title}</strong>
-            </div>
-        </div>
-    {/foreach}
 </div>
-{*}
 {/block}
 
 {block scripts}
 <script>
+    const TOAST_TITLE = {_'Zobrazení inzerátu'};
+    const TOAST_LABEL = {_'Někdo si prohlédl nabídku'};
+
     $(function() {
-        {*}
          $('.toast').toast({
              delay: 15000
          });
@@ -186,7 +171,12 @@
          $('.toast').on('hidden.bs.toast', function () {
              $(this).remove();
          });
-         {*}
+
+         $('body').on('click', '.toast', function (e) {
+             e.preventDefault();
+
+             window.location = $(this).data('href');
+         });
 
          $.nette.ext('newsletter', {
              success: function(payload, status, jqXHR, settings) {
@@ -198,11 +188,33 @@
              }
          });
 
-        {*}
          setInterval(function () {
-             $('.toast:not(.show):last').toast('show');
+             $.get({link loadToast!}, function (data) {
+                 $('.toasts').append(
+                     $('<div></div>').data('href', '/detail/inzerat/' + data.id).addClass('toast').attr('role', 'alert').attr('aria-live', 'assertlive').attr('aria-atomic', 'true')
+                        .append(
+                            $('<div></div>').addClass('toast-header bg-gradient-warning text-white')
+                                .append('<i class="fal fa-search mr-2"></i>')
+                                .append('<strong class="mr-auto">' + TOAST_TITLE + '</strong>')
+                                .append('<small class="text-muted">před ' + data.minutes_ago + ' minutami</small>')
+                                .append('<button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">' +
+                                    '<span aria-hidden="true">&times;</span>' +
+                                '</button>')
+                        )
+                        .append(
+                            $('<div></div>').addClass('toast-body').html(
+                                TOAST_LABEL + ' <strong>' + data.title + '</strong>'
+                            )
+                        )
+                 );
+
+                 $('.toast').toast({
+                     delay: 15000
+                 });
+
+                 $('.toast:not(.show):last').toast('show');
+             });
          }, 5200);
-        {*}
     });
 </script>
 {/block}

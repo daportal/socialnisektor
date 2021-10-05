@@ -49,7 +49,6 @@ final class HomepagePresenter extends BasePresenter
             $this->listings->addView($item->id);
         }
 
-        $this->template->toasts = $this->listings->getRandom();
         $this->template->active = 'listings';
     }
 
@@ -107,6 +106,17 @@ final class HomepagePresenter extends BasePresenter
     public function renderStats()
     {
         $this->template->active = 'stats';
+    }
+
+    public function handleLoadToast() : void
+    {
+        $listing = $this->listings->getRandom(1);
+
+        $this->sendJson([
+            'minutes_ago' => rand(2, 59),
+            'title' => $listing[0]->title,
+            'id' => $listing[0]->id
+        ]);
     }
 
     public function createComponentPromo() : Form

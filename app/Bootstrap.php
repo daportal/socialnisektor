@@ -14,7 +14,12 @@ class Bootstrap
 	{
 		$configurator = new Configurator;
 
-        $configurator->setDebugMode(['secret@90.178.21.210']);
+        $ips = ['83.208.44.54', '78.102.24.93', '90.178.21.210'];
+
+        if (isset($_SERVER['HTTP_X_FORWARDED_FOR']) && in_array($_SERVER['HTTP_X_FORWARDED_FOR'], $ips) && $_COOKIE['nette-debug'] === 'secret'){
+            $configurator->setDebugMode(true);
+        }
+
 		$configurator->enableTracy(__DIR__ . '/../log');
 
 		$configurator->setTimeZone('Europe/Prague');

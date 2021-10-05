@@ -12,7 +12,7 @@ $mailer = $container->getByType('App\Models\Mailer');
 $juristic = $container->getByType('App\Models\Scrapers\Juristic');
 
 $date = new \Nette\Utils\DateTime();
-$date->sub(new \DateInterval('P10D'));
+$date->sub(new \DateInterval('P7D'));
 
 $expired = $database->table('listings')->where([
     'inserted <= ?' => $date,

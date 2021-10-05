@@ -396,6 +396,8 @@ final class SignPresenter extends BasePresenter
             'scraped' => null
         ]);
 
+        $this->mailchimp->addContact($listing->user->email, $listing->place, 'zamestnavatel');
+
         $identity = $this->authenticator->updateUser($listing->user_id, ArrayHash::from(['company' => $values->company]));
 
         $this->getUser()->login($identity);

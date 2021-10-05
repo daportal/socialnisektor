@@ -190,6 +190,12 @@
     line-height: 21px;
     margin-right: -5px;
   }
+
+  .toast {
+    &:hover {
+      cursor: pointer;
+    }
+  }
 }
 
 .content {

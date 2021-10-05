@@ -3,9 +3,26 @@
 <div class="header bg-primary pb-6">
     <div class="container-fluid">
         <div class="header-body">
-            <div class="row align-items-center py-4">
+            <div class="row align-items-center justify-content-between py-4">
                 <div class="col-lg-6 col-7">
                     <h6 class="h2 text-white d-inline-block mb-0">Přehled</h6>
+                </div>
+                <div class="col-auto">
+                    {form search, class => 'navbar-search navbar-search-light form-inline mr-sm-3 ajax'}
+                        <div class="form-group mb-0">
+                            <div class="input-group input-group-alternative input-group-merge">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-search"></i>
+                                    </span>
+                                </div>
+                                {input term, class => 'form-control', placeholder => 'Hledání'}
+                            </div>
+                        </div>
+                        <button type="button" class="close" data-action="search-close" data-target="#navbar-search-main" aria-label="Close">
+                            <span aria-hidden="true">×</span>
+                        </button>
+                    {/form}
                 </div>
             </div>
         </div>
@@ -27,17 +44,17 @@
                                 <th scope="col">Společnost</th>
                                 <th scope="col">Datum registrace</th>
                                 <th scope="col">Ověřený</th>
-                                <th scope="col">Placený</th>
-                                <th scope="col">Počet inzerátů</th>
+                                <th scope="col">Automatický</th>
+                                <th scope="col">Inzeráty</th>
                                 <th scope="col"></th>
                             </tr>
                         </thead>
-                        <tbody class="list">
+                        <tbody class="list" n:snippet="results">
                             {foreach $users as $item}
                                 <tr>
                                     <th scope="row">
                                         <div class="media align-items-center">
-                                            <a href="#" class="avatar bg-white mr-3">
+                                            <a href="#" class="avatar bg-white mr-3" n:if="$item->image">
                                                 <img alt="{$item->email}" src="{asset 'logos/' . $item->id}.png">
                                             </a>
                                             <div class="media-body">
@@ -58,7 +75,7 @@
                                     </td>
                                     <td>
                                         <span class="badge badge-dot mr-4">
-                                            {if $item->paid != 0}
+                                            {if $item->scraped}
                                                 <i class="bg-success"></i> <span class="status">ano</span>
                                             {else}
                                                 <i class="bg-warning"></i> <span class="status">ne</span>
