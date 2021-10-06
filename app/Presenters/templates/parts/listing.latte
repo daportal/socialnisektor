@@ -1,6 +1,6 @@
 <div class="col-12">
     <div class="card {if $item->salary_from === 0 && $item->salary_to === 0}bg-light opacity-8{else}shadow-soft bg-white{/if} border-light animate-up-3 text-gray mb-3">
-        <div class="card-body px-2 py-3 p-md-3">
+        <div class="card-body px-3 py-2">
             <div class="row align-items-center">
                 <div class="col-sm-8 text-center text-md-left">
                     <h6 class="m-0">{$item->title}<small class="d-none d-md-block">{$item->jobtitle}</small></h6>
@@ -34,11 +34,11 @@
                     </div>
                 </div>
                 <div class="col-sm-2 text-center position-static">
-                    <p class="mb-2 font-small">
+                    <p class="mb-0 font-small">
                         <strong><i class="fa fa-map-marker mr-1"></i></strong> {$item->place}
                     </p>
 
-                    <a n:href="Homepage:detail $item->title, $item->id" class="text-danger text-nowrap stretched-link"><i class="fal fa-search mr-2"></i> {_'Podrobnosti'}</a>
+                    <a n:href="Homepage:detail $item->title, $item->id" class="text-danger text-nowrap stretched-link"></a>
                 </div>
             </div>
         </div>
