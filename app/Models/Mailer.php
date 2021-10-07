@@ -21,14 +21,8 @@ final class Mailer
         $this->client = new PostmarkClient($settings['postmarkKey']);
     }
 
-    public function sendEmail(string $to, int|string $templateId, array $data, ?PostmarkAttachment $att = null, ?string $replyTo = null) : void
+    public function sendEmail(string $to, int|string $templateId, array $data, ?array $att = null, ?string $replyTo = null) : void
     {
-        $attachments = [];
-
-        if ($att) {
-            $attachments[] = $att;
-        }
-
         try {
             $result = $this->client->sendEmailWithTemplate(
                 $this->settings['websiteEmail'],
@@ -42,7 +36,7 @@ final class Mailer
                 null,
                 null,
                 null,
-                $attachments
+                $att
             );
         } catch (\Exception $ex) {
             Debugger::log($ex->getMessage(), ILogger::ERROR);

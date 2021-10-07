@@ -4,6 +4,7 @@ namespace App\Presenters;
 
 use App\Models\Listings;
 use App\Models\Mailchimp;
+use Nette\Application;
 use Nette\Application\UI\Form;
 use Nette\Http\FileUpload;
 use Nette\Http\IResponse;
@@ -23,10 +24,30 @@ final class HomepagePresenter extends BasePresenter
     /** @var Mailchimp @inject */
     public Mailchimp $mailchimp;
 
-    public function actionDefault(string $order = '', string $region = 'cr')
+    public function startup()
     {
+        parent::startup();
+
+        $page = $this->getSession('paginator')->page;
+
+        if ($page == null) {
+            $this->getSession('paginator')->setExpiration('15 minutes');
+        }
+
         $this->paginator = new Paginator();
         $this->paginator->setItemsPerPage(15);
+        $this->paginator->setPage($page ?? 1);
+    }
+
+    public function shutdown(Application\Response $response)
+    {
+        parent::shutdown($response);
+
+        $this->getSession('paginator')->page = $this->paginator->getPage();
+    }
+
+    public function actionDefault(string $order = '', string $region = 'cr')
+    {
         $this->paginator->setItemCount($this->listings->getTotalCount(Helpers::falseToNull($region)));
 
         $this->template->activeRegion = array_search($region, Listings::REGIONS_TRANSFORMED);
@@ -61,6 +82,12 @@ final class HomepagePresenter extends BasePresenter
 
         $this->redrawControl('listings');
         $this->redrawControl('loader');
+    }
+
+    public function handleReset() : void
+    {
+        $this->paginator->setPage(1);
+        $this->redirect('this');
     }
 
     public function renderDetail($slug, int $id)
@@ -210,7 +237,7 @@ final class HomepagePresenter extends BasePresenter
             ->setRequired('Zadejte prosím platnou e-mailovou adresu.')
             ->addRule(Form::EMAIL, 'Zadejte prosím platnou e-mailovou adresu.');
 
-        $form->addUpload('cv', 'Životopis')
+        $form->addMultiUpload('cv', 'Životopis, motivační dopis a další přílohy (až 6 souborů)')
             ->addRule(Form::MAX_FILE_SIZE, 'Maximální velikost je 8 MB.', 8* 1024 * 1024)
             ->addRule(Form::MIME_TYPE, 'Životopis musí být ve formátu PDF, ODT, DOC nebo DOCX.', ['application/pdf', 'application/vnd.oasis.opendocument.text', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document']);
 
@@ -237,23 +264,31 @@ final class HomepagePresenter extends BasePresenter
     {
         $session = $this->getSession('applicant');
 
+        $att = [];
+        $files = $session->files ?: [];
+
         /** @var FileUpload $cv */
-        $cv = $values->cv;
-        if ($cv->isOk()) {
-            if (!in_array($cv->getContentType(), ['application/pdf', 'application/vnd.oasis.opendocument.text', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'])) {
-                $this->flashMessage('Životopis musí být ve formátu PDF, ODT, DOC nebo DOCX.', 'danger');
-                $this->redirect('this');
+        foreach ($values->cv as $cv) {
+            if ($cv->isOk()) {
+                if (!in_array($cv->getContentType(), ['application/pdf', 'application/vnd.oasis.opendocument.text', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'])) {
+                    $this->flashMessage('Životopis musí být ve formátu PDF, ODT, DOC nebo DOCX.', 'danger');
+                    $this->redirect('this');
+                }
+
+                $this->cdn->upload('applicants/' . $values->email . '/' . $cv->getSanitizedName(), $cv->getContents(), $cv->getContentType());
+
+                $files[] = [
+                    'url' => $this->cdn->getAsset('applicants/' . $values->email . '/' . $cv->getSanitizedName()),
+                    'name' => $cv->getSanitizedName(),
+                    'type' => $cv->getContentType()
+                ];
             }
+        }
 
-            $this->cdn->upload('applicants/' . $values->email . '/' . $cv->getSanitizedName(), $cv->getContents(), $cv->getContentType());
+        foreach ($files as $f) {
+            $data = file_get_contents($f['url']);
 
-            $url = $this->cdn->getAsset('applicants/' . $values->email . '/' . $cv->getSanitizedName());
-
-            $att = PostmarkAttachment::fromRawData($cv->getContents(), $cv->getSanitizedName(), $cv->getContentType());
-        } elseif ($session->url != null) {
-            $file = file_get_contents($session->url);
-
-            $att = PostmarkAttachment::fromRawData($file, $session->file_name, $session->file_type);
+            $att[] = PostmarkAttachment::fromRawData($data, $f['name'], $f['type']);
         }
 
         if ($values->save) {
@@ -263,10 +298,8 @@ final class HomepagePresenter extends BasePresenter
             $session->name = $values->name;
             $session->message = $values->message;
 
-            if (isset($url)) {
-                $session->url = $url;
-                $session->file_name = $cv->getSanitizedName();
-                $session->file_type = $cv->getContentType();
+            if (!empty($files)) {
+                $session->files = $files;
             }
         }
 
@@ -275,12 +308,33 @@ final class HomepagePresenter extends BasePresenter
         $this->mailer->sendEmail($listing->user->email, 25423090, [
             'name' => $values->name,
             'email' => $values->email,
-            'message' => $values->message,
+            'message' => nl2br(strip_tags($values->message)),
             'id' => $values->id,
             'title' => $listing->title
-        ], isset($url) ? $att : null, $values->email);
+        ], !empty($att) ? $att : null, $values->email);
 
-        $this->flashMessage('Vaše odpověď byla úpsěšně odeslána.', 'info');
+        $this->flashMessage('Vaše odpověď byla úpsěšně odeslána.', 'success');
+        $this->redirect('this');
+    }
+
+    public function handleDeleteAtt(string $name) : void
+    {
+        $session = $this->getSession('applicant');
+
+        foreach ($session->files as $key => $file) {
+            if ($file['name'] === $name) {
+                unset($session->files[$key]);
+            }
+        }
+
+        $this->redirect('this');
+    }
+
+    public function handleClearForm() : void
+    {
+        $session = $this->getSession('applicant');
+        $session->remove();
+
         $this->redirect('this');
     }
 

@@ -105,6 +105,12 @@
         </div>
         {/if}
 
+        {snippet preloader}
+        <div class="text-center" n:if="$paginator->getPageCount() > 1 && !$paginator->isFirst()">
+            <a n:href="reset!" class="btn btn-secondary animate-up-2 mb-4"><i class="fal fa-arrow-circle-up mr-2"></i> {_'Načíst předchozí'}</a>
+        </div>
+        {/snippet}
+
         <div class="row justify-content-center" n:snippet="listings" data-ajax-append="true">
             {foreach $listings as $item}
                 {if $item->promoted && $item->promoted >= new DateTime()}

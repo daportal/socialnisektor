@@ -58,7 +58,7 @@ final class Juristic
 
                         $this->mailer->sendEmail($listing->user->email, 25203059, [
                             'token' => $listing->token
-                        ], PostmarkAttachment::fromRawData($event->toString(), 'pozvanka.ics', 'text/calendar'));
+                        ], [PostmarkAttachment::fromRawData($event->toString(), 'pozvanka.ics', 'text/calendar')]);
                     }
                 } catch (\Exception $ex) {
                     Debugger::log($ex->getMessage(), ILogger::ERROR);
