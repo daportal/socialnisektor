@@ -8,6 +8,7 @@ use Nette\Http\Url;
 use Nette\SmartObject;
 use Nette\Utils\DateTime;
 use PHPHtmlParser\Dom;
+use Postmark\Models\PostmarkAttachment;
 use Spatie\IcalendarGenerator\Components\Event;
 use Tracy\Debugger;
 use Tracy\ILogger;
@@ -57,7 +58,7 @@ final class Juristic
 
                         $this->mailer->sendEmail($listing->user->email, 25203059, [
                             'token' => $listing->token
-                        ], $event->toString());
+                        ], PostmarkAttachment::fromRawData($event->toString(), 'pozvanka.ics', 'text/calendar'));
                     }
                 } catch (\Exception $ex) {
                     Debugger::log($ex->getMessage(), ILogger::ERROR);

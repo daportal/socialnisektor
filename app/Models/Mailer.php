@@ -21,12 +21,12 @@ final class Mailer
         $this->client = new PostmarkClient($settings['postmarkKey']);
     }
 
-    public function sendEmail(string $to, int $templateId, array $data, ?string $att = null) : void
+    public function sendEmail(string $to, int|string $templateId, array $data, ?PostmarkAttachment $att = null, ?string $replyTo = null) : void
     {
         $attachments = [];
 
         if ($att) {
-            $attachments[] = PostmarkAttachment::fromRawData($att, 'pozvanka.ics', 'text/calendar');
+            $attachments[] = $att;
         }
 
         try {
@@ -38,7 +38,7 @@ final class Mailer
                 true,
                 null,
                 true,
-                null,
+                $replyTo,
                 null,
                 null,
                 null,

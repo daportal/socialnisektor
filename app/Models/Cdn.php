@@ -75,7 +75,7 @@ final class Cdn
 
     public function getAsset(string $path) : string
     {
-        return "https://{$this->cdn_bucket}.{$this->region}.digitaloceanspaces.com/{$this->bucket}/{$path}";
+        return "https://cdn.pravnipozice.cz/{$this->bucket}/{$path}";
     }
 
     public function injectMacros(Engine &$latte) : void

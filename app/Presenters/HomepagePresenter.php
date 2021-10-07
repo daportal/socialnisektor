@@ -5,11 +5,14 @@ namespace App\Presenters;
 use App\Models\Listings;
 use App\Models\Mailchimp;
 use Nette\Application\UI\Form;
+use Nette\Http\FileUpload;
 use Nette\Http\IResponse;
 use Nette\Utils\ArrayHash;
 use Nette\Utils\DateTime;
 use Nette\Utils\Helpers;
 use Nette\Utils\Paginator;
+use Nette\Utils\Strings;
+use Postmark\Models\PostmarkAttachment;
 
 final class HomepagePresenter extends BasePresenter
 {
@@ -192,6 +195,93 @@ final class HomepagePresenter extends BasePresenter
 
         $this->template->formSuccess = true;
         $this->redrawControl('newsletter');
+    }
+
+    protected function createComponentReply() : Form
+    {
+        $form = new Form();
+
+        $form->addHidden('id');
+
+        $form->addText('name', 'Vaše jméno')
+            ->setRequired('Zadejte prosím vaše celé jméno.');
+
+        $form->addText('email', 'Váš e-mail')
+            ->setRequired('Zadejte prosím platnou e-mailovou adresu.')
+            ->addRule(Form::EMAIL, 'Zadejte prosím platnou e-mailovou adresu.');
+
+        $form->addUpload('cv', 'Životopis')
+            ->addRule(Form::MAX_FILE_SIZE, 'Maximální velikost je 8 MB.', 8* 1024 * 1024)
+            ->addRule(Form::MIME_TYPE, 'Životopis musí být ve formátu PDF, ODT, DOC nebo DOCX.', ['application/pdf', 'application/vnd.oasis.opendocument.text', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document']);
+
+        $form->addTextArea('message', 'Odpověď');
+
+        $form->addCheckbox('save');
+
+        $session = $this->getSession('applicant');
+
+        if ($session->email != null) {
+            $form->setDefaults([
+                'email' => $session->email,
+                'name' => $session->name,
+                'message' => $session->message,
+                'save' => true,
+            ]);
+        }
+
+        $form->onSuccess[] = [$this, 'replySubmitted'];
+        return $form;
+    }
+
+    public function replySubmitted(Form $form, $values) : void
+    {
+        $session = $this->getSession('applicant');
+
+        /** @var FileUpload $cv */
+        $cv = $values->cv;
+        if ($cv->isOk()) {
+            if (!in_array($cv->getContentType(), ['application/pdf', 'application/vnd.oasis.opendocument.text', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'])) {
+                $this->flashMessage('Životopis musí být ve formátu PDF, ODT, DOC nebo DOCX.', 'danger');
+                $this->redirect('this');
+            }
+
+            $this->cdn->upload('applicants/' . $values->email . '/' . $cv->getSanitizedName(), $cv->getContents(), $cv->getContentType());
+
+            $url = $this->cdn->getAsset('applicants/' . $values->email . '/' . $cv->getSanitizedName());
+
+            $att = PostmarkAttachment::fromRawData($cv->getContents(), $cv->getSanitizedName(), $cv->getContentType());
+        } elseif ($session->url != null) {
+            $file = file_get_contents($session->url);
+
+            $att = PostmarkAttachment::fromRawData($file, $session->file_name, $session->file_type);
+        }
+
+        if ($values->save) {
+            $session->setExpiration('30 days');
+
+            $session->email = $values->email;
+            $session->name = $values->name;
+            $session->message = $values->message;
+
+            if (isset($url)) {
+                $session->url = $url;
+                $session->file_name = $cv->getSanitizedName();
+                $session->file_type = $cv->getContentType();
+            }
+        }
+
+        $listing = $this->listings->get($values->id);
+
+        $this->mailer->sendEmail($listing->user->email, 25423090, [
+            'name' => $values->name,
+            'email' => $values->email,
+            'message' => $values->message,
+            'id' => $values->id,
+            'title' => $listing->title
+        ], isset($url) ? $att : null, $values->email);
+
+        $this->flashMessage('Vaše odpověď byla úpsěšně odeslána.', 'info');
+        $this->redirect('this');
     }
 
 }
