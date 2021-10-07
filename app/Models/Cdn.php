@@ -89,7 +89,7 @@ final class Cdn
         $macroSet->addMacro(
             'asset',
             function (MacroNode $node, PhpWriter $writer) use ($cdn_bucket, $bucket, $region) {
-                return $writer->write('$args = %node.array; echo "https://'.$cdn_bucket.'.'.$region.'.cdn.digitaloceanspaces.com/'.$bucket.'/$args[0]";');
+                return $writer->write('$args = %node.array; echo "https://cdn.pravnipozice.cz/'.$bucket.'/$args[0]";');
             },
             ''
         );
