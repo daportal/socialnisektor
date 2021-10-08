@@ -58,7 +58,7 @@ $grays: map-merge((
 $success:       $green;
 $info:          $teal;
 $warning:       $yellow;
-$danger:        $red;
+$danger:        $secondary;
 $gray:          $gray-900;
 $light:         $gray-400;
 $soft:          $gray-200;
@@ -136,7 +136,7 @@ $brand-colors: map-merge((
 
 
 $yiq-contrasted-threshold:  200;
-$yiq-text-dark:             $gray-800;
+$yiq-text-dark:             $black;
 
 // Image Path
 $path--rel      : "/img";

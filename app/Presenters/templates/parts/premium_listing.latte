@@ -1,5 +1,5 @@
 <div class="col-12">
-    <div class="card shadow-pixel bg-white border-light animate-up-3 text-gray mb-3">
+    <div class="card shadow-pixel bg-white border-light animate-up-3 text-gray mb-3" itemscope itemtype="https://schema.org/JobPosting">
         <div class="card-body px-2 py-3 p-md-3">
             <div class="row align-items-center justify-content-center">
                 <div class="col-8 col-md-2 position-relative align-self-stretch d-flex">
@@ -8,9 +8,9 @@
                 </div>
                 <div class="col-md-6 col-xl-7 text-center text-md-left">
                     <div class="card-body p-0 p-md-3 pl-md-0">
-                        <h5>{$item->title}<small class="d-none d-md-block">{$item->jobtitle}</small></h5>
+                        <h5><span itemprop="title">{$item->title}</span><small class="d-none d-md-block">{$item->jobtitle}</small></h5>
 
-                        <p class="mb-0 font-small">
+                        <p class="mb-0 font-small" itemprop="description">
                             {$item->desc}
                         </p>
                     </div>
@@ -26,15 +26,15 @@
                             {if $item->salary_from === 0 && $item->salary_to === 0}
                                 neuvedeno
                             {elseif $item->salary_from === 0 && $item->salary_to !== 0}
-                                až {$item->salary_to|number:0,',',' '} Kč {if $item->hourly}/ hod.{/if}
+                                až <span itemprop="estimatedSalary">{$item->salary_to|number:0,',',' '}</span> <span itemprop="salaryCurrency">Kč</span> {if $item->hourly}/ hod.{/if}
                             {elseif $item->salary_from !== 0 && $item->salary_to === 0}
-                                {$item->salary_from|number:0,',',' '} Kč {if $item->hourly}/ hod.{/if} a více
+                                <span itemprop="estimatedSalary">{$item->salary_from|number:0,',',' '}</span> <span itemprop="salaryCurrency">Kč</span> {if $item->hourly}/ hod.{/if} a více
                             {else}
-                                {$item->salary_from|number:0,',',' '} - {$item->salary_to|number:0,',',' '} Kč {if $item->hourly}/ hod.{/if}
+                                <span itemprop="estimatedSalary">{$item->salary_from|number:0,',',' '}</span> - {$item->salary_to|number:0,',',' '} <span itemprop="salaryCurrency">Kč</span> {if $item->hourly}/ hod.{/if}
                             {/if}
                         </p>
 
-                        <a n:href="Homepage:detail $item->title, $item->id" class="btn btn-warning text-nowrap stretched-link"><i class="fal fa-search mr-2"></i> {_'Podrobnosti'}</a>
+                        <a n:href="Homepage:detail $item->title, $item->id" itemprop="url" class="btn btn-warning text-nowrap stretched-link"><i class="fal fa-search mr-2"></i> {_'Podrobnosti'}</a>
                     </div>
                 </div>
             </div>
