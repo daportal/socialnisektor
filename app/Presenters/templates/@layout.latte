@@ -17,13 +17,15 @@
 
 	<link rel="preload" as="font" type="font/woff2" href="{$basePath}/webfonts/fa-light-300.woff2" crossorigin>
 
-	<link rel="preload" href="{$basePath}/css/font-awesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-	<noscript><link rel="stylesheet" href="{$basePath}/css/font-awesome.all.min.css" media="screen"></noscript>
-
 	<meta name="msapplication-TileColor" content="#3872d0">
 	<meta name="theme-color" content="#3872d0">
 
-	<link rel="stylesheet" href="{$basePath}/css/styles.css?v={$version}" media="screen">
+	<link rel="preload" href="{$basePath}/css/styles.css?v={$version}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+	<noscript><link rel="stylesheet" href="{$basePath}/css/styles.css?v={$version}" media="screen"></noscript>
+
+	<link rel="preload" href="{$basePath}/css/font-awesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+	<noscript><link rel="stylesheet" href="{$basePath}/css/font-awesome.all.min.css" media="screen"></noscript>
+
 	{block head}{/block}
 
 	<link rel="manifest" href="{$basePath}/manifest.json">
@@ -187,7 +189,7 @@
 	<script src="https://nette.github.io/resources/js/3/netteForms.min.js"></script>
 	<script src="{$basePath}/js/jquery.min.js"></script>
 	<script src="{$basePath}/js/bootstrap.bundle.min.js"></script>
-	<script src="{$basePath}/js/js.cookie.js"></script>
+	{*}<script src="{$basePath}/js/js.cookie.js"></script>{*}
 	<script src="{$basePath}/js/nette.ajax.js"></script>
 	<script src="{$basePath}/js/headroom.js/dist/headroom.min.js"></script>
 	<script src="{$basePath}/js/front.js?v={$version}"></script>
