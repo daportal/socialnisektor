@@ -1,15 +1,15 @@
 <div class="col-12">
-    <div class="card {if $item->salary_from === 0 && $item->salary_to === 0}bg-light opacity-8{else}shadow-soft bg-white{/if} border-light animate-up-3 text-gray mb-3" itemscope itemtype="https://schema.org/JobPosting">
+    <div class="card {if $item->salary_from === 0 && $item->salary_to === 0}bg-light opacity-8{else}shadow-soft bg-white{/if} border-light animate-up-3 text-gray mb-2 mb-sm-3" itemscope itemtype="https://schema.org/JobPosting">
         <div class="card-body px-3 py-2">
             <div class="row align-items-center">
-                <div class="col-sm-8 text-center text-md-left">
-                    <h6 class="m-0"><span itemprop="title">{$item->title}</span><small class="d-none d-md-block">{$item->jobtitle}</small></h6>
+                <div class="col-12 col-sm-8 text-sm-center text-md-left">
+                    <h6 class="mb-sm-0"><span itemprop="title">{$item->title}</span><small class="d-none d-md-block">{$item->jobtitle}</small></h6>
                     {*}<p class="mb-0 font-small">
                         {$item->desc}
                     </p>{*}
                 </div>
-                <div class="col-sm-2 text-center position-static">
-                    <div class="pt-3 py-md-0">
+                <div class="col-6 col-sm-2 text-sm-center position-static">
+                    <div class="py-md-0">
                         <span class="sr-only" itemprop="datePosted">{$item->inserted|date:'Y-m-d'}</span>
                         <span class="sr-only" itemprop="hiringOrganization" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">{$item->company}</span></span>
                         <span class="sr-only" itemprop="jobLocation" itemscope itemtype="https://schema.org/Place"><span itemprop="address">{$item->place}</span></span>
@@ -26,6 +26,7 @@
                                     <i class="fa fa-money-bill mr-1"></i>
                                 {/if}
                             </strong>
+
                             {if $item->salary_from === 0 && $item->salary_to === 0}
                                 neuvedeno
                             {elseif $item->salary_from === 0 && $item->salary_to !== 0}
@@ -38,7 +39,7 @@
                         </p>
                     </div>
                 </div>
-                <div class="col-sm-2 text-center position-static">
+                <div class="col-6 col-sm-2 text-right text-sm-center position-static">
                     <p class="mb-0 font-small">
                         <strong><i class="fa fa-map-marker mr-1"></i></strong> {$item->place}
                     </p>
