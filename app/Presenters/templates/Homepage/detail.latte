@@ -61,7 +61,7 @@
                         <span class="sr-only" itemprop="title">{$listing->title}</span>
                         <span class="sr-only" itemprop="datePosted">{$listing->inserted|date:'Y-m-d'}</span>
                         <span class="sr-only" itemprop="hiringOrganization" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">{$listing->user->company}</span></span>
-                        <span class="sr-only" itemprop="jobLocation" itemscope itemtype="https://schema.org/Place">{$listing->place}</span>
+                        <span class="sr-only" itemprop="jobLocation" itemscope itemtype="https://schema.org/Place"><span itemprop="address">{$listing->place}</span></span>
 
                         <div class="col-md-6">
                             <p>

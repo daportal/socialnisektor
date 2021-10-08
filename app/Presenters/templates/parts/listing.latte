@@ -11,8 +11,9 @@
                 <div class="col-sm-2 text-center position-static">
                     <div class="pt-3 py-md-0">
                         <span class="sr-only" itemprop="datePosted">{$item->inserted|date:'Y-m-d'}</span>
-                        <span class="sr-only"itemprop="hiringOrganization" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">{$item->company}</span></span>
-                        <span class="sr-only" itemprop="jobLocation" itemscope itemtype="https://schema.org/Place">{$item->place}</span>
+                        <span class="sr-only" itemprop="hiringOrganization" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">{$item->company}</span></span>
+                        <span class="sr-only" itemprop="jobLocation" itemscope itemtype="https://schema.org/Place"><span itemprop="address">{$item->place}</span></span>
+                        <span class="sr-only" itemprop="description">{$item->desc}</span>
 
                         <p class="mb-0 font-small">
                             <strong>
