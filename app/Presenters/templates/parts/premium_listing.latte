@@ -17,6 +17,9 @@
                 </div>
                 <div class="col-md-4 col-xl-3 text-center position-static">
                     <div class="pt-3 py-md-3">
+                        <span class="sr-only" itemprop="datePosted">{$item->inserted|date:'Y-m-d'}</span>
+                        <span class="sr-only"itemprop="hiringOrganization" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">{$item->company}</span></span>
+                        <span class="sr-only" itemprop="jobLocation" itemscope itemtype="https://schema.org/Place">{$item->place}</span>
 
                         <p class="mb-2 font-small">
                             <strong><i class="fa fa-map-marker mr-1"></i> {_'Místo'}:</strong><br>{$item->place}
