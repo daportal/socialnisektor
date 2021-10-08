@@ -16,12 +16,13 @@
 	<link rel="mask-icon" href="{$basePath}/safari-pinned-tab.svg" color="#5bbad5">
 
 	<link rel="preload" as="font" type="font/woff2" href="{$basePath}/webfonts/fa-light-300.woff2" crossorigin>
+	<link rel="preload" href="{$basePath}/css/font-awesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+	<noscript><link rel="stylesheet" href="{$basePath}/css/font-awesome.all.min.css" media="screen"></noscript>
 
 	<meta name="msapplication-TileColor" content="#3872d0">
 	<meta name="theme-color" content="#3872d0">
 
-	<link type="text/css" href="{$basePath}/css/font-awesome.all.min.css" rel="stylesheet">
-	<link type="text/css" href="{$basePath}/css/styles.css?v={$version}" rel="stylesheet">
+	<link type="text/css" href="{$basePath}/css/styles.css?v={$version}" rel="stylesheet" media="screen">
 	{block head}{/block}
 
 	<link rel="manifest" href="{$basePath}/manifest.json">
