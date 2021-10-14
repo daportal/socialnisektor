@@ -142,7 +142,7 @@
                                 <p class="text-center mt-2 mb-3 font-small">{_}Odesláním formuláře souhlasíte se <a class="font-weight-bold" href="{$basePath}/privacy-policy">zásadami zpracování osobních údajů</a>.{/_}</p>
 
                                 <div class="form-group text-center">
-                                    <button class="btn btn-danger" type="submit"><i class="fal fa-reply mr-2"></i> {_'Odpovědět na inzerát'}</a></button>
+                                    <button class="btn btn-danger reply-btn" type="submit"><i class="fal fa-reply mr-2"></i> {_'Odpovědět na inzerát'}</a></button>
                                     <a n:if="$presenter->getSession('applicant')->email != null" class="btn btn-white ml-2" n:href="clearForm!"><i class="fal fa-trash mr-2"></i> {_'Vyčistit formulář'}</a></a>
                                 </div>
                             {/form}
@@ -192,15 +192,6 @@
     <script src="https://cdn.jsdelivr.net/npm/bs-custom-file-input/dist/bs-custom-file-input.min.js"></script>
     <script n:if="$listing->user->street != null && $listing->user->city != null && $listing->promoted !== null && $listing->promoted > new Nette\Utils\DateTime()" defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDC5C0EljU-N_2mYPdXZzubOqAX3CjrHzI&callback=initMap"></script>
     <script>
-        $('.reply-btn').on('click', function (e) {
-            e.preventDefault();
-
-            var to = $(this).data('to');
-            var subject = $(this).data('subject');
-
-            window.open('mailto:' + to + '?subject=Odpověď na inzerát na portálu PrávníPozice.cz - ' + subject);
-        });
-
         $(function () {
             bsCustomFileInput.init();
         });
