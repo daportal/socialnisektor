@@ -33,6 +33,8 @@ final class RouterFactory
             ]
         ]);
 
+        $router->addRoute('/d/<id>', 'Homepage:detail', $router::ONE_WAY);
+
         $router->addRoute('/detail/<slug>/<id>', [
             'presenter' => 'Homepage',
             'action' => 'detail',
