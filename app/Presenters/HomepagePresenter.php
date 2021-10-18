@@ -142,11 +142,15 @@ final class HomepagePresenter extends BasePresenter
     {
         $listing = $this->listings->getRandom(1);
 
-        $this->sendJson([
-            'minutes_ago' => rand(2, 59),
-            'title' => $listing[0]->title,
-            'id' => $listing[0]->id
-        ]);
+        if ($listing) {
+            $this->sendJson([
+                'minutes_ago' => rand(2, 59),
+                'title' => $listing[0]->title,
+                'id' => $listing[0]->id
+            ]);
+        }
+
+        $this->sendJson([]);
     }
 
     public function createComponentPromo() : Form

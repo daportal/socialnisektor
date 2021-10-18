@@ -196,31 +196,33 @@
 
          setInterval(function () {
              $.get({link loadToast!}, function (data) {
-                 $('.toasts').append(
-                     $('<div></div>').data('href', '/detail/inzerat/' + data.id).addClass('toast').attr('role', 'alert').attr('aria-live', 'assertlive').attr('aria-atomic', 'true')
-                        .append(
-                            $('<div></div>').addClass('toast-header bg-gradient-warning text-white')
-                                .append('<i class="fal fa-search mr-2"></i>')
-                                .append('<strong class="mr-auto">' + TOAST_TITLE + '</strong>')
-                                .append('<small class="text-muted">před ' + data.minutes_ago + ' minutami</small>')
-                                .append('<button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">' +
-                                    '<span aria-hidden="true">&times;</span>' +
-                                '</button>')
-                        )
-                        .append(
-                            $('<div></div>').addClass('toast-body').html(
-                                TOAST_LABEL + ' <strong>' + data.title + '</strong>'
-                            )
-                        )
-                 );
+                 if (data.id) {
+                     $('.toasts').append(
+                         $('<div></div>').data('href', '/detail/inzerat/' + data.id).addClass('toast').attr('role', 'alert').attr('aria-live', 'assertlive').attr('aria-atomic', 'true')
+                             .append(
+                                 $('<div></div>').addClass('toast-header bg-gradient-warning text-white')
+                                     .append('<i class="fal fa-search mr-2"></i>')
+                                     .append('<strong class="mr-auto">' + TOAST_TITLE + '</strong>')
+                                     .append('<small class="text-muted">před ' + data.minutes_ago + ' minutami</small>')
+                                     .append('<button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">' +
+                                         '<span aria-hidden="true">&times;</span>' +
+                                         '</button>')
+                             )
+                             .append(
+                                 $('<div></div>').addClass('toast-body').html(
+                                     TOAST_LABEL + ' <strong>' + data.title + '</strong>'
+                                 )
+                             )
+                     );
 
-                 $('.toast').toast({
-                     delay: 15000
-                 });
+                     $('.toast').toast({
+                         delay: 20000
+                     });
 
-                 $('.toast:not(.show):last').toast('show');
+                     $('.toast:not(.show):last').toast('show');
+                 }
              });
-         }, 5200);
+         }, 10000);
     });
 </script>
 {/block}
