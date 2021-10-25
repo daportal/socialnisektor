@@ -31,7 +31,9 @@
       	"ext-dom": "*",
       	"ext-libxml": "*",
       	"ext-simplexml": "*",
-		"spatie/icalendar-generator": "^2.3"
+		"spatie/icalendar-generator": "^2.3",
+		"stil/gd-text": "^1.1",
+		"chillerlan/php-qrcode": "^4.3"
     },
 	"require-dev": {
 		"nette/tester": "^2.0"

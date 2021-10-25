@@ -43,8 +43,8 @@
                     {var $expires = $item['promoted']}
                 {/if}
 
-                <div class="card shadow-pixel {if $item['promoted'] !== null && $item['promoted'] >= new DateTime()}bg-white border-danger{elseif $expires <= new DateTime()}border-light bg-light{else}bg-white border-light{/if} mb-3">
-                    <div class="bg-gradient-{if $item['promoted'] !== null && $item['promoted'] >= new DateTime()}danger{else}warning{/if} text-white px-3 py-2 rounded-top d-flex align-items-center border-light border-bottom">
+                <div class="card shadow-pixel {if $item['promoted'] !== null && $item['promoted'] >= new DateTime()}bg-white border-warning{elseif $expires <= new DateTime()}border-light bg-light{else}bg-white border-light{/if} mb-3">
+                    <div class="bg-gradient-{if $item['promoted'] !== null && $item['promoted'] >= new DateTime()}warning text-white{/if} px-3 py-2 rounded-top d-flex align-items-center border-light border-bottom">
                         <span class="mr-3">{_'Pozice inzerátu:'}</span>
                         <span class="h3 m-0">{$item['position']}.</span>
                     </div>
@@ -53,22 +53,48 @@
                             <div class="col-md-6">
                                 <div>
                                     <h5>{$item->title} <span class="text-muted"> #{$item->id}</span><br><small>{$item->jobtitle}</small></h5>
-                                    <p class="font-small">
-                                        {_}Vloženo{/_}: {$item->inserted|date:'d. m. Y - H:i'}<br>
-                                        {_}Platný do{/_}: {$expires|date:'d. m. Y - H:i'}
-                                    </p>
-                                    <p class="font-small">
-                                        <strong><i class="fal fa-fw fa-map-marker mr-1"></i> {_}Místo výkonu práce{/_}:</strong><br>{$item->place}
-                                    </p>
-                                    <p class="font-small">
-                                        <strong><i class="fal fa-fw fa-money-bill mr-1"></i> {_}Odměna (rozpětí){/_}:</strong><br>{$item->salary_from|number:0,',',' '} - {$item->salary_to|number:0,',',' '} Kč
-                                    </p>
-                                </div>
 
-                                <div>
-                                    <a n:href="Homepage:detail $item->title, $item->id" class="btn btn-outline-gray"><i class="fal fa-fw fa-search mr-1"></i> {_}Náhled{/_}</a>
-                                    <a n:href="Sign:edit $item->id" class="btn btn-outline-primary"><i class="fal fa-fw fa-edit mr-1"></i> {_}Upravit{/_}</a>
-                                    <a n:href="delete! $item->id" class="btn btn-outline-secondary confirm"><i class="fal fa-fw fa-trash mr-1"></i> {_}Odstranit{/_}</a>
+                                    <div class="row">
+                                        <div class="col">
+                                            <p class="font-small">
+                                                <strong><i class="fal fa-fw fa-calendar mr-1"></i> {_}Vloženo{/_}:</strong><br>{$item->inserted|date:'d. m. Y - H:i'}
+                                            </p>
+                                        </div>
+                                        <div class="col">
+                                            <p class="font-small">
+                                                <strong><i class="fal fa-fw fa-calendar-exclamation mr-1"></i> {_}Platný do{/_}:</strong><br>{$expires|date:'d. m. Y - H:i'}
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col">
+                                            <p class="font-small">
+                                                <strong><i class="fal fa-fw fa-map-marker mr-1"></i> {_}Místo výkonu práce{/_}:</strong><br>{$item->place}
+                                            </p>
+                                        </div>
+                                        <div class="col">
+                                            <p class="font-small">
+                                                <strong><i class="fal fa-fw fa-money-bill mr-1"></i> {_}Odměna (rozpětí){/_}:</strong><br>{$item->salary_from|number:0,',',' '} - {$item->salary_to|number:0,',',' '} Kč
+                                            </p>
+                                        </div>
+                                    </div>
+
+
+                                    <h6>{_'Teasery ke stažení'}</h6>
+
+                                    <div class="row">
+                                        <div class="col-6 col-sm-3">
+                                            <a href="{link Webhooks:image $item->id}" target="_blank">
+                                                <img loading="lazy" src="{link Webhooks:image $item->id}" class="rounded mb-3">
+                                            </a>
+                                        </div>
+                                        <div class="col-6 col-sm-3">
+                                            <a href="{link Webhooks:image $item->id, 2}" target="_blank">
+                                                <img loading="lazy" src="{link Webhooks:image $item->id, 2}" class="rounded">
+                                            </a>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 
@@ -153,6 +179,12 @@
                                 {else}
                                     <p class="text-center mt-3">{_}Propagace objednána. Bližší pokyny k dokončení objednávky byly zaslány emailem.{/_}</p>
                                 {/if}
+
+                                <div class="btn-group w-100">
+                                    <a n:href="Homepage:detail $item->title, $item->id" class="btn btn-outline-gray"><i class="fal fa-fw fa-search mr-1"></i> {_}Náhled{/_}</a>
+                                    <a n:href="Sign:edit $item->id" class="btn btn-outline-primary"><i class="fal fa-fw fa-edit mr-1"></i> {_}Upravit{/_}</a>
+                                    <a n:href="delete! $item->id" class="btn btn-outline-secondary confirm"><i class="fal fa-fw fa-trash mr-1"></i> {_}Odstranit{/_}</a>
+                                </div>
                             </div>
                         </div>
                     </div>

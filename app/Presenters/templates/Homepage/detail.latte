@@ -1,6 +1,14 @@
 {block title}{$listing->title} - {$listing->jobtitle}{/block}
 {block desc}{$listing->desc}{/block}
 
+{block head}
+    <meta property="og:title" content="{$listing->title}" />
+    <meta property="og:url" content="https://pravnipozice.cz{link this}" />
+    <meta property="og:image" content="https://pravnipozice.cz{link Webhooks:image $listing->id}" />
+    <meta property="og:description" content="{$listing->desc}" />
+    <meta property="og:site_name" content="PrávníPozice.cz" />
+{/block}
+
 {block content}
     <section class="section-header bg-jobs text-white pb-4">
         <div class="container">
@@ -14,6 +22,8 @@
                 <div class="col-md-8 col-8 text-center">
                     <h1>{$listing->title}</h1>
                     <h2 class="d-none d-md-block">{$listing->user->company}</h2>
+
+                    <div class="sharethis-inline-share-buttons mt-1 mb-3"></div>
                 </div>
                 <div class="col-md col text-center">
                     <a class="text-muted" n:ifset="$next" n:href="Homepage:detail $next->title, $next->id">
@@ -196,6 +206,7 @@
 {/block}
 
 {block scripts}
+    <script type="text/javascript" src="https://platform-api.sharethis.com/js/sharethis.js#property=61769820e35b180013fb2a3f&product=inline-share-buttons" async="async"></script>
     <script src="https://cdn.jsdelivr.net/npm/bs-custom-file-input/dist/bs-custom-file-input.min.js"></script>
     <script src="{$basePath}/js/clipboard.min.js"></script>
     <script n:if="$listing->user->street != null && $listing->user->city != null && $listing->promoted !== null && $listing->promoted > new Nette\Utils\DateTime()" defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDC5C0EljU-N_2mYPdXZzubOqAX3CjrHzI&callback=initMap"></script>
