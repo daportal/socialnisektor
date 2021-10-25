@@ -7,6 +7,8 @@
     <meta property="og:image" content="https://pravnipozice.cz{link Webhooks:image $listing->id}" />
     <meta property="og:description" content="{$listing->desc}" />
     <meta property="og:site_name" content="PrávníPozice.cz" />
+
+    <script type="text/javascript" src="https://platform-api.sharethis.com/js/sharethis.js#property=61769820e35b180013fb2a3f&product=inline-share-buttons" async="async"></script>
 {/block}
 
 {block content}
@@ -206,7 +208,6 @@
 {/block}
 
 {block scripts}
-    <script type="text/javascript" src="https://platform-api.sharethis.com/js/sharethis.js#property=61769820e35b180013fb2a3f&product=inline-share-buttons" async="async"></script>
     <script src="https://cdn.jsdelivr.net/npm/bs-custom-file-input/dist/bs-custom-file-input.min.js"></script>
     <script src="{$basePath}/js/clipboard.min.js"></script>
     <script n:if="$listing->user->street != null && $listing->user->city != null && $listing->promoted !== null && $listing->promoted > new Nette\Utils\DateTime()" defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDC5C0EljU-N_2mYPdXZzubOqAX3CjrHzI&callback=initMap"></script>
