@@ -66,7 +66,7 @@ final class WebhooksPresenter extends BasePresenter
                 $box->setFontFace('webfonts/Nunito-Bold.ttf');
                 $box->setFontColor(new Color(255, 255, 255));
                 $box->setFontSize(50);
-                $box->setBox(0, 60, 1040, 1020);
+                $box->setBox(20, 60, 1040, 1020);
                 $box->setTextAlign('center', 'top');
                 $box->draw($listing->title);
 
