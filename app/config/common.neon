@@ -16,6 +16,7 @@ http:
 session:
 	expiration: 30 days
 	debugger: true
+	autoStart: 'always'
 
 services:
 	authenticator: App\Models\Authenticator
