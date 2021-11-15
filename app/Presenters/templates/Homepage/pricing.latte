@@ -107,16 +107,9 @@
                     <div class="card shadow-soft border-light mb-5 mb-lg-6">
                         <div class="card-header border-light py-5 px-4">
                             <h5 class="text-secondary">{_}Přední pozice - 2 a více inzerátů{/_}</h5>
-                            <h5 n:ifset="$discounted"><span class="badge badge-secondary">{_}Sleva{/_}</span></h5>
                             <div class="d-flex mb-0">
                                 <span class="price display-2 text-secondary mb-0">až - 45%</span>
                             </div>
-                            {ifset $discounted}
-                                <div class="d-flex mb-3 text-muted">
-                                    <span class="price display-4 text-muted mb-0"><s>{App\Models\ThePay::PLAN_2|number:0,'',' '},-</s></span>
-                                    <span class="h6 font-weight-normal align-self-end">/ {$settings['planLength2']} dní</span>
-                                </div>
-                            {/ifset}
                             <h4 class="mb-3 text-black">{_}Množstevní sleva{/_}</h4>
                             <p class="font-weight-normal mb-0">
                                 {_}Vybírejte mezi nejlepšími! Získáte prémiovou pozici. Budete vždy vidět na prvních místech! Váš brand a vaše inzerce žádnému uchazeči neunikne.{/_}
@@ -143,7 +136,7 @@
                         </div>
                         <div class="card-footer px-4 pb-4">
                             <a href="mailto:info@pravnipozice.cz" class="btn btn-block btn-outline-secondary animate-up-2">
-                                {_}Kontaktujte nás{/_} <span class="icon icon-xs ml-3"><i class="fas fa-arrow-right"></i></span>
+                                {_}Kontaktujte nás{/_} <span class="icon icon-xs ml-3"><i class="fas fa-envelope"></i></span>
                             </a>
                         </div>
                     </div>
