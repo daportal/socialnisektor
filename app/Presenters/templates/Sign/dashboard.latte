@@ -38,16 +38,16 @@
             {/if}
 
             {foreach $listings as $item}
-                {var $expires = (clone $item->inserted)->add(new \DateInterval('P10D'))}
+                {var $expires = (clone $item->inserted)->add(new \DateInterval('P7D'))}
                 {if $item['promoted'] !== null}
                     {var $expires = $item['promoted']}
                 {/if}
 
                 <div class="card shadow-pixel {if $item['promoted'] !== null && $item['promoted'] >= new DateTime()}bg-white border-warning{elseif $expires <= new DateTime()}border-light bg-light{else}bg-white border-light{/if} mb-3">
-                    <div class="bg-gradient-{if $item['promoted'] !== null && $item['promoted'] >= new DateTime()}warning text-white{/if} px-3 py-2 rounded-top d-flex align-items-center border-light border-bottom">
+                    {*}<div class="bg-gradient-{if $item['promoted'] !== null && $item['promoted'] >= new DateTime()}warning text-white{/if} px-3 py-2 rounded-top d-flex align-items-center border-light border-bottom">
                         <span class="mr-3">{_'Pozice inzerátu:'}</span>
                         <span class="h3 m-0">{$item['position']}.</span>
-                    </div>
+                    </div>{*}
                     <div class="card-body">
                         <div class="row justify-content-between">
                             <div class="col-md-6">
