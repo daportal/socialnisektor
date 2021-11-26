@@ -31,7 +31,7 @@
                 {include ../parts/listing.latte, item => $item}
             {/foreach}
 
-            <div class="card shadow-softt bg-gradient-primary border-indigo text-white mb-3">
+            <div class="card shadow-soft bg-gradient-primary border-indigo text-white mb-3">
                 <div class="card-body p-3 p-md-3">
                     <div class="row align-items-center justify-content-center">
                         <div class="col-md-2 col-8">
@@ -41,6 +41,30 @@
                             <h5>{_}Podívejte se na aktuálně otevřené pozice jiných společností.<small class="d-block">Na portálu PrávníPozice.cz najdete každý týden desítky nových pracovních nabídek.</small>{/_}</h5>
 
                             <a n:href="Homepage:" class="btn btn-secondary mt-4">Zobrazit aktuální volné pozice</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-soft border-indigo">
+                <div class="card-body" n:snippet="demand">
+                    <div class="row align-items-center justify-content-center">
+                        <div class="col-md-9 text-center text-md-left">
+                            {ifset $sent}
+                                <h5><i class="fal fa-check-circle text-success"></i> {_}Děkujeme za Váš zájem, nabídku Vám zašleme co nejdříve.{/_}</h5>
+                            {else}
+                                <h5>{_}Hledáte právní služby?{/_} <small class="d-block">{_}Využijte zvýhodněné nabídky služeb předních advokátních kanceláří v ČR.{/_}</small></h5>
+
+                                {form demand, class => 'mt-4 ajax'}
+                                    <div class="form-group">
+                                        {input email, class => 'form-control'}
+                                    </div>
+                                    {input send, class => 'btn btn-secondary'}
+                                {/form}
+                            {/ifset}
+                        </div>
+                        <div class="col-md-3 col-8">
+                            <img alt="PrávníPozice.cz" class="pb-4 py-md-4" src="{$basePath}/img/illustrations/questions.svg">
                         </div>
                     </div>
                 </div>

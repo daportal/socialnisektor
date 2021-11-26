@@ -2,6 +2,7 @@
 
 namespace App\Presenters;
 
+use Nette\Application\UI\Form;
 use Nette\Utils\ArrayHash;
 use Nette\Utils\Strings;
 
@@ -55,6 +56,33 @@ final class DirectoryPresenter extends BasePresenter
         }, $this->listings->getOffices());
 
         $this->sendJson(['locations' => array_values($locations)]);
+    }
+
+    public function createComponentDemand() : Form
+    {
+        $form = new Form();
+        $form->setTranslator($this->translator);
+
+        $form->addText('email', 'Zadejte Váš e-mail')
+            ->setHtmlAttribute('placeholder', $this->translator->translate('Zadejte Váš e-mail'))
+            ->setRequired('Zadejte prosím platnou emailovou adresu.')
+            ->addRule(Form::EMAIL, 'Zadejte prosím platnou emailovou adresu.');
+
+        $form->addSubmit('send', 'Poptat právní služby');
+
+        $form->onSuccess[] = [$this, 'demandSubmitted'];
+        return $form;
+    }
+
+    public function demandSubmitted(Form $form, $values) : void
+    {
+        $this->mailer->sendEmail('info@pravnipozice.cz', 'demand', [
+            'email' => $values->email,
+            'page' => (string)$this->getHttpRequest()->getUrl()
+        ]);
+
+        $this->template->sent = true;
+        $this->redrawControl('demand');
     }
 
 }
