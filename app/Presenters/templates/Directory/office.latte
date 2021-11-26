@@ -46,20 +46,25 @@
                 </div>
             </div>
 
-            <div class="card shadow-soft border-indigo">
+            <div class="card shadow-soft bg-gradient-quaternary border-warning">
                 <div class="card-body" n:snippet="demand">
                     <div class="row align-items-center justify-content-center">
                         <div class="col-md-9 text-center text-md-left">
                             {ifset $sent}
-                                <h5><i class="fal fa-check-circle text-success"></i> {_}Děkujeme za Váš zájem, nabídku Vám zašleme co nejdříve.{/_}</h5>
+                                <h5><i class="fal fa-check-circle fa-lg text-success"></i> {_}Děkujeme za Váš zájem, nabídku Vám zašleme co nejdříve.{/_}</h5>
                             {else}
                                 <h5>{_}Hledáte právní služby?{/_} <small class="d-block">{_}Využijte zvýhodněné nabídky služeb předních advokátních kanceláří v ČR.{/_}</small></h5>
 
                                 {form demand, class => 'mt-4 ajax'}
                                     <div class="form-group">
-                                        {input email, class => 'form-control'}
+                                        <div class="input-group input-group-merge border-variant-warning">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text"><i class="fal fa-envelope fa-lg"></i></span>
+                                            </div>
+                                            {input email, class => 'form-control'}
+                                        </div>
                                     </div>
-                                    {input send, class => 'btn btn-secondary'}
+                                    {input send, class => 'btn btn-warning'}
                                 {/form}
                             {/ifset}
                         </div>
