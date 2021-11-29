@@ -42,12 +42,19 @@
 
                                 {form demand, class => 'mt-4 ajax'}
                                     <div class="form-group">
+                                        {input type, class => 'form-control border-variant-warning'}
+                                    </div>
+                                    <div class="form-group">
                                         <div class="input-group input-group-merge border-variant-warning">
                                             <div class="input-group-prepend">
                                                 <span class="input-group-text"><i class="fal fa-envelope fa-lg"></i></span>
                                             </div>
                                             {input email, class => 'form-control'}
                                         </div>
+                                    </div>
+                                    <div class="form-group">
+                                        {label note}
+                                        {input note, class => 'form-control border-variant-warning'}
                                     </div>
                                     {input send, class => 'btn btn-warning'}
                                 {/form}

@@ -9,6 +9,25 @@ use Nette\Utils\Strings;
 final class DirectoryPresenter extends BasePresenter
 {
 
+    const TYPES = [
+        'Procesní právo: Soudní spory',
+        'Rodinné právo: Rozvod, manželské smlouvy, péče o děti',
+        'Občanské právo: Sousedské',
+        'Stavební právo: Development, jednání s úřady a se soudy',
+        'Smluvní právo: Příprava smlouvy, sepis, projednání s protistranou aj.',
+        'Bytové právo: Prodej bytu, koupě bytu, nájem',
+        'Banky a finanční instituce: Jednání s bankami, úvěry a jejich zajištění',
+        'Trestní právo',
+        'Správní právo: Jednání s úřady',
+        'Autorské právo, software aj.',
+        'Patenty, vynálezy, design aj.',
+        'Pracovní právo',
+        'Insolvence, exekuce, oddlužení',
+        'Vymáhání pohledávek',
+        'Vztahy se zahraničím',
+        'Jednání s právníkem protistrany'
+    ];
+
     public function renderOffice(int $ic, string $name)
     {
         $result = $this->listings->getOffice($ic);
@@ -63,6 +82,12 @@ final class DirectoryPresenter extends BasePresenter
         $form = new Form();
         $form->setTranslator($this->translator);
 
+        $form->addSelect('type', '', self::TYPES)
+            ->setPrompt('Vyberte kategorii služeb')
+            ->setRequired('Vyberte kategorii');
+
+        $form->addTextArea('note', 'Podrobnější nástin Vašeho problému (abychom blíže věděli, koho přesně Vám doporučit) - nepovinné');
+
         $form->addText('email', 'Zadejte Váš e-mail')
             ->setHtmlAttribute('placeholder', $this->translator->translate('Zadejte Váš e-mail'))
             ->setRequired('Zadejte prosím platnou emailovou adresu.')
@@ -78,6 +103,8 @@ final class DirectoryPresenter extends BasePresenter
     {
         $this->mailer->sendEmail('info@pravnipozice.cz', 'demand', [
             'email' => $values->email,
+            'type' => self::TYPES[$values->type],
+            'note' => $values->note,
             'page' => (string)$this->getHttpRequest()->getUrl()
         ]);
 
