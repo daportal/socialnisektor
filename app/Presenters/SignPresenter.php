@@ -61,14 +61,16 @@ final class SignPresenter extends BasePresenter
             $this->error('Inzerát nenalezen');
         }
 
-        $defaults = $listing->toArray();
+        $listing->update([
+            'scraped' => null
+        ]);
 
-        unset($defaults['salary_from']);
-        unset($defaults['salary_to']);
+        $this->mailchimp->addContact($listing->user->email, $listing->place, 'zamestnavatel');
 
-        $this['activate']->setDefaults($defaults);
+        $identity = $this->authenticator->updateUser($listing->user_id, ArrayHash::from([ ]));
 
-        $this->template->id = $id;
+        $this->getUser()->login($identity);
+        $this->redirect('Sign:dashboard');
     }
 
     public function renderProfile()
