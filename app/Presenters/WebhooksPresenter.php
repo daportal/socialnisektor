@@ -89,6 +89,7 @@ final class WebhooksPresenter extends BasePresenter
         }
 
         $template->send();
+        exit();
     }
 
 }

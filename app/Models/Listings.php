@@ -260,7 +260,7 @@ final class Listings
     {
         $id = array_search($webalized, self::REGIONS_TRANSFORMED);
 
-        return self::REGIONS[$id];
+        return self::REGIONS[$id] ?? 'Hlavní město Praha';
     }
 
     public function getRandom(int $limit = 10) : array
