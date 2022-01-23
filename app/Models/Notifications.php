@@ -20,7 +20,7 @@ final class Notifications
 
     public function __construct(private Explorer $database)
     {
-        $factory = (new Factory())->withServiceAccount(__DIR__ . '/../app/config/pravnipozice-cz.json');
+        $factory = (new Factory())->withServiceAccount(__DIR__ . '/../config/pravnipozice-cz.json');
         $this->messaging = $factory->createMessaging();
     }
 
