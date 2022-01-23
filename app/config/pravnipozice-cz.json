@@ -1,0 +1,12 @@
+{
+  "type": "service_account",
+  "project_id": "pravnipozice-cz",
+  "private_key_id": "80d4cb446e28e70669c41f1b7a031ac10a9f3b72",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDF7Iuzg1NkbwQu\n6s3rDAjZy46ITE4ugID/MG4gPsHn/FAc0wNPVRk8pcR/bc7IMy8X8wmmuZliJLOw\nyWy8+ldbCl6fAWVe92muWVqq2fbPlMFGEy4F2EPBxvdJak01NNAn+pjSoU6c0pJZ\nzq+fF8ejay70+t6ksQWz4lWtEXno/eWiqNGuSObqquYLIPjEL51UEN3iNX+/8KRa\n8s/FFIe/ZhFAs7X6qBgYo7uZHOIk0O5vpFg+YP8Fa8AfQRePGL+6NUNxeDKEAeuP\nIxB2BWgsmp9SZQYjBdnoAm2sobsZJuDtt+gkQmoW0hM3tMgcQ0Mq20+YHglik4Sj\nLgvNsB23AgMBAAECggEAIMG9+0dUYW5oPFWbH/gdbOJeJBuw4sxczR9YUpjgYcMm\nBSc9SH92jk2HIGnti7/A3w9XvRLBmnclkDA+AWbTV1t3foxuGRIMmRDryxQI36Eo\nfa8F8myxBhymZ62iupgTjVJRwaZ1ysmk9B0bftKiNV8zZdMxTwOHRJbEhEC8sv0r\nq3Ntkq3VZamiEdp0YZaGJhZwETAGQJOeKXyGptb2sOltBIogVQIzekog3zTgeVgu\n6y/TPKVrGoFygIdTOyku531UEFhKT6F2uSaARIRchqIsjl6BJDuj2VFQwcYXROEM\nFIG2B9Ugw1YFElaqHiamv5HnQ/o0PUA12NdxIh40gQKBgQDzg8OLDh7MuJBX+anC\nd0t/ACaHdynLixP1WX3XS0aAH1mAayfg3MyBaC6W2Sk/1ivECwY0Iv+To86PASFh\nDFNJh6c4RaNtgG4Kv4hihL16nARepQ4NYhYyFEWtUCCUwX5VYpXjioHsIytd8ufJ\n95PQCa0w5yZ0p158be2QmMetNwKBgQDQEmJaxHp9PfCAmoK2bFra3tLKdG/rd+gm\nClOtNkC/Oo6vipIgHvFTk7UvGmymQV2D6DGPu66mwQ9FuQ1SHqQ6eunRrysaMh1O\nA92g8vouhJGZOynJBk7OMXscvOAZlhEOW1TwRzYxfmCoxljWDDcm++uyGdT2oj/H\nzvor199TgQKBgD5HT6ZrqRLgjQIC9ximG+fSKQhyQH0vB56zEY0TUmeIHQLL5PoM\nXj0mYOvxhCwwYScVTrPc05J1zWkjd97zIQXoLKsmnEJwGzSigYX4vuDxr+hovCxO\nDrEmIB/QI1UIG4BI4167WLkE0Z2IdyFfMS1+nA2qwFoLSA34q05U1JSHAoGBAMaX\ndWZ6twpIjv6/+lhQ7RqPqBLxtUzCAkIkgx8EdCHQqxUipjugLOd/SGQvzVmVc8MN\nYBh2osin5YK/j9Y8RrVGUVr/3JzBDjVC/Uq7/ktd3nWpAUXMDnVAxudz4lSpZZgV\nVemLnk749xq/TVTnDdDYi2pOu3O3Ajcb9qzX+mCBAoGAQKdfBlx1MZ1v1XVmBzGg\nA6Pbs+jg9rudm6AWREvuX2c6fxGI5kqfJjBZL0qQDs/TgyE86/mgyp5hnwEBU7Ua\nJhYTb0A+Yk9zBwxxRcF+U1zO/38wmteXZFO2zXUFMIG+Sr78T06AzumiGf0liRQ5\n29Dh9d0X9L8wy2vsiSsdxYg=\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-8x157@pravnipozice-cz.iam.gserviceaccount.com",
+  "client_id": "106755221848023341076",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-8x157%40pravnipozice-cz.iam.gserviceaccount.com"
+}

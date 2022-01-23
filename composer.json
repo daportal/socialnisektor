@@ -20,8 +20,6 @@
 		"nette/utils": "^3.0",
 		"latte/latte": "^2.5",
 		"tracy/tracy": "^2.6",
-		"guzzlehttp/guzzle": "~6.0",
-		"wildbit/postmark-php": "^2.11",
 		"aws/aws-sdk-php": "^3.151",
 		"paquettg/php-html-parser": "^3.0",
 		"sonata-project/google-authenticator": "^2.2",
@@ -33,7 +31,12 @@
       	"ext-simplexml": "*",
 		"spatie/icalendar-generator": "^2.3",
 		"stil/gd-text": "^1.1",
-		"chillerlan/php-qrcode": "^4.3"
+		"chillerlan/php-qrcode": "^4.3",
+		"unleash/client": "^1.2",
+		"symfony/cache": "^6.0",
+		"wildbit/postmark-php": "^4.0",
+		"guzzlehttp/guzzle": "^7.0",
+		"kreait/firebase-php": "^6.0"
     },
 	"require-dev": {
 		"nette/tester": "^2.0"

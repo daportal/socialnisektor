@@ -16,8 +16,6 @@
 
 */
 
-@import url('https://fonts.googleapis.com/css?family=Nunito+Sans:300,600,800&display=swap');
-
 // Bootstrap mixins and functions
 @import "bootstrap/mixins";
 @import "bootstrap/functions";
@@ -305,4 +303,15 @@
 #st-1 .st-btn {
   border: 1px solid white !important;
   background-color: transparent !important;
+}
+
+#push-notifications {
+  @media (max-width: breakpoint-max(md, $grid-breakpoints)) {
+    right: 0;
+    left: 0;
+    bottom: 0;
+    min-width: 100%;
+    border-radius: 0 !important;
+    border-width: 1px 0 0 0;
+  }
 }

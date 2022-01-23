@@ -6,6 +6,7 @@ use GuzzleHttp\Client;
 use Nette\Database\Explorer;
 use Nette\Database\Table\ActiveRow;
 use Nette\Database\Table\Selection;
+use Nette\Database\UniqueConstraintViolationException;
 use Nette\Security\AuthenticationException;
 use Nette\Security\IIdentity;
 use Nette\Security\Passwords;
@@ -192,10 +193,15 @@ final class Authenticator implements \Nette\Security\Authenticator
      */
     public function saveNotificationsToken(string $token, ?int $district) : void
     {
-        $this->database->table('notifications')->insert([
-            'token' => $token,
-            'district' => $district
-        ]);
+        try {
+            $this->database->table('notifications')->insert([
+                'token' => $token,
+                'district' => $district,
+                'subscribed_on' => new DateTime()
+            ]);
+        } catch (UniqueConstraintViolationException) {
+
+        }
     }
 
     /**

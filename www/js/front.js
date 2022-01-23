@@ -20,12 +20,6 @@
 $(document).ready(function () {
     $.nette.init();
 
-    // preloader
-    var $preloader = $('.preloader');
-    if($preloader.length) {
-        $preloader.delay(1500).slideUp();
-    }
-
     var $navbarCollapse = $('.navbar-main .collapse');
 
     // Collapse navigation

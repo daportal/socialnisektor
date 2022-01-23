@@ -15,6 +15,9 @@
 	<link rel="icon" type="image/png" sizes="16x16" href="{$basePath}/favicon-16x16.png">
 	<link rel="mask-icon" href="{$basePath}/safari-pinned-tab.svg" color="#5bbad5">
 
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;600;800&display=swap" rel="stylesheet">
 	<link rel="preload" as="font" type="font/woff2" href="{$basePath}/webfonts/fa-light-300.woff2" crossorigin>
 
 	<meta name="msapplication-TileColor" content="#3872d0">
@@ -112,32 +115,6 @@
 	<main>
 		{include content}
 
-		{*}
-		<section class="section section-lg pt-5 pb-4 bg-soft d-print-none">
-			<div class="container">
-				<div class="row">
-					<div class="col-12 text-center mb-5">
-						<h2 class="mb-4">Již přes 100 pracovních nabídek z oblasti práva</h2>
-						<p class="lead mb-5">Mezi naše inzerenty patří:</p>
-
-						<a href="#" class="icon icon-lg text-gray mr-3"><i class="fab fa-mailchimp"></i> </a>
-						<a href="#" class="icon icon-lg text-gray mr-3"><i class="fab fa-cpanel"></i> </a>
-						<a href="#" class="icon icon-lg text-gray mr-3"><i class="fab fa-dhl"></i> </a>
-						<a href="#" class="icon icon-lg text-gray mr-3"><i class="fab fa-github-alt"></i> </a>
-						<a href="#" class="icon icon-lg text-gray mr-3"><i class="fab fa-aws"></i> </a>
-						<a href="#" class="icon icon-lg text-gray"><i class="fab fa-node"></i></a>
-
-					</div>
-					<div class="col-12 text-center">
-						<a n:href="Sign:create" class="btn btn-secondary animate-up-2">
-							<span class="mr-2"><i class="fa fa-plus"></i></span> Vložit inzerát
-						</a>
-					</div>
-				</div>
-
-			</div>
-		</section>
-		{*}
 		<footer class="footer section pb-3 bg-primary text-white overflow-hidden d-print-none">
 			<div class="container">
 				<div class="row">
@@ -150,7 +127,6 @@
 						</p>
 						<div class="mb-3">
 							<a href="https://www.instagram.com/pravnipozice.cz/" target="_blank" class="mr-2"><i class="fab fa-instagram-square fa-3x"></i></a>
-							<a href="https://www.linkedin.com/company/pr%C3%A1vn%C3%ADpozice-cz" class="mr-2" target="_blank"><i class="fab fa-linkedin fa-3x"></i></a>
 							<a href="https://www.facebook.com/juristic.jobs" target="_blank"><i class="fab fa-facebook-square fa-3x"></i></a>
 						</div>
 					</div>
@@ -193,7 +169,13 @@
 		</footer>
 	</main>
 
+	{include parts/notifications.latte}
+
 	<script src="https://nette.github.io/resources/js/3/netteForms.min.js"></script>
+	{if $pushEnabled}
+	<script>const state = {$pushNotifications};</script>
+	<script type="module" src="{$basePath}/js/firebase.js"></script>
+	{/if}
 	<script src="{$basePath}/js/jquery.min.js"></script>
 	<script src="{$basePath}/js/bootstrap.bundle.min.js"></script>
 	{*}<script src="{$basePath}/js/js.cookie.js"></script>{*}

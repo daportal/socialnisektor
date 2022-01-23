@@ -15,6 +15,8 @@ use App\Models\Translator;
 use Nette\Application\UI\Presenter;
 use Nette\Utils\ArrayHash;
 use Nette\Utils\DateTime;
+use Tracy\Debugger;
+use Unleash\Client\Unleash;
 
 abstract class BasePresenter extends Presenter
 {
@@ -43,6 +45,9 @@ abstract class BasePresenter extends Presenter
     /** @var Fakturoid @inject */
     public Fakturoid $fakturoid;
 
+    /** @var Unleash @inject */
+    public Unleash $unleash;
+
     public function beforeRender()
     {
         parent::beforeRender();
@@ -57,6 +62,9 @@ abstract class BasePresenter extends Presenter
         $latte = $this->template->getLatte();
         $this->cdn->injectMacros($latte);
 
+        $this->template->pushEnabled = $this->unleash->isEnabled('push-notifications');
+        $this->template->pushNotifications = $this->getSession('push')->state;
+
         if ($this->getUser()->isLoggedIn() && $this->getUser()->getIdentity()->paid != 0 && $this->getUser()->getIdentity()->expiration <= new DateTime()) {
             $identity = $this->authenticator->updateUser($this->getUser()->getId(), ArrayHash::from(['paid' => 0]));
             $this->getUser()->login($identity);
@@ -65,6 +73,7 @@ abstract class BasePresenter extends Presenter
 
     public function handleSaveToken() : void
     {
+        $this->getSession('push')->state = 1;
         $this->authenticator->saveNotificationsToken($this->getRequest()->getPost('token'), null);
         $this->sendJson([]);
     }
@@ -79,6 +88,11 @@ abstract class BasePresenter extends Presenter
     {
         $result = $this->authenticator->checkNotificationsToken($this->getRequest()->getPost('token'));
         $this->sendJson(['status' => $result]);
+    }
+
+    public function handleDenyToken() : void
+    {
+        $this->getSession('push')->state = -1;
     }
 
     public function handleResendVerify() : void

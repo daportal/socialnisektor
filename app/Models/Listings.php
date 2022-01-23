@@ -60,7 +60,8 @@ final class Listings
             'salary_from' => $values->no_salary ? 0 : $values->salary_from,
             'salary_to' => $values->no_salary ? 0 : $values->salary_to,
             'hourly' => $values->hourly,
-            'content' => $this->normalizeHtml($values->content)
+            'content' => $this->normalizeHtml($values->content),
+            'new' => 1
         ])->getPrimary();
 
         if (!$this->user->isLoggedIn()) {
