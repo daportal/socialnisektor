@@ -39,7 +39,6 @@ final class Notifications
             $message->withNotification(
                 Notification::create($title, $body)
             );
-            $message->withHighestPossiblePriority();
             $message->withWebPushConfig(WebPushConfig::fromArray([
                 'notification' => [
                     'title' => $title,
