@@ -170,11 +170,11 @@
     const TOAST_LABEL = {_'Někdo si prohlédl nabídku'};
 
     $(function() {
-         $('.toast').toast({
+         $('.toasts .toast').toast({
              delay: 15000
          });
 
-         $('.toast').on('hidden.bs.toast', function () {
+         $('.toasts .toast').on('hidden.bs.toast', function () {
              $(this).remove();
          });
 
@@ -215,11 +215,11 @@
                              )
                      );
 
-                     $('.toast').toast({
+                     $('.toasts .toast').toast({
                          delay: 20000
                      });
 
-                     $('.toast:not(.show):last').toast('show');
+                     $('.toasts .toast:not(.show):last').toast('show');
                  }
              });
          }, 10000);
