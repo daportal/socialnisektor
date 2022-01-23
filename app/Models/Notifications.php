@@ -37,12 +37,13 @@ final class Notifications
             $message = CloudMessage::new();
 
             $message->withNotification(
-                Notification::create($title, $body)
+                Notification::create($title, $body, 'https://pravnipozice.cz/apple-touch-icon.png')
             );
             $message->withWebPushConfig(WebPushConfig::fromArray([
                 'notification' => [
                     'title' => $title,
                     'body' => $body,
+                    'icon' => 'https://pravnipozice.cz/apple-touch-icon.png',
                     'requireInteraction' => true,
                 ],
                 'fcm_options' => [
