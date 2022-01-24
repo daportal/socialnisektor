@@ -620,6 +620,8 @@ final class SignPresenter extends BasePresenter
             ->setHtmlAttribute('placeholder', 'https://linkedin.com/priklad.firmy')
             ->addRule(Form::URL, 'Linkedin musí být validní URL adresa.');
 
+        $form->addText('contact', 'Kontaktní osoba');
+
         $form->addSubmit('save');
 
         $form->setDefaults($this->getUser()->getIdentity()->data);
