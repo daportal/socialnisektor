@@ -6,6 +6,7 @@ use Kreait\Firebase\Contract\Messaging;
 use Kreait\Firebase\Factory;
 use Kreait\Firebase\Messaging\CloudMessage;
 use Kreait\Firebase\Messaging\Notification;
+use Kreait\Firebase\Messaging\RawMessageFromArray;
 use Kreait\Firebase\Messaging\WebPushConfig;
 use Nette\Database\Explorer;
 use Nette\SmartObject;
@@ -33,22 +34,30 @@ final class Notifications
                 ->limit(500, $offset)
                 ->fetchPairs('token', 'token');
 
-            $message = CloudMessage::new();
-
-            $message->withNotification(
-                Notification::create($title, $body, 'https://pravnipozice.cz/apple-touch-icon.png')
-            );
-            $message->withWebPushConfig(WebPushConfig::fromArray([
+            $message = new RawMessageFromArray([
                 'notification' => [
                     'title' => $title,
                     'body' => $body,
-                    'icon' => 'https://pravnipozice.cz/apple-touch-icon.png',
-                    'requireInteraction' => true,
+                    'image' => 'https://pravnipozice.cz/apple-touch-icon.png',
                 ],
-                'fcm_options' => [
-                    'link' => 'https://pravnipozice/d/' . $id
+                'webpush' => [
+                    'notification' => [
+                        'title' => $title,
+                        'body' => $body,
+                        'icon' => 'https://pravnipozice.cz/apple-touch-icon.png',
+                        'requireInteraction' => true,
+                        'actions' => [ ['title' => 'Zobrazit', 'action' => 'https://pravnipozice.cz/d/' . $id] ]
+                    ],
+                    'fcm_options' => [
+                        'link' => 'https://pravnipozice.cz/d/' . $id
+                    ]
+                ],
+                'data' => [
+                    'title' => $title,
+                    'icon' => 'https://pravnipozice.cz/apple-touch-icon.png',
+                    'action' => 'https://pravnipozice.cz/d/' . $id
                 ]
-            ]));
+            ]);
 
             $result = $this->messaging->sendMulticast($message, array_keys($tokens));
 

@@ -233,6 +233,12 @@
   border-bottom: 2px solid #25549f;
 }
 
+.navbar-brand {
+  img {
+    image-rendering: -webkit-optimize-contrast;
+  }
+}
+
 .bg-jobs {
   &:before {
     display: block;

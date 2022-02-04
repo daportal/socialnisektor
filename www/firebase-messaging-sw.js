@@ -14,8 +14,41 @@ var firebaseConfig = {
 
 firebase.initializeApp(firebaseConfig);
 
-const messaging = firebase.messaging();
+if (firebase.messaging.isSupported()) {
+    const messaging = firebase.messaging();
 
-messaging.onBackgroundMessage((payload) => {
-    console.log('Received background message ', payload);
+    messaging.onBackgroundMessage((payload) => {
+        console.log(payload);
+    });
+}
+
+self.addEventListener('notificationclick', function(event) {
+    console.log('notification click');
+
+    const clickedNotification = event.notification;
+    clickedNotification.close();
+
+    var url = 'https://pravnipozice.cz';
+
+    event.waitUntil(
+        clients.matchAll({type: 'window'}).then( windowClients => {
+            if (event.action !== '') {
+                url = event.action;
+            } else if (event.notification.actions.length > 0) {
+                url = event.notification.actions[0].action;
+            }
+
+            for (var i = 0; i < windowClients.length; i++) {
+                var client = windowClients[i];
+
+                if (client.url === url && 'focus' in client) {
+                    return client.focus();
+                }
+            }
+
+            if (clients.openWindow) {
+                return clients.openWindow(url + '?utm_source=notification');
+            }
+        })
+    );
 });

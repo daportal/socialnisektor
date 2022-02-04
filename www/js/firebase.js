@@ -43,4 +43,7 @@ if (state === null) {
     requestToken();
 }
 
-onMessage(messaging, (payload) => {});
+onMessage(messaging, (payload) => {
+    console.log('Message received. ', payload);
+    //FBase.push.swRegistration.showNotification(payload.notification.title, options);
+});
