@@ -14,7 +14,7 @@ $notifications = $container->getByType(\App\Models\Notifications::class);
 
 $notify = $database->table('listings')->where([
     'new' => 1,
-]);
+])->limit(1);
 
 foreach ($notify as $new) {
     if ($new->user->verified === 1) {
