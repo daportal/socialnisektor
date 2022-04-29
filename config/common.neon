@@ -56,7 +56,7 @@ nettrine.orm:
 	entityManagerDecoratorClass: App\Models\Database\EntityManager
 	configuration:
 		entityListenerResolver: App\Models\Database\ListenerResolver
-		autoGenerateProxyClasses: %debugMode%
+		autoGenerateProxyClasses: true
 
 nettrine.orm.attributes:
 	mapping:
