@@ -37,20 +37,20 @@ sentry:
         dsn: "https://1d8001fef67c4428a75ff13396f54a5c@o694795.ingest.sentry.io/5775246"
 
 database:
-	dsn: 'mysql:host=%db.host%:%db.port%;dbname=%db.name%'
-	user: %db.user%
-	password: %db.password%
+	dsn: 'mysql:host=%db_host%:%db_port%;dbname=%db_name%'
+	user: %db_user%
+	password: %db_password%
 
 nettrine.dbal:
     debug:
         panel: %debugMode%
     connection:
         driver: 'mysqli'
-        host: %db.host%
-        user: %db.user%
-        password: %db.password%
-        dbname: %db.name%
-        port: %db.port%
+        host: %db_host%
+        user: %db_user%
+        password: %db_password%
+        dbname: %db_name%
+        port: %db_port%
 
 nettrine.orm:
 	entityManagerDecoratorClass: App\Models\Database\EntityManager
