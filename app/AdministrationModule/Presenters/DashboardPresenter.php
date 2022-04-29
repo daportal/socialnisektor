@@ -3,9 +3,15 @@
 namespace App\AdministrationModule\Presenters;
 
 use App\Models\Authenticator;
+use App\Models\Database\Entity\Listing;
+use App\Models\Database\Entity\User;
+use App\Models\Database\EntityManager;
 use App\Models\Listings;
 use App\Models\ThePay;
+use Doctrine\Common\Collections\Criteria;
 use Nette\Application\UI\Form;
+use Nette\DI\Attributes\Inject;
+use Nette\Utils\DateTime;
 
 final class DashboardPresenter extends BasePresenter
 {
@@ -18,8 +24,8 @@ final class DashboardPresenter extends BasePresenter
     /** @var Listings @inject */
     public $listings;
 
-    /** @var ThePay @inject */
-    public $thePay;
+    #[Inject]
+    public EntityManager $entityManager;
 
     public function beforeRender()
     {
@@ -29,12 +35,12 @@ final class DashboardPresenter extends BasePresenter
 
     public function actionDefault()
     {
-        $this->template->users = $this->users->getList()->order('registered DESC');
+        $this->template->users = $this->entityManager->getUserRepository()->findBy([], ['registered' => 'desc']);
     }
 
     public function actionListings()
     {
-        $this->template->listings = $this->listings->getAll(false, false);
+        $this->template->listings = $this->entityManager->getListingsRepository()->findAll();
     }
 
     public function renderListings()
@@ -50,8 +56,7 @@ final class DashboardPresenter extends BasePresenter
 
     public function renderDetail(int $id)
     {
-        $this->template->item = $this->users->get($id);
-        $this->template->listings = $this->listings->getUserListings($id);
+        $this->template->item = $this->entityManager->getUserRepository()->find($id);
     }
 
     public function renderInvoice(int $id)
@@ -61,14 +66,26 @@ final class DashboardPresenter extends BasePresenter
 
     public function handleActivate(int $listing_id)
     {
-        $this->listings->promote($listing_id);
+        /** @var Listing $listing */
+        $listing = $this->entityManager->getRepository(Listing::class)->find($listing_id);
+
+        $expiration = new DateTime();
+        $expiration->add(new \DateInterval('P30D'));
+
+        $listing->setPromoted($expiration);
+        $this->entityManager->flush();
 
         $this->redirect('this');
     }
 
     public function handleVerify(int $id)
     {
-        $this->users->get($id)->update(['verified' => 1]);
+        /** @var User $user */
+        $user = $this->entityManager->getUserRepository()->find($id);
+        $user->setVerified(true);
+
+        $this->entityManager->flush();
+
         $this->redirect('this');
     }
 
@@ -86,7 +103,7 @@ final class DashboardPresenter extends BasePresenter
 
     public function searchSubmitted(Form $form, $values) : void
     {
-        $this->template->users = $this->users->getList()->where('email LIKE ?', "%{$values->term}%")->order('registered DESC');
+        $this->template->users = $this->entityManager->getUserRepository()->findByEmail($values->term);
 
         $this->redrawControl('results');
     }
@@ -106,7 +123,7 @@ final class DashboardPresenter extends BasePresenter
 
     public function filtersSubmitted(Form $form, $values) : void
     {
-        $this->template->listings = $this->listings->getAll($values->promoted, $values->scraped);
+        $this->template->listings = $this->entityManager->getListingsRepository()->findAll();
 
         $this->redrawControl('results');
     }

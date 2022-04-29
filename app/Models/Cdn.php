@@ -15,32 +15,15 @@ final class Cdn
 {
     use SmartObject;
 
-    /** @var string */
-    private string $bucket;
+    public function __construct(
+        private string $bucket,
+        private string $endpoint,
+        private string $key,
+        private string $secret,
+        private string $region,
+        private string $cdn_bucket
+    ) {
 
-    /** @var string */
-    private string $endpoint;
-
-    /** @var string */
-    private string $key;
-
-    /** @var string */
-    private string $secret;
-
-    /** @var string */
-    private string $region;
-
-    /** @var string */
-    private string $cdn_bucket;
-
-    public function __construct()
-    {
-        $this->bucket = 'pravnipozice-cz';
-        $this->endpoint = 'https://ams3.digitaloceanspaces.com';
-        $this->key = 'EWOEGTTZ36OFGHWVF4I3';
-        $this->secret = '35qj7LlDAH8ZZ76QEE4vg4wKtRaK3ynGMNbNqH9sEMQ';
-        $this->region = 'ams3';
-        $this->cdn_bucket = 'ventuco-europe';
     }
 
     public function upload(string $key, string $file, string $contentType = '') : void
@@ -82,13 +65,11 @@ final class Cdn
     {
         $macroSet = new MacroSet($latte->getCompiler());
 
-        $cdn_bucket = $this->cdn_bucket;
-        $region = $this->region;
         $bucket = $this->bucket;
 
         $macroSet->addMacro(
             'asset',
-            function (MacroNode $node, PhpWriter $writer) use ($cdn_bucket, $bucket, $region) {
+            function (MacroNode $node, PhpWriter $writer) use ($bucket) {
                 return $writer->write('$args = %node.array; echo "https://cdn.pravnipozice.cz/'.$bucket.'/$args[0]";');
             },
             ''

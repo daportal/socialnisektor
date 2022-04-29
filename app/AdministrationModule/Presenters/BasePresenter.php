@@ -6,17 +6,18 @@ use App\Models\AdminAuthenticator;
 use App\Models\Cdn;
 use App\Models\Settings;
 use Nette\Application\UI\Presenter;
+use Nette\DI\Attributes\Inject;
 
 abstract class BasePresenter extends Presenter
 {
 
-    /** @var AdminAuthenticator @inject */
+    #[Inject]
     public AdminAuthenticator $authenticator;
 
-    /** @var Cdn @inject */
+    #[Inject]
     public Cdn $cdn;
 
-    /** @var Settings @inject */
+    #[Inject]
     public Settings $settings;
 
     public function checkRequirements($element): void

@@ -5,9 +5,9 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-12 col-md-10 text-center">
-                    <h1 class="display-3 mb-3">{_}Můj profil{/_}</h1>
+                    <h1 class="display-3 mb-3">{translate}Můj profil{/translate}</h1>
                     <p class="lead px-5">
-                        {_}Správa a nastavení uživatelského profilu{/_}
+                        {translate}Správa a nastavení uživatelského profilu{/translate}
                     </p>
                 </div>
             </div>
@@ -15,9 +15,9 @@
     </section>
     {if $user->isLoggedIn() && !$user->getIdentity()->verified}
         <div class="alert alert-warning alert-main mb-0 text-center font-weight-bold">
-            {_}Váš email nebyl doposud ověřen! Prosím ověřte váš email kliknutím na odkaz, který jsme právě zaslali na váš email. Po ověření budou vaše inzeráty publikovány.{/_}
+            {translate}Váš email nebyl doposud ověřen! Prosím ověřte váš email kliknutím na odkaz, který jsme právě zaslali na váš email. Po ověření budou vaše inzeráty publikovány.{/translate}
 
-            <a n:href="resendVerify!" class="btn btn-outline-white btn-sm ml-2">{_}Poslat ověřovací email znovu{/_}</a>
+            <a n:href="resendVerify!" class="btn btn-outline-white btn-sm ml-2">{translate}Poslat ověřovací email znovu{/translate}</a>
         </div>
     {/if}
 
@@ -113,7 +113,7 @@
                                     </div>
                                     <div class="col-md-5">
                                         {if @file($presenter->cdn->getAsset('logos/' . $user->getId() . '.png'))}
-                                            <img class="img-fluid" src="{asset 'logos/' . $user->getId() . '.png'}">
+                                            <img class="img-fluid w-50 mb-5" src="{asset 'logos/' . $user->getId() . '.png'}">
                                         {/if}
                                         <div class="form-group">
                                             {label image /}

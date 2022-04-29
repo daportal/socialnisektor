@@ -6,47 +6,57 @@ namespace App\Presenters;
 
 use App\Models\Authenticator;
 use App\Models\Cdn;
+use App\Models\Database\EntityManager;
 use App\Models\Fakturoid;
 use App\Models\Listings;
 use App\Models\Mailer;
+use App\Models\Notifications;
 use App\Models\Recaptcha;
 use App\Models\Settings;
 use App\Models\Translator;
 use Nette\Application\UI\Presenter;
-use Nette\Utils\ArrayHash;
-use Nette\Utils\DateTime;
-use Tracy\Debugger;
+use Nette\DI\Attributes\Inject;
+use Nette\Security\Passwords;
 use Unleash\Client\Unleash;
 
 abstract class BasePresenter extends Presenter
 {
 
-    /** @var Authenticator @inject */
+    #[Inject]
     public Authenticator $authenticator;
 
-    /** @var Listings @inject */
+    #[Inject]
     public Listings $listings;
 
-    /** @var Recaptcha @inject */
+    #[Inject]
     public Recaptcha $recaptcha;
 
-    /** @var Settings @inject */
+    #[Inject]
     public Settings $settings;
 
-    /** @var Mailer @inject */
+    #[Inject]
     public Mailer $mailer;
 
-    /** @var Cdn @inject */
+    #[Inject]
     public Cdn $cdn;
 
-    /** @var Translator @inject */
+    #[Inject]
     public Translator $translator;
 
-    /** @var Fakturoid @inject */
+    #[Inject]
     public Fakturoid $fakturoid;
 
-    /** @var Unleash @inject */
+    #[Inject]
     public Unleash $unleash;
+
+    #[Inject]
+    public EntityManager $entityManager;
+
+    #[Inject]
+    public Passwords $passwords;
+
+    #[Inject]
+    public Notifications $notifications;
 
     public function beforeRender()
     {
@@ -64,43 +74,38 @@ abstract class BasePresenter extends Presenter
 
         $this->template->pushEnabled = $this->unleash->isEnabled('push-notifications');
         $this->template->pushNotifications = $this->getSession('push')->state;
-
-        if ($this->getUser()->isLoggedIn() && $this->getUser()->getIdentity()->paid != 0 && $this->getUser()->getIdentity()->expiration <= new DateTime()) {
-            $identity = $this->authenticator->updateUser($this->getUser()->getId(), ArrayHash::from(['paid' => 0]));
-            $this->getUser()->login($identity);
-        }
     }
 
-    public function handleSaveToken() : void
+    public function handleSaveToken(): void
     {
         $this->getSession('push')->state = 1;
-        $this->authenticator->saveNotificationsToken($this->getRequest()->getPost('token'), null);
+        $this->notifications->saveNotificationsToken($this->getRequest()->getPost('token'), null);
         $this->sendJson([]);
     }
 
-    public function handleDeleteToken() : void
+    public function handleDeleteToken(): void
     {
-        $this->authenticator->deleteNotificationsToken($this->getRequest()->getPost('token'));
+        $this->notifications->deleteNotificationsToken($this->getRequest()->getPost('token'));
         $this->sendJson([]);
     }
 
-    public function handleCheckToken() : void
+    public function handleCheckToken(): void
     {
-        $result = $this->authenticator->checkNotificationsToken($this->getRequest()->getPost('token'));
+        $result = $this->notifications->checkNotificationsToken($this->getRequest()->getPost('token'));
         $this->sendJson(['status' => $result]);
     }
 
-    public function handleDenyToken() : void
+    public function handleDenyToken(): void
     {
         $this->getSession('push')->state = -1;
     }
 
-    public function handleResendVerify() : void
+    public function handleResendVerify(): void
     {
         $token = $this->authenticator->createVerification($this->getUser()->getId());
-
         $this->mailer->sendEmail($this->getUser()->getIdentity()->email, intval($this->settings['verificationEmail']), ['token' => $token]);
 
+        $this->flashMessage('Ověřovací e-mail byl odeslán na Vaši adresu, zkontrolujte prosím svou schránku.', 'success');
         $this->redirect('this');
     }
 

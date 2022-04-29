@@ -1,50 +1,49 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Presenters;
 
+use App\Models\Database\Entity\Invoice;
+use App\Models\Database\Entity\Listing;
+use App\Models\Database\Entity\User;
+use App\Models\Database\Entity\UserRecovery;
+use App\Models\Database\Entity\UserVerification;
+use App\Models\Fakturoid;
 use App\Models\Listings;
 use App\Models\Mailchimp;
-use App\Models\Mailer;
-use App\Models\MissingPasswordException;
-use App\Models\PaymentResultException;
 use App\Models\Scrapers\Juristic;
-use App\Models\ThePay;
 use Nette\Application\UI\Form;
 use Nette\Database\UniqueConstraintViolationException;
+use Nette\DI\Attributes\Inject;
 use Nette\Http\IResponse;
 use Nette\Http\Url;
 use Nette\Security\AuthenticationException;
 use Nette\Utils\ArrayHash;
-use Nette\Utils\DateTime;
 use Nette\Utils\Image;
 use Nette\Utils\Validators;
-use PHPHtmlParser\Dom;
 use Tracy\Debugger;
 use Tracy\ILogger;
 
 final class SignPresenter extends BasePresenter
 {
 
-    /** @var ThePay @inject */
-    public ThePay $thePay;
-
-    /** @var Mailer @inject */
-    public Mailer $mailer;
-
-    /** @var Mailchimp @inject */
+    #[Inject]
     public Mailchimp $mailchimp;
 
-    /** @var Juristic @inject */
+    #[Inject]
     public Juristic $juristic;
 
-    public function actionCreate()
+    public function renderCreate(int $type = 1)
     {
+        $this->template->price = Fakturoid::BASE_PRICE;
 
+        $this['create']['type']->setDefaultValue($type);
     }
 
     public function renderDelete(string $id)
     {
-        $listing = $this->listings->getByToken($id);
+        $listing = $this->entityManager->getListingsRepository()->findBy(['token' => $id]);
 
         if (!$listing) {
             $this->error('Inzerát nenalezen');
@@ -55,7 +54,7 @@ final class SignPresenter extends BasePresenter
 
     public function renderActivate(string $id)
     {
-        $listing = $this->listings->getByToken($id);
+        $listing = $this->entityManager->getListingsRepository()->findBy(['token' => $id]);
 
         if (!$listing) {
             $this->error('Inzerát nenalezen');
@@ -67,32 +66,49 @@ final class SignPresenter extends BasePresenter
 
         $this->mailchimp->addContact($listing->user->email, $listing->place, 'zamestnavatel');
 
-        $identity = $this->authenticator->updateUser($listing->user_id, ArrayHash::from([ ]));
+        /** @var User $user */
+        $user = $this->entityManager->getUserRepository()->find($listing->user_id);
 
-        $this->getUser()->login($identity);
+        $this->getUser()->login($user->toIdentity());
         $this->redirect('Sign:dashboard');
     }
 
-    public function renderProfile()
+    public function actionProfile()
     {
         if (!$this->getUser()->isLoggedIn()) {
             $this->redirect('Sign:in');
         }
-
-        $this->template->invoices = $this->thePay->getInvoices($this->getUser()->getId());
     }
 
-    public function renderPromote($id)
+    public function actionSetup()
+    {
+        if (!$this->getUser()->isLoggedIn()) {
+            $this->redirect('Sign:in');
+        }
+    }
+
+    public function renderPromote(int $id, ?int $period = null)
     {
         if (!$this->getUser()->isLoggedIn()) {
             $this->redirect('Sign:in');
         }
 
-        try {
-            $this->template->listing = $listing = $this->listings->get($id);
-        } catch (\Exception $ex) {
-            $this->error($ex->getMessage(), IResponse::S404_NOT_FOUND);
+        $periods = [4, 7, 10, 14, 21, 30];
+
+        if (!$period || !in_array($period, $periods)) {
+            $period = 4;
         }
+
+        $price = (Fakturoid::BASE_PRICE - (array_search($period, $periods) * 10)) * $period;
+        $listing = $this->entityManager->getListingsRepository()->find($id);
+
+        if (!$listing || $listing->getUser()->getId() !== $this->getUser()->getId()) {
+            $this->error();
+        }
+
+        $this->template->listing = $listing;
+        $this->template->period = $period;
+        $this->template->price = $price;
     }
 
     public function renderEdit($id)
@@ -102,7 +118,7 @@ final class SignPresenter extends BasePresenter
         }
 
         try {
-            $this->template->listing = $listing = $this->listings->get($id);
+            $this->template->listing = $listing = $this->entityManager->getListingsRepository()->find($id);
         } catch (\Exception $ex) {
             $this->error($ex->getMessage(), IResponse::S404_NOT_FOUND);
         }
@@ -120,12 +136,7 @@ final class SignPresenter extends BasePresenter
             $this->redirect('Sign:in');
         }
 
-        $this->template->listings = $this->listings->getUserListings();
-    }
-
-    public function renderPre(int $id)
-    {
-        $this->template->listings = $this->listings->getUserListings($id);
+        $this->template->listings = $this->entityManager->getListingsRepository()->findBy(['user' => $this->getUser()->getId()]);
     }
 
     public function handleDelete(int $id)
@@ -134,17 +145,16 @@ final class SignPresenter extends BasePresenter
             $this->redirect('Sign:in');
         }
 
-        $this->listings->delete($id);
+        $listing = $this->entityManager->getListingsRepository()->find($id);
+
+        if ($listing->getUser()->getId() !== $this->getUser()->getId()) {
+            $this->error();
+        }
+
+        $this->entityManager->remove($listing);
 
         $this->flashMessage('Inzerát byl odstraněn', 'info');
         $this->redirect('this');
-    }
-
-    public function actionSetup()
-    {
-        if (!$this->getUser()->isLoggedIn()) {
-            $this->redirect('Sign:in');
-        }
     }
 
     public function actionOut()
@@ -153,38 +163,26 @@ final class SignPresenter extends BasePresenter
         $this->redirect('Homepage:');
     }
 
-    public function actionVerify($id)
+    public function actionVerify(string $id)
     {
-        $state = $this->authenticator->verify($id);
+        /** @var User $user */
+        $user = $this->entityManager->getUserRepository()->find($this->getUser()->getId());
 
-        $this->template->state = $state;
+        /** @var UserVerification $verification */
+        $verification = $this->entityManager->getRepository(UserVerification::class)->findOneBy(['token' => $id]);
 
-        if ($this->getUser()->isLoggedIn()) {
-            $identity = $this->authenticator->updateUser($this->getUser()->getId(), ArrayHash::from([]));
-            $this->getUser()->login($identity);
+        if ($verification) {
+            $user->setVerified(true);
+            $this->entityManager->flush();
         }
+
+        $this->getUser()->login($user->toIdentity());
 
         $this->flashMessage('Váš email byl úspěšně ověřen.', 'success');
         $this->redirect('Sign:dashboard');
     }
 
-    public function renderPay(int $id)
-    {
-        if (!$this->getUser()->isLoggedIn()) {
-            $this->redirect('Sign:in');
-        }
-
-        if ($this->getSession('promo')->value !== null) {
-            $price = ThePay::PLAN_1_SALE;
-        } else {
-            $price = ThePay::PLAN_1;
-        }
-
-        $this->template->id = $id;
-        $this->template->price = $price;
-    }
-
-    public function handleLoadAres()
+    public function handleLoadAres(): void
     {
         $ic = $this->getHttpRequest()->getPost('ic');
 
@@ -193,82 +191,9 @@ final class SignPresenter extends BasePresenter
         $this->sendJson([ 'result' => $result ]);
     }
 
-    public function renderPayment()
-    {
-        if (!$this->getUser()->isLoggedIn()) {
-            $this->redirect('Sign:in');
-        }
-
-        try {
-            $result = $this->thePay->process($_REQUEST);
-
-            if ($result) {
-                $identity = $this->authenticator->updateUser($this->getUser()->getId(), ArrayHash::from([]));
-                $this->getUser()->login($identity);
-            }
-
-            $this->flashMessage('Platba byla úspěšně provedena. Doklad o zaplacení naleznete ve svém profilu.', 'success');
-        } catch (\TpInvalidSignatureException $ex) {
-            $this->flashMessage('Platbu se nepodařilo ověřit, kontaktujte prosím podporu.', 'danger');
-        } catch (PaymentResultException $ex) {
-            $this->flashMessage($ex->getMessage(), 'warning');
-        }
-
-        $this->getSession('promo')->remove();
-    }
-
-    public function renderInvoice(int $id)
-    {
-        if (!$this->getUser()->isLoggedIn()) {
-            $this->redirect('Sign:in');
-        }
-
-        $this->template->invoice = $invoice = $this->thePay->getInvoice($id);
-
-        if (!$invoice || $invoice->user_id !== $this->getUser()->getId()) {
-            $this->redirect('Homepage:');
-        }
-    }
-
-    public function renderPromo()
-    {
-        $this->redirect('Homepage:pricing');
-    }
-
-    protected function createComponentPromo() : Form
-    {
-        $form = new Form();
-
-        $form->addText('code', 'Promo kód')
-            ->setRequired('Musíte zadat promo kód.');
-
-        $form->addSubmit('submit');
-
-        $form->onSuccess[] = [$this, 'promoSubmitted'];
-        return $form;
-    }
-
-    public function promoSubmitted(Form $form, ArrayHash $values) : void
-    {
-        $result = $this->authenticator->checkPromo($values->code);
-
-        if (!$result) {
-            $this->flashMessage('Tento promokód neexistuje nebo již byl použit.', 'danger');
-            $this->redirect('this');
-        }
-
-        $expiration = new DateTime();
-        $expiration->add(new \DateInterval('P14D'));
-        $identity = $this->authenticator->updateUser($this->getUser()->getId(), ArrayHash::from(['paid' => 1, 'expiration' => $expiration]));
-        $this->getUser()->login($identity);
-
-        $this->flashMessage('Promokód byl úspěšně aktivován.', 'success');
-        $this->redirect('Sign:dashboard');
-    }
-
     public function renderRecovery(string $id)
     {
-        $request = $this->authenticator->verifyRecovery($id);
+        $request = $this->entityManager->getRepository(UserRecovery::class)->findOneBy(['token' => $id]);
 
         if (!$request) {
             $this->error('Nesprávný token.', IResponse::S400_BAD_REQUEST);
@@ -277,16 +202,13 @@ final class SignPresenter extends BasePresenter
         $this->template->token = $id;
     }
 
-    public function handleCheckEmail($email)
+    public function handleCheckEmail(): void
     {
-        $this->sendJson([
-            'status' => $this->authenticator->checkEmail($email)
-        ]);
-    }
+        $email = $this->getRequest()->getPost('email');
 
-    public function actionTest()
-    {
-        $this->juristic->scrape();
+        $this->sendJson([
+            'status' => (bool)$this->entityManager->getUserRepository()->findOneByEmail($email)
+        ]);
     }
 
     public function handleImport()
@@ -380,7 +302,7 @@ final class SignPresenter extends BasePresenter
 
     public function activateSubmitted(Form $form, $values) : void
     {
-        $listing = $this->listings->getByToken($values->id);
+        $listing = $this->entityManager->getListingsRepository()->findBy(['token' => $id]);
 
         if (!$listing) {
             $this->error('Inzerát nenalezen');
@@ -400,9 +322,13 @@ final class SignPresenter extends BasePresenter
 
         $this->mailchimp->addContact($listing->user->email, $listing->place, 'zamestnavatel');
 
-        $identity = $this->authenticator->updateUser($listing->user_id, ArrayHash::from(['company' => $values->company]));
+        /** @var User $user */
+        $user = $this->entityManager->getUserRepository()->find($listing->user_id);
+        $user->setCompany($values->company);
 
-        $this->getUser()->login($identity);
+        $this->entityManager->flush();
+
+        $this->getUser()->login($user->toIdentity());
         $this->redirect('Sign:dashboard');
     }
 
@@ -413,10 +339,12 @@ final class SignPresenter extends BasePresenter
         $form->addHidden('id');
         $form->addHidden('token');
 
+        $form->addSelect('type', 'Kategorie', Listings::TYPES);
+
         $form->addEmail('email', 'Email')
             ->setHtmlAttribute('placeholder', 'email@priklad.cz')
             ->setRequired('Musíte zadat platnou emailovou adresu.')
-            ->addRule(Form::EMAIL, 'Musíte zadat platnou emailovou adresu.');
+            ->addRule($form::EMAIL, 'Musíte zadat platnou emailovou adresu.');
 
         $form->addText('phone', 'Telefon')
             ->setHtmlAttribute('placeholder', '+420 777 888 999');
@@ -427,35 +355,35 @@ final class SignPresenter extends BasePresenter
         $form->addText('title', 'Titulek inzerátu')
             ->setHtmlAttribute('placeholder', 'Hledáme posilu do přátelského kolektivu renomované AK')
             ->setRequired('Musíte zadat titulek inzerátu.')
-            ->addRule(Form::MAX_LENGTH, 'Maximální délka popisku je %d znaků.', 140);
+            ->addRule($form::MAX_LENGTH, 'Maximální délka popisku je %d znaků.', 140);
 
         $form->addText('company', 'Kdo hledá')
             ->setHtmlAttribute('placeholder', 'Firma s.r.o.')
             ->setRequired('Musíte zadat název společnosti/organizace.')
-            ->addRule(Form::MAX_LENGTH, 'Maximální délka popisku je %d znaků.', 250);
+            ->addRule($form::MAX_LENGTH, 'Maximální délka popisku je %d znaků.', 250);
 
         $form->addText('jobtitle', 'Název pozice')
             ->setHtmlAttribute('placeholder', 'Advokátní koncipient')
             ->setRequired('Musíte zadat název pozice.')
-            ->addRule(Form::MAX_LENGTH, 'Maximální délka názvu pozice je %d znaků.', 80);
+            ->addRule($form::MAX_LENGTH, 'Maximální délka názvu pozice je %d znaků.', 80);
 
         $form->addTextArea('desc', 'Úvodní popisek', 10, 5)
             ->setRequired('Musíte zadat popisek.')
-            ->addRule(Form::MAX_LENGTH, 'Maximální délka úvodního popisku je %d znaků.', 350);
+            ->addRule($form::MAX_LENGTH, 'Maximální délka úvodního popisku je %d znaků.', 350);
 
         $form->addSelect('place', 'Místo výkonu práce')
             ->setItems(Listings::REGIONS, false)
             ->setHtmlAttribute('placeholder', 'Praha')
             ->setRequired('Musíte uvést místo výkonu práce.')
-            ->addRule(Form::MAX_LENGTH, 'Maximální délka místa výkonu práce je %d znaků.', 160);
+            ->addRule($form::MAX_LENGTH, 'Maximální délka místa výkonu práce je %d znaků.', 160);
 
         $form->addHidden('salary_from', '30000')
             ->setRequired(false)
-            ->addRule(Form::INTEGER, 'Mzdové rozpětí musí být celé číslo.');
+            ->addRule($form::INTEGER, 'Mzdové rozpětí musí být celé číslo.');
 
         $form->addHidden('salary_to', '45000')
             ->setRequired(false)
-            ->addRule(Form::INTEGER, 'Mzdové rozpětí musí být celé číslo.');
+            ->addRule($form::INTEGER, 'Mzdové rozpětí musí být celé číslo.');
 
         $form->addCheckbox('no_salary', 'Nechci uvádět mzdové rozpětí.');
 
@@ -465,7 +393,10 @@ final class SignPresenter extends BasePresenter
 
         $form->addCheckbox('terms')
             ->setRequired('Musíte souhlasit s podmínkami služby.')
-            ->addRule(Form::EQUAL, 'Bez udělení souhlasu s podmínkami používání a ochrany osobních údajů není možné formulář odeslat.', true);
+            ->addRule($form::EQUAL, 'Bez udělení souhlasu s podmínkami používání a ochrany osobních údajů není možné formulář odeslat.', true);
+
+        $form->addRadioList('period', 'Délka propagace')
+            ->setItems([4, 7, 10, 14, 21, 30], false);
 
         $form->addSubmit('submit');
 
@@ -487,24 +418,14 @@ final class SignPresenter extends BasePresenter
         }
 
         try {
-            if ($this->getUser()->isLoggedIn() && is_numeric($values->id)) {
-                $this->listings->edit($values);
-            } else {
-                $this->mailchimp->addContact($values->email, $values->place, 'zamestnavatel');
-                $id = $this->listings->create($values);
-            }
-        } catch (UniqueConstraintViolationException $ex) {
+            $this->mailchimp->addContact($values->email, $values->place, 'zamestnavatel');
+            $id = $this->listings->create($values);
+        } catch (UniqueConstraintViolationException) {
             $this->flashMessage('Tento email je již přiřazen k uživatelskému účtu, pro vytvoření nového inzerátu se prosím přihlašte.', 'danger');
             $this->redirect('this');
-        } catch (MissingPasswordException $ex) {
-            $this->redirect('Sign:setup');
         }
 
-        if (isset($id)) {
-            $this->redirect('Sign:promote', ['id' => $id]);
-        } else {
-            $this->redirect('Sign:dashboard');
-        }
+        $this->redirect('promote', [ 'id' => $id, 'period' => $values->period ]);
     }
 
     protected function createComponentSetup() : Form
@@ -513,14 +434,14 @@ final class SignPresenter extends BasePresenter
 
         $form->addPassword('password', 'Zvolte si heslo')
             ->setRequired()
-            ->addRule(Form::MIN_LENGTH, 'Heslo musí mít alespoň %d znaků', 6)
-            ->addRule(Form::PATTERN, 'Musí obsahovat číslici', '.*[0-9].*');
+            ->addRule($form::MIN_LENGTH, 'Heslo musí mít alespoň %d znaků', 6)
+            ->addRule($form::PATTERN, 'Musí obsahovat číslici', '.*[0-9].*');
 
         $form->addPassword('password_check', 'Potvrďte heslo')
             ->setRequired()
-            ->addRule(Form::MIN_LENGTH, 'Heslo musí mít alespoň %d znaků', 6)
-            ->addRule(Form::PATTERN, 'Musí obsahovat číslici', '.*[0-9].*')
-            ->addRule(Form::EQUAL, 'Hesla se musí shodovat.', $form['password']);
+            ->addRule($form::MIN_LENGTH, 'Heslo musí mít alespoň %d znaků', 6)
+            ->addRule($form::PATTERN, 'Musí obsahovat číslici', '.*[0-9].*')
+            ->addRule($form::EQUAL, 'Hesla se musí shodovat.', $form['password']);
 
         $form->addSubmit('submit');
 
@@ -530,35 +451,38 @@ final class SignPresenter extends BasePresenter
 
     public function setupSubmitted(Form $form, ArrayHash $values) : void
     {
-        $this->authenticator->changePassword($this->getUser()->getId(), $values->password);
+        /** @var User $user */
+        $user = $this->entityManager->getUserRepository()->find($this->getUser()->getId());
+        $user->setPassword($this->passwords->hash($values->password));
 
-        $id = $this->listings->getUserListings();
+        $this->entityManager->flush();
 
-        $this->redirect('Sign:promote', ['id' => array_key_first($id)]);
+        $this->redirect('Sign:dashboard');
     }
 
-    protected function createComponentOrder() : Form
+    protected function createComponentOrder(): Form
     {
         $form = new Form();
 
         $form->addHidden('id');
+        $form->addHidden('period');
 
         $form->addText('company', 'Název společnosti')
             ->setHtmlAttribute('placeholder', 'Firma s.r.o.')
             ->setRequired('Název společnosti je povinný.')
-            ->addRule(Form::MAX_LENGTH, 'Maximální délka popisku je %d znaků.', 250);
+            ->addRule($form::MAX_LENGTH, 'Maximální délka popisku je %d znaků.', 250);
 
         $form->addText('ic', 'IČ')
             ->setHtmlAttribute('placeholder', '11223344')
-            ->addRule(Form::INTEGER, 'IČ musí být číslo.');
+            ->addRule($form::INTEGER, 'IČ musí být číslo.');
 
         $form->addText('street', 'Ulice');
 
         $form->addText('city', 'Město');
 
         $form->addText('zip', 'PSČ')
-            ->addRule(Form::INTEGER, 'PSČ musí být číslo')
-            ->addRule(Form::LENGTH, 'PSČ musí mít 5 číslic.', 5);
+            ->addRule($form::INTEGER, 'PSČ musí být číslo')
+            ->addRule($form::LENGTH, 'PSČ musí mít 5 číslic.', 5);
 
         $form->addSubmit('save');
 
@@ -567,58 +491,82 @@ final class SignPresenter extends BasePresenter
         return $form;
     }
 
-    public function orderSubmitted(Form $form, $values)
+    public function orderSubmitted(Form $form, $values): void
     {
-        $listing = $values->id;
-        unset($values->id);
+        /** @var Listing $listing */
+        $listing = $this->entityManager->getListingsRepository()->find($values->id);
 
-        $identity = $this->authenticator->updateUser($this->getUser()->getId(), $values);
+        /** @var User $user */
+        $user = $this->entityManager->getUserRepository()->find($this->getUser()->getId());
+        $user->setCompany($values->company);
+        $user->setIc($values->ic);
+        $user->setStreet($values->street);
+        $user->setCity($values->city);
+        $user->setZip($values->zip);
 
         $this->fakturoid->createContact($this->getUser()->getId());
-        $this->fakturoid->createInvoice($this->getUser()->getId(), $listing);
 
-        $this->getUser()->login($identity);
+        $periods = [4, 7, 10, 14, 21, 30];
+
+        if (!in_array($values->period, $periods)) {
+            $values->period = 4;
+        }
+
+        $price = (Fakturoid::BASE_PRICE - (array_search($values->period, $periods) * 10)) * $values->period;
+
+        $invoice = new Invoice();
+        $invoice->setUser($user)
+            ->setListing($listing)
+            ->setPlan($values->period)
+            ->setPrice($price);
+
+        $this->entityManager->persist($invoice);
+        $this->entityManager->flush();
+
+        $this->fakturoid->createInvoice($invoice);
+
+        $this->getUser()->login($user->toIdentity());
 
         $this->flashMessage('Na váš e-mail jsme vám právě zaslali zálohovou fakturu. Po jejím uhrazení dojde k propagaci vašeho inzerátu a zároveň obdržíte řádný daňový doklad (fakturu). Pokud potřebujete interně dodržet jiný postup (nabídka / objednávka) před samotnou úhradou, dejte nám prosím vědět na email info@PravniPozice.cz. Odpovídáme obratem a rádi vám vyhovíme.', 'success');
         $this->redirect('Sign:dashboard');
     }
 
-    protected function createComponentInfo() : Form
+    protected function createComponentInfo(): Form
     {
         $form = new Form();
 
         $form->addText('company', 'Název společnosti')
             ->setHtmlAttribute('placeholder', 'Firma s.r.o.')
             ->setRequired('Název společnosti je povinný.')
-            ->addRule(Form::MAX_LENGTH, 'Maximální délka popisku je %d znaků.', 250);
+            ->addRule($form::MAX_LENGTH, 'Maximální délka popisku je %d znaků.', 250);
 
         $form->addText('ic', 'IČ')
             ->setHtmlAttribute('placeholder', '11223344')
-            ->addRule(Form::INTEGER, 'IČ musí být číslo.');
+            ->addRule($form::INTEGER, 'IČ musí být číslo.');
 
         $form->addText('street', 'Ulice');
 
         $form->addText('city', 'Město');
 
         $form->addText('zip', 'PSČ')
-            ->addRule(Form::INTEGER, 'PSČ musí být číslo')
-            ->addRule(Form::LENGTH, 'PSČ musí mít 5 číslic.', 5);
+            ->addRule($form::INTEGER, 'PSČ musí být číslo')
+            ->addRule($form::LENGTH, 'PSČ musí mít 5 číslic.', 5);
 
         $form->addUpload('image', 'Obrázek/logo společnosti')
             ->setRequired(false)
-            ->addRule(Form::IMAGE, 'Obrázek musí být JPEG, PNG nebo GIF.')
-            ->addRule(Form::MAX_FILE_SIZE, 'Maximální velikost souboru je 32 MB.', 32 * 1024 * 1024);
+            ->addRule($form::IMAGE, 'Obrázek musí být JPEG, PNG nebo GIF.')
+            ->addRule($form::MAX_FILE_SIZE, 'Maximální velikost souboru je 32 MB.', 32 * 1024 * 1024);
 
         $form->addTextArea('desc', 'Profil společnosti', 10, 8)
             ->setHtmlAttribute('placeholder', 'Popište stručně profil Vaší společnosti a představte ji uchazečům o zaměstnání');
 
         $form->addText('web', 'Odkaz na web')
             ->setHtmlAttribute('placeholder', 'https://priklad.cz')
-            ->addRule(Form::URL, 'Web musí být validní URL adresa.');
+            ->addRule($form::URL, 'Web musí být validní URL adresa.');
 
         $form->addText('linkedin', 'Odkaz na LinkedIn')
             ->setHtmlAttribute('placeholder', 'https://linkedin.com/priklad.firmy')
-            ->addRule(Form::URL, 'Linkedin musí být validní URL adresa.');
+            ->addRule($form::URL, 'Linkedin musí být validní URL adresa.');
 
         $form->addText('contact', 'Kontaktní osoba');
 
@@ -631,6 +579,9 @@ final class SignPresenter extends BasePresenter
 
     public function infoSubmitted(Form $form, ArrayHash $values) : void
     {
+        /** @var User $user */
+        $user = $this->entityManager->getUserRepository()->find($this->getUser()->getId());
+
         if ($values->image->isOk() && $values->image->isImage()) {
             /** @var Image $image */
             $image = $values->image->toImage();
@@ -638,12 +589,23 @@ final class SignPresenter extends BasePresenter
 
             $this->cdn->upload('logos/' . $this->getUser()->getId() . '.png', $image->toString(Image::PNG), 'image/png');
 
-            $this->authenticator->updateUser($this->getUser()->getId(), ArrayHash::from(['image' => 1]));
+            $user->setImage(true);
         }
 
         unset($values->image);
-        $identity = $this->authenticator->updateUser($this->getUser()->getId(), $values);
-        $this->getUser()->login($identity);
+        $user->setCompany($values->company);
+        $user->setIc($values->ic);
+        $user->setStreet($values->street);
+        $user->setCity($values->city);
+        $user->setZip($values->zip);
+        $user->setDesc($values->desc);
+        $user->setWeb($values->web);
+        $user->setLinkedin($values->linkedin);
+        $user->setContact($values->contact);
+
+        $this->entityManager->flush();
+
+        $this->getUser()->login($user->toIdentity());
 
         $this->flashMessage('Uloženo', 'success');
         $this->redirect('this');
@@ -656,7 +618,7 @@ final class SignPresenter extends BasePresenter
         $form->addEmail('email', 'Email')
             ->setHtmlAttribute('placeholder', 'Email')
             ->setRequired('Musíte vyplnit emailovou adresu.')
-            ->addRule(Form::EMAIL, 'Musíte zadat platnou emailovou adresu.');
+            ->addRule($form::EMAIL, 'Musíte zadat platnou emailovou adresu.');
 
         $form->addSubmit('submit');
 
@@ -686,13 +648,13 @@ final class SignPresenter extends BasePresenter
         $form->addEmail('email', 'Email')
             ->setHtmlAttribute('placeholder', 'Email')
             ->setRequired('Musíte vyplnit emailovou adresu.')
-            ->addRule(Form::EMAIL, 'Musíte zadat platnou emailovou adresu.');
+            ->addRule($form::EMAIL, 'Musíte zadat platnou emailovou adresu.');
 
         $form->addPassword('password', 'Heslo')
             ->setHtmlAttribute('placeholder', 'Heslo')
             ->setRequired('Musíte vyplnit heslo.')
-            ->addRule(Form::MIN_LENGTH, 'Heslo musí mít alespoň %d znaků', 6)
-            ->addRule(Form::PATTERN, 'Musí obsahovat číslici', '.*[0-9].*');
+            ->addRule($form::MIN_LENGTH, 'Heslo musí mít alespoň %d znaků', 6)
+            ->addRule($form::PATTERN, 'Musí obsahovat číslici', '.*[0-9].*');
 
         $form->addSubmit('submit');
 
@@ -713,7 +675,7 @@ final class SignPresenter extends BasePresenter
         $this->redirect('Sign:dashboard');
     }
 
-    protected function createComponentRecovery() : Form
+    protected function createComponentRecovery(): Form
     {
         $form = new Form();
 
@@ -722,15 +684,15 @@ final class SignPresenter extends BasePresenter
         $form->addPassword('password', 'Zvolte si heslo')
             ->setHtmlAttribute('placeholder', 'Zvolte si nové heslo')
             ->setRequired()
-            ->addRule(Form::MIN_LENGTH, 'Heslo musí mít alespoň %d znaků', 6)
-            ->addRule(Form::PATTERN, 'Musí obsahovat číslici', '.*[0-9].*');
+            ->addRule($form::MIN_LENGTH, 'Heslo musí mít alespoň %d znaků', 6)
+            ->addRule($form::PATTERN, 'Musí obsahovat číslici', '.*[0-9].*');
 
         $form->addPassword('password_check', 'Potvrďte heslo')
             ->setHtmlAttribute('placeholder', 'Potvrďte heslo')
             ->setRequired()
-            ->addRule(Form::MIN_LENGTH, 'Heslo musí mít alespoň %d znaků', 6)
-            ->addRule(Form::PATTERN, 'Musí obsahovat číslici', '.*[0-9].*')
-            ->addRule(Form::EQUAL, 'Hesla se musí shodovat.', $form['password']);
+            ->addRule($form::MIN_LENGTH, 'Heslo musí mít alespoň %d znaků', 6)
+            ->addRule($form::PATTERN, 'Musí obsahovat číslici', '.*[0-9].*')
+            ->addRule($form::EQUAL, 'Hesla se musí shodovat.', $form['password']);
 
         $form->addSubmit('submit');
 
@@ -738,13 +700,16 @@ final class SignPresenter extends BasePresenter
         return $form;
     }
 
-    public function recoverySubmitted(Form $form, ArrayHash $values) : void
+    public function recoverySubmitted(Form $form, ArrayHash $values): void
     {
-        $request = $this->authenticator->verifyRecovery($values->token);
+        /** @var UserRecovery $request */
+        $request = $this->entityManager->getRepository(UserRecovery::class)->findOneBy(['token' => $values->token]);
 
-        $this->authenticator->changePassword($request->user_id, $values->password);
+        $user = $request->getUser();
+        $user->setPassword($this->passwords->hash($values->password));
 
-        $request->delete();
+        $this->entityManager->remove($request);
+        $this->entityManager->flush();
 
         $this->flashMessage('Vaše heslo bylo změněno.', 'success');
         $this->redirect('Sign:in');

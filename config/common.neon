@@ -1,0 +1,79 @@
+parameters:
+
+application:
+	errorPresenter: Error
+	mapping:
+		*: App\*Module\Presenters\*Presenter
+
+http:
+    headers:
+        X-Powered-By: ''
+        X-XSS-Protection: "1; mode=block"
+        Strict-Transport-Security: "max-age=63072000; includeSubDomains; preload"
+    proxy: 10.133.88.136
+
+session:
+	expiration: 30 days
+	debugger: true
+	autoStart: 'always'
+
+extensions:
+	sentry: Contributte\Sentry\DI\SentryExtension
+	console: Contributte\Console\DI\ConsoleExtension(%consoleMode%)
+	nettrine.dbal: Nettrine\DBAL\DI\DbalExtension
+	nettrine.dbal.console: Nettrine\DBAL\DI\DbalConsoleExtension
+	nettrine.cache: Nettrine\Cache\DI\CacheExtension
+	nettrine.migrations: Nettrine\Migrations\DI\MigrationsExtension
+	nettrine.fixtures: Nettrine\Fixtures\DI\FixturesExtension
+	nettrine.orm: Nettrine\ORM\DI\OrmExtension
+	nettrine.orm.attributes: Nettrine\ORM\DI\OrmAttributesExtension
+	nettrine.orm.cache: Nettrine\ORM\DI\OrmCacheExtension
+	nettrine.orm.console: Nettrine\ORM\DI\OrmConsoleExtension(%consoleMode%)
+	scheduler: Contributte\Scheduler\DI\SchedulerExtension
+
+sentry:
+    enable: %productionMode%
+    integrations: true
+    client:
+        dsn: "https://1d8001fef67c4428a75ff13396f54a5c@o694795.ingest.sentry.io/5775246"
+
+nettrine.orm:
+	entityManagerDecoratorClass: App\Models\Database\EntityManager
+	configuration:
+		entityListenerResolver: App\Models\Database\ListenerResolver
+		autoGenerateProxyClasses: %debugMode%
+
+nettrine.orm.attributes:
+	mapping:
+		App\Models\Database: %appDir%/Models/Database/Entity
+
+nettrine.migrations:
+	table: doctrine_migrations
+	column: version
+	directory: %appDir%/../db/Migrations
+	namespace: Database\Migrations
+	versionsOrganization: null
+
+services:
+	- App\Models\UnleashContextProvider
+	- App\Models\Notifications
+	authenticator: App\Models\Authenticator
+	listings: App\Models\Listings
+	recaptcha: App\Models\Recaptcha(%recaptcha.secretKey%)
+	mailchimp: App\Models\Mailchimp
+	cdn: App\Models\Cdn(%spaces.bucket%, %spaces.endpoint%, %spaces.key%, %spaces.secret%, %spaces.region%, %spaces.cdn_bucket%)
+	settings: App\Models\Settings(@Nette\Database\Explorer, %recaptcha.siteKey%, %recaptcha.secretKey%)
+	fakturoid: App\Models\Fakturoid(@Nette\Database\Explorer, %fakturoid.key%, %fakturoid.slug%)
+	mailer: App\Models\Mailer
+	translator: App\Models\Translator
+	juristic: App\Models\Scrapers\Juristic
+	googleMaps: App\Models\GoogleMaps(%google.maps%)
+	unleash: App\Models\Unleash::create(@App\Models\UnleashContextProvider)
+	router: App\Router\RouterFactory::createRouter
+	-
+	    factory: App\Models\AdminAuthenticator
+	    autowired: self
+
+scheduler:
+    jobs:
+        #sitemap: { cron: '41 0 */1 * *', callback: [ @buildSitemap, build ] }

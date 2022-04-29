@@ -1,3 +1,5 @@
+{varType App\Models\Database\Entity\Listing[] $listings}
+
 {block content}
 
 <div class="header bg-primary pb-6">
@@ -52,20 +54,20 @@
                                         <div class="media align-items-center">
                                             <div class="media-body">
                                                 <span class="name mb-0 text-sm">
-                                                    {$item->title|truncate:50}
+                                                    {$item->getTitle()|truncate:50}
                                                 </span><br>
                                                 <span class="text-sm font-weight-light">
-                                                    {$item->jobtitle|truncate:50}
+                                                    {$item->getJobtitle()|truncate:50}
                                                 </span>
                                             </div>
                                         </div>
                                     </th>
-                                    <td>{$item->user->company|truncate:50}</td>
-                                    <td>{$item->inserted|date:'d.m.Y - H:i'}</td>
+                                    <td>{$item->getUser()->getCompany()|truncate:50}</td>
+                                    <td>{$item->getInserted()|date:'d.m.Y - H:i'}</td>
                                     <td>
                                         <span class="badge badge-dot mr-4">
-                                            {if $item->promoted}
-                                                <i class="bg-success"></i> <span class="status">ano - {$item->promoted|date:'d.m.Y'}</span>
+                                            {if $item->getPromoted()}
+                                                <i class="bg-success"></i> <span class="status">ano - {$item->getPromoted()|date:'d.m.Y'}</span>
                                             {else}
                                                 <i class="bg-warning"></i> <span class="status">ne</span>
                                             {/if}
@@ -73,8 +75,8 @@
                                     </td>
                                     <td>
                                         <span class="badge badge-dot mr-4">
-                                            {if $item->scraped}
-                                                <i class="bg-success"></i> <span class="status">ano - {$item->scraped|date:'d.m.Y'}</span>
+                                            {if $item->getScraped()}
+                                                <i class="bg-success"></i> <span class="status">ano - {$item->getScraped()|date:'d.m.Y'}</span>
                                             {else}
                                                 <i class="bg-warning"></i> <span class="status">ne</span>
                                             {/if}
@@ -86,7 +88,7 @@
                                                 <i class="fas fa-ellipsis-v"></i>
                                             </a>
                                             <div class="dropdown-menu dropdown-menu-right dropdown-menu-arrow">
-                                                <a class="dropdown-item" n:href="detail $item->user_id">Zobrazit detail</a>
+                                                <a class="dropdown-item" n:href="detail $item->getUser()->getId()">Zobrazit detail</a>
                                             </div>
                                         </div>
                                     </td>

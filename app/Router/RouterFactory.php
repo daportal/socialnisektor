@@ -24,11 +24,21 @@ final class RouterFactory
         $router->addRoute('/privacy-policy', 'Homepage:privacyPolicy');
         $router->addRoute('/promo', 'Sign:promo');
 
-        $router->addRoute('pracovni-nabidky-<region>', [
+        $router->addRoute('/seznam-advokatnich-kancelari', [
+            'presenter' => 'Directory',
+            'action' => 'list',
+            'sort' => 'alphabet'
+        ]);
+        $router->addRoute('/hodnoceni-advokatnich-kancelar', [
+            'presenter' => 'Directory',
+            'action' => 'list',
+            'sort' => 'rating'
+        ]);
+
+        $router->addRoute('pracovni-nabidky/<type>-<typeLabel>', [
             'presenter' => 'Homepage',
-            'action' => 'default',
-            'region' => [
-                Route::FILTER_IN => 'Nette\Utils\Strings::webalize',
+            'action' => 'archive',
+            'typeLabel' => [
                 Route::FILTER_OUT => 'Nette\Utils\Strings::webalize'
             ]
         ]);

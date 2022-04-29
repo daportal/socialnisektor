@@ -3,7 +3,7 @@
 namespace App\Models;
 
 use GuzzleHttp\Client;
-use Nette\DI\Container;
+use GuzzleHttp\Exception\GuzzleException;
 use Nette\SmartObject;
 use Nette\Utils\Json;
 use Nette\Utils\JsonException;
@@ -22,21 +22,20 @@ final class Recaptcha
         ]);
     }
 
-    /**
-     * @param string $token
-     * @return bool
-     * @throws JsonException
-     */
-    public function verify(string $token) : bool
+    public function verify(string $token): bool
     {
-        $response = $this->client->post('siteverify', [
-            'form_params' => [
-                'secret' => $this->secret,
-                'response' => $token
-            ]
-        ]);
+        try {
+            $response = $this->client->post('siteverify', [
+                'form_params' => [
+                    'secret' => $this->secret,
+                    'response' => $token
+                ]
+            ]);
 
-        $json = Json::decode($response->getBody());
+            $json = Json::decode($response->getBody());
+        } catch (GuzzleException|JsonException) {
+            return false;
+        }
 
         return $json->success;
     }

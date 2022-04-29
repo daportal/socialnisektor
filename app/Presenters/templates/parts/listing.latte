@@ -1,23 +1,25 @@
+{varType App\Models\Database\Entity\Listing $item}
+
 <div class="col-12">
-    <div class="card {if $item->salary_from === 0 && $item->salary_to === 0}bg-light opacity-8{else}shadow-soft bg-white{/if} border-light animate-up-3 text-gray mb-2 mb-sm-3" itemscope itemtype="https://schema.org/JobPosting">
+    <div class="card shadow-soft {if $item->getInserted() < new Nette\Utils\DateTime('2 months ago')}bg-light{else}bg-white border-light{/if} animate-up-3 text-gray mb-2 mb-sm-3" itemscope itemtype="https://schema.org/JobPosting">
         <div class="card-body px-3 py-2">
             <div class="row align-items-center">
                 <div class="col-12 col-sm-8 text-sm-center text-md-left">
-                    <h6 class="mb-sm-0"><span itemprop="title">{$item->title}</span><small class="d-none d-md-block">{$item->jobtitle}</small></h6>
+                    <h6 class="mb-sm-0"><span itemprop="title">{$item->getTitle()}</span><small class="d-none d-md-block">{$item->getJobtitle()}</small></h6>
                     {*}<p class="mb-0 font-small">
                         {$item->desc}
                     </p>{*}
                 </div>
                 <div class="col-6 col-sm-2 text-sm-center position-static">
                     <div class="py-md-0">
-                        <span class="sr-only" itemprop="datePosted">{$item->inserted|date:'Y-m-d'}</span>
-                        <span class="sr-only" n:ifset="$item->company" itemprop="hiringOrganization" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">{$item->company}</span></span>
-                        <span class="sr-only" itemprop="jobLocation" itemscope itemtype="https://schema.org/Place"><span itemprop="address">{$item->place}</span></span>
-                        <span class="sr-only" itemprop="description">{$item->desc}</span>
+                        <span class="sr-only" itemprop="datePosted">{$item->getInserted()|date:'Y-m-d'}</span>
+                        <span class="sr-only" n:if="$item->getUser()->getCompany()" itemprop="hiringOrganization" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">{$item->getUser()->getCompany()}</span></span>
+                        <span class="sr-only" itemprop="jobLocation" itemscope itemtype="https://schema.org/Place"><span itemprop="address">{$item->getPlace()}</span></span>
+                        <span class="sr-only" itemprop="description">{$item->getDescription()}</span>
 
                         <p class="mb-0 font-small">
                             <strong>
-                                {if $item->salary_from === 0 && $item->salary_to === 0}
+                                {if $item->getSalaryFrom() === 0 && $item->getSalaryTo() === 0}
                                     <span class="fa-stack">
                                       <i class="fas fa-money-bill fa-stack-1x text-dark"></i>
                                       <i class="fas fa-ban fa-stack-2x"></i>
@@ -27,24 +29,24 @@
                                 {/if}
                             </strong>
 
-                            {if $item->salary_from === 0 && $item->salary_to === 0}
+                            {if $item->getSalaryFrom() === 0 && $item->getSalaryTo() === 0}
                                 neuvedeno
-                            {elseif $item->salary_from === 0 && $item->salary_to !== 0}
-                                až <span itemprop="estimatedSalary">{$item->salary_to|number:0,',',' '}</span> <span itemprop="salaryCurrency">Kč</span> {if $item->hourly}/ hod.{/if}
-                            {elseif $item->salary_from !== 0 && $item->salary_to === 0}
-                                <span itemprop="estimatedSalary">{$item->salary_from|number:0,',',' '}</span> <span itemprop="salaryCurrency">Kč</span> {if $item->hourly}/ hod.{/if} a více
+                            {elseif $item->getSalaryFrom() === 0 && $item->getSalaryTo() !== 0}
+                                až <span itemprop="estimatedSalary">{$item->getSalaryTo()|number:0,',',' '}</span> <span itemprop="salaryCurrency">Kč</span> {if $item->isHourly()}/ hod.{/if}
+                            {elseif $item->getSalaryFrom() !== 0 && $item->getSalaryTo() === 0}
+                                <span itemprop="estimatedSalary">{$item->getSalaryFrom()|number:0,',',' '}</span> <span itemprop="salaryCurrency">Kč</span> {if $item->isHourly()}/ hod.{/if} a více
                             {else}
-                                <span itemprop="estimatedSalary">{$item->salary_from|number:0,',',' '}</span> - {$item->salary_to|number:0,',',' '} <span itemprop="salaryCurrency">Kč</span> {if $item->hourly}/ hod.{/if}
+                                <span itemprop="estimatedSalary">{$item->getSalaryFrom()|number:0,',',' '}</span> - {$item->getSalaryTo()|number:0,',',' '} <span itemprop="salaryCurrency">Kč</span> {if $item->isHourly()}/ hod.{/if}
                             {/if}
                         </p>
                     </div>
                 </div>
                 <div class="col-6 col-sm-2 text-right text-sm-center position-static">
                     <p class="mb-0 font-small">
-                        <strong><i class="fa fa-map-marker mr-1"></i></strong> {$item->place}
+                        <strong><i class="fa fa-map-marker mr-1"></i></strong> {$item->getPlace()}
                     </p>
 
-                    <a n:href="Homepage:detail $item->title, $item->id" itemprop="url" class="text-danger text-nowrap stretched-link"></a>
+                    <a n:href="Homepage:detail $item->getTitle(), $item->getId()" itemprop="url" class="text-danger text-nowrap stretched-link"></a>
                 </div>
             </div>
         </div>

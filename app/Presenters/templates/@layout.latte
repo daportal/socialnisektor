@@ -59,8 +59,6 @@
 					</div>
 					<ul class="navbar-nav navbar-nav-hover justify-content-center">
 						<li class="nav-item animate-up-2"><a n:href="Homepage:" class="nav-link {if $active === 'listings'}active{/if}">{_'Nabídky'}</a></li>
-						<li class="nav-item animate-up-2"><a n:href="Homepage:pricing" class="nav-link {if $active === 'about'}active{/if}">{_'O nás'}</a></li>
-						<li class="nav-item animate-up-2"><a n:href="Homepage:stats" class="nav-link {if $active === 'stats'}active{/if}">{_'Statistiky 2021'}</a></li>
 
 						{if $user->isLoggedIn()}
 							<a n:href="Sign:dashboard" class="btn btn-md btn-docs btn-outline-primary animate-up-2 mr-3 mt-2 mb-3 btn-block d-md-none">
@@ -136,8 +134,8 @@
 							<li><a n:href="Sign:in" class="mb-3">{_'Správa inzerátů'}</a></li>
 							<li><a n:href="Directory:list">{_'Seznam advokátních kanceláří'}</a></li>
 							<li><a n:href="Directory:map" class="mb-3">{_'Mapa advokátních kanceláří'}</a></li>
-							<li><a n:href="Homepage:pricing#faq">{_'Časté dotazy'}</a></li>
-							<li><a n:href="Homepage:pricing">{_'Služby'}</a></li>
+							<li><a n:href="Homepage:pricing">{_'Časté dotazy'}</a></li>
+							<li><a n:href="Homepage:stats">{_'Statistiky 2021'}</a></li>
 							<li><a n:href="Homepage:terms">{_'Podmínky používání'}</a></li>
 							<li><a n:href="Homepage:privacyPolicy">{_'Zásady zpracování osobních údajů'}</a></li>
 							<li><a n:href="Homepage:cookies">{_'Cookies'}</a></li>

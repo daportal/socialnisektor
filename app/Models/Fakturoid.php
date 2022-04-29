@@ -1,156 +1,138 @@
-<?php
+<?php declare(strict_types = 1);
 
 namespace App\Models;
 
+use App\Models\Database\Entity\Invoice;
 use GuzzleHttp\Client;
 use Nette\Database\Explorer;
 use Nette\SmartObject;
 use Nette\Utils\Json;
+use Throwable;
 use Tracy\Debugger;
 use Tracy\ILogger;
 
 final class Fakturoid
 {
 
-    use SmartObject;
+	use SmartObject;
 
-    /** @var Client */
-    private Client $client;
+    const BASE_PRICE = 150;
 
-    public function __construct(private Explorer $database, private string $key, private string $slug)
-    {
-        $this->client = new Client([
-            'base_uri' => 'https://app.fakturoid.cz/api/v2/'
-        ]);
-    }
+	private Client $client;
 
-    public function createContact(int $user_id) : ?int
-    {
-        $user = $this->database->table('users')->get($user_id);
+	public function __construct(private Explorer $database, private string $key, private string $slug)
+	{
+		$this->client = new Client([
+			'base_uri' => 'https://app.fakturoid.cz/api/v2/',
+            'headers' => [
+                'User-Agent' => 'PrávníPozice.cz (info@pravnipozice.cz)',
+            ],
+            'auth' => ['info@pravnipozice.cz', $this->key],
+		]);
+	}
 
-        try {
-            $response = $this->client->post('accounts/' . $this->slug . '/subjects.json', [
-                'headers' => [
-                    'User-Agent' => 'PrávníPozice.cz (info@pravnipozice.cz)',
-                ],
-                'auth' => ['info@pravnipozice.cz', $this->key],
-                'json' => [
-                    'custom_id' => $user->id,
-                    'name' => $user->company,
-                    'street' => $user->street,
-                    'city' => $user->city,
-                    'zip' => $user->zip,
-                    'registration_no' => $user->ic,
-                    'email' => $user->email,
-                    'phone' => $user->phone
-                ]
-            ]);
+	public function createContact(int $user_id): ?int
+	{
+		$user = $this->database->table('users')->get($user_id);
 
-            $json = Json::decode($response->getBody());
+		try {
+			$response = $this->client->post('accounts/' . $this->slug . '/subjects.json', [
+				'json' => [
+					'custom_id' => $user->id,
+					'name' => $user->company,
+					'street' => $user->street,
+					'city' => $user->city,
+					'zip' => $user->zip,
+					'registration_no' => $user->ic,
+					'email' => $user->email,
+					'phone' => $user->phone,
+				],
+			]);
 
-            return $json->id;
-        } catch (\Exception $ex) {
-            if ($ex->getCode() === 422) {
-                $record_id = $this->findContact($user_id);
+			$json = Json::decode((string)$response->getBody());
 
-                $response = $this->client->patch('accounts/' . $this->slug . '/subjects/' . $record_id . '.json', [
-                    'headers' => [
-                        'User-Agent' => 'PrávníPozice.cz (info@pravnipozice.cz)',
-                    ],
-                    'auth' => ['info@pravnipozice.cz', $this->key],
-                    'json' => [
-                        'custom_id' => $user->id,
-                        'name' => $user->company,
-                        'street' => $user->street,
-                        'city' => $user->city,
-                        'zip' => $user->zip,
-                        'registration_no' => $user->ic,
-                        'email' => $user->email,
-                        'phone' => $user->phone
-                    ]
-                ]);
+			return $json->id;
+		} catch (Throwable $ex) {
+			if ($ex->getCode() === 422) {
+				$record_id = $this->findContact($user_id);
 
-                return $record_id;
-            }
+				$response = $this->client->patch('accounts/' . $this->slug . '/subjects/' . $record_id . '.json', [
+					'json' => [
+						'custom_id' => $user->id,
+						'name' => $user->company,
+						'street' => $user->street,
+						'city' => $user->city,
+						'zip' => $user->zip,
+						'registration_no' => $user->ic,
+						'email' => $user->email,
+						'phone' => $user->phone,
+					],
+				]);
 
-            Debugger::log($ex->getMessage(), ILogger::ERROR);
-            return null;
-        }
-    }
+				return $record_id;
+			}
 
-    public function findContact(int $user_id) : ?int
-    {
-        try {
-            $response = $this->client->get('accounts/' . $this->slug . '/subjects.json', [
-                'headers' => [
-                    'User-Agent' => 'PrávníPozice.cz (info@pravnipozice.cz)',
-                ],
-                'auth' => ['info@pravnipozice.cz', $this->key],
-                'query' => [
-                    'custom_id' => $user_id
-                ]
-            ]);
+			Debugger::log($ex->getMessage(), ILogger::ERROR);
 
-            $json = Json::decode($response->getBody());
+			return null;
+		}
+	}
 
-            return $json[0]->id;
-        } catch (\Exception $ex) {
-            Debugger::log($ex->getMessage(), ILogger::ERROR);
-            return null;
-        }
-    }
+	public function findContact(int $user_id): ?int
+	{
+		try {
+			$response = $this->client->get('accounts/' . $this->slug . '/subjects.json', [
+				'query' => [
+					'custom_id' => $user_id,
+				],
+			]);
 
-    public function createInvoice(int $user_id, int $listing_id) : ?int
-    {
-        $contact_id = $this->findContact($user_id);
+			$json = Json::decode((string)$response->getBody());
 
-        $id = $this->database->table('invoices')->insert([
-            'user_id' => $user_id,
-            'listing_id' => $listing_id,
-            'plan' => 1,
-            'price' => ThePay::PLAN_1,
-            'payment_id' => 0
-        ]);
+			return $json[0]->id;
+		} catch (Throwable $ex) {
+			Debugger::log($ex->getMessage(), ILogger::ERROR);
 
-        try {
-            $response = $this->client->post('accounts/' . $this->slug . '/invoices.json', [
-                'headers' => [
-                    'User-Agent' => 'PrávníPozice.cz (info@pravnipozice.cz)',
-                ],
-                'auth' => ['info@pravnipozice.cz', $this->key],
-                'json' => [
-                    'custom_id' => $id->getPrimary(),
-                    'subject_id' => $contact_id,
-                    'currency' => 'CZK',
-                    'payment_method' => 'bank',
-                    'due' => 10,
-                    'proforma' => true,
-                    'enabled_reminders' => false,
-                    'attachment' => 'data:application/pdf;base64,' . base64_encode(file_get_contents('offer.pdf')),
-                    'lines' => [
-                        'name' => 'Propagace inzerátu č. ' . $listing_id . ' na 60 dní',
-                        'quantity' => 1,
-                        'unit_price' => $id->price
-                    ]
-                ]
-            ]);
+			return null;
+		}
+	}
 
-            $json = Json::decode($response->getBody());
+	public function createInvoice(Invoice $invoice): ?int
+	{
+		$contact_id = $this->findContact($invoice->getUser()->getId());
 
-            $this->client->post('accounts/' . $this->slug . '/invoices/' . $json->id . '/fire.json', [
-                'headers' => [
-                    'User-Agent' => 'PrávníPozice.cz (info@pravnipozice.cz)',
-                ],
-                'auth' => ['info@pravnipozice.cz', $this->key],
-                'query' => [
-                    'event' => 'deliver'
-                ]
-            ]);
+		try {
+			$response = $this->client->post('accounts/' . $this->slug . '/invoices.json', [
+				'json' => [
+					'custom_id' => $invoice->getId(),
+					'subject_id' => $contact_id,
+					'currency' => 'CZK',
+					'payment_method' => 'bank',
+					'due' => 7,
+					'proforma' => true,
+					'enabled_reminders' => false,
+					'lines' => [
+						'name' => 'Propagace inzerátu č. ' . $invoice->getListing()->getId() . ' na ' . $invoice->getPlan() . ' dní',
+						'quantity' => 1,
+						'unit_price' => $invoice->getPrice(),
+					],
+				],
+			]);
 
-            return $json->id;
-        } catch (\Exception $ex) {
-            Debugger::log($ex->getMessage(), ILogger::ERROR);
-            return null;
-        }
-    }
+			$json = Json::decode((string)$response->getBody());
+
+			$this->client->post('accounts/' . $this->slug . '/invoices/' . $json->id . '/fire.json', [
+				'query' => [
+					'event' => 'deliver',
+				],
+			]);
+
+			return $json->id;
+		} catch (Throwable $ex) {
+			Debugger::log($ex->getMessage(), ILogger::ERROR);
+
+			return null;
+		}
+	}
+
 }

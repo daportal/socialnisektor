@@ -1,8 +1,11 @@
+{varType App\Models\Database\Entity\Office $office}
+{varType App\Models\Database\Entity\Listing[] $listings}
+
 {block title}
-    {$office->name} - pracovní nabídky
+    {$office->getName()} - pracovní nabídky
 {/block}
 {block desc}
-    {$office->name}, {$office->street} {$office->street_no}, {$office->city} {$office->zip} - pracovní nabídky
+    {$office->getName()}, {$office->getStreet()} {$office->getStreetNo()}, {$office->getCity()} {$office->getZip()} - pracovní nabídky
 {/block}
 
 {block content}
@@ -10,10 +13,27 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-12 col-md-10 text-center">
-                    <h1 class="display-3 mb-3">{$office->name}<br><small>pracovní nabídky</small></h1>
+                    <h1 class="display-3 mb-3">{$office->getName()}<br><small>pracovní nabídky</small></h1>
                     <p class="lead px-5">
-                        {$office->street} {$office->street_no}, {$office->city} {$office->zip}
-                        {if $office->www}<br><a class="btn btn-outline-light btn-sm" href="{$office->www}" target="_blank">Webové stránky</a>{/if}
+                        <span class="d-block mb-2">{$office->getStreet()} {$office->getStreetNo()}, {$office->getCity()} {$office->getZip()}</span>
+
+                        {if $office->getGoogle()->getRating()}
+                            <a href="{$office->getGoogle()->getUrl()}" target="_blank" class="d-inline-block mb-3 font-small bg-white rounded px-2 py-1 text-warning">
+                                {if $office->getGoogle()->getRating()}
+                                    <span class="text-gray-800 mr-1"><i class="fab fa-google mr-1"></i> Google:</span>
+
+                                    {for $i = 1; $i <= 5; $i++}
+                                        <i class="fa{if $office->getGoogle()->getRating() >= $i}s{else}l{/if} fa-star"></i>
+                                    {/for}
+
+                                    <span class="font-weight-bold text-dark">{$office->getGoogle()->getRating()}</span>
+                                    <span class="text-gray">({$office->getGoogle()->getRatingCount()}x)</span>
+                                {else}
+                                    <span class="font-weight-bold text-gray-600">Nehodnoceno</span>
+                                {/if}
+                            </a>
+                        {/if}
+                        {if $office->getWww()}<br><a class="btn btn-outline-light btn-sm" href="{$office->getWww()}" target="_blank">Webové stránky</a>{/if}
                     </p>
                 </div>
             </div>
@@ -23,48 +43,14 @@
         <div class="container">
             {if count($listings) === 0}
                 <div class="alert alert-danger">
-                    {$office->name} nemá v současné době vypsané žádné volné pozice. Podívejte se na aktuálně otevřené pozice jiných společností.
+                    {$office->getName()} nemá v současné době vypsané žádné volné pozice. Podívejte se na aktuálně otevřené pozice jiných společností.
                 </div>
             {/if}
 
-            {foreach $listings as $item}
-                {include ../parts/listing.latte, item => $item}
-            {/foreach}
-
-            <div class="card shadow-soft bg-gradient-quaternary border-warning mb-3">
-                <div class="card-body" n:snippet="demand">
-                    <div class="row align-items-center justify-content-center">
-                        <div class="col-md-9 text-center text-md-left">
-                            {ifset $sent}
-                                <h5><i class="fal fa-check-circle fa-lg text-success"></i> {_}Děkujeme za Váš zájem, nabídku Vám zašleme co nejdříve.{/_}</h5>
-                            {else}
-                                <h5>{_}Hledáte právní služby?{/_} <small class="d-block">{_}Využijte zvýhodněné nabídky služeb předních advokátních kanceláří v ČR.{/_}</small></h5>
-
-                                {form demand, class => 'mt-4 ajax'}
-                                    <div class="form-group">
-                                        {input type, class => 'form-control border-variant-warning'}
-                                    </div>
-                                    <div class="form-group">
-                                        <div class="input-group input-group-merge border-variant-warning">
-                                            <div class="input-group-prepend">
-                                                <span class="input-group-text"><i class="fal fa-envelope fa-lg"></i></span>
-                                            </div>
-                                            {input email, class => 'form-control'}
-                                        </div>
-                                    </div>
-                                    <div class="form-group">
-                                        {label note}
-                                        {input note, class => 'form-control border-variant-warning'}
-                                    </div>
-                                    {input send, class => 'btn btn-warning'}
-                                {/form}
-                            {/ifset}
-                        </div>
-                        <div class="col-md-3 col-8 d-none d-md-block">
-                            <img alt="PrávníPozice.cz" class="pb-4 py-md-4" src="{$basePath}/img/illustrations/questions.svg">
-                        </div>
-                    </div>
-                </div>
+            <div class="row">
+                {foreach $listings as $item}
+                    {include ../parts/listing.latte, item => $item}
+                {/foreach}
             </div>
 
             <div class="card shadow-soft bg-gradient-primary border-indigo text-white">
@@ -74,7 +60,7 @@
                             <img alt="PrávníPozice.cz" class="pb-4 py-md-4" src="{$basePath}/img/illustrations/list-red.svg">
                         </div>
                         <div class="col-md-10 text-center text-md-left">
-                            <h5>{_}Podívejte se na aktuálně otevřené pozice jiných společností.<small class="d-block">Na portálu PrávníPozice.cz najdete každý týden desítky nových pracovních nabídek.</small>{/_}</h5>
+                            <h5>{translate}Podívejte se na aktuálně otevřené pozice jiných společností.<small class="d-block">Na portálu PrávníPozice.cz najdete každý týden desítky nových pracovních nabídek.</small>{/translate}</h5>
 
                             <a n:href="Homepage:" class="btn btn-secondary mt-4">Zobrazit aktuální volné pozice</a>
                         </div>

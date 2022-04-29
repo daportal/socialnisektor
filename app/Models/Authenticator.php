@@ -1,287 +1,119 @@
-<?php
+<?php declare(strict_types = 1);
 
 namespace App\Models;
 
+use App\Models\Database\Entity\User;
+use App\Models\Database\Entity\UserRecovery;
+use App\Models\Database\Entity\UserVerification;
+use App\Models\Database\EntityManager;
 use GuzzleHttp\Client;
-use Nette\Database\Explorer;
-use Nette\Database\Table\ActiveRow;
-use Nette\Database\Table\Selection;
-use Nette\Database\UniqueConstraintViolationException;
 use Nette\Security\AuthenticationException;
 use Nette\Security\IIdentity;
 use Nette\Security\Passwords;
-use Nette\Security\SimpleIdentity;
 use Nette\SmartObject;
-use Nette\Utils\ArrayHash;
-use Nette\Utils\DateTime;
 use Nette\Utils\Random;
+use SimpleXMLElement;
+use Throwable;
+use function Sentry\captureException;
 
 final class Authenticator implements \Nette\Security\Authenticator
 {
 
-    use SmartObject;
+	use SmartObject;
 
-    /** @var Passwords */
-    private Passwords $passwords;
+	public function __construct(private EntityManager $entityManager, private Passwords $passwords)
+	{
+	}
 
-    public function __construct(private Explorer $database)
-    {
-        $this->passwords = new Passwords();
-    }
+	/**
+	 * @throws AuthenticationException
+	 */
+	public function authenticate(string $user, string $password): IIdentity
+	{
+		$user = $this->entityManager->getUserRepository()->findOneByEmail(strtolower($user));
 
-    /**
-     * @param string $user
-     * @param string $password
-     * @return IIdentity
-     * @throws AuthenticationException
-     */
-    public function authenticate(string $user, string $password): IIdentity
-    {
-        $row = $this->database->table('users')->where('email', strtolower($user))->fetch();
+		if (!$user) {
+			throw new AuthenticationException('User does not exist.');
+		}
 
-        if (!$row) {
-            throw new AuthenticationException('User does not exist.');
-        }
+		if (!$this->passwords->verify($password, $user->getPassword())) {
+			throw new AuthenticationException('Wrong password.');
+		}
 
-        if (!$this->passwords->verify($password, $row->password)) {
-            throw new AuthenticationException('Wrong password.');
-        }
+		if ($this->passwords->needsRehash($user->getPassword())) {
+			$user->setPassword($this->passwords->hash($password));
+			$this->entityManager->flush();
+		}
 
-        if ($this->passwords->needsRehash($row->password)) {
-            $row->update(['password' => $this->passwords->hash($password)]);
-        }
+		return $user->toIdentity();
+	}
 
-        $identity = $row->toArray();
-        unset($identity['password']);
-        return new SimpleIdentity($row->id, 0, $identity);
-    }
+	public function createVerification(int $user_id): string
+	{
+		/** @var User $user */
+		$user = $this->entityManager->getUserRepository()->find($user_id);
 
-    /**
-     * @param string $email
-     * @param string $password
-     * @param string $company
-     * @param string|null $phone
-     * @param string|null $contact
-     * @return int
-     */
-    public function createUser(string $email, string $password, string $company, ?string $phone = null, ?string $contact = null): int
-    {
-        return $this->database->table('users')->insert([
-            'email' => strtolower($email),
-            'password' => $this->passwords->hash($password),
-            'company' => $company,
-            'phone' => $phone,
-            'contact' => $contact,
-            'registered' => new DateTime()
-        ])->getPrimary();
-    }
+		$token = Random::generate(32);
 
-    /**
-     * @return Selection
-     */
-    public function getList() : Selection
-    {
-        return $this->database->table('users');
-    }
+		while ($this->entityManager->getRepository(UserVerification::class)->findOneBy(['token' => $token])) {
+			$token = Random::generate(32);
+		}
 
-    public function get(int $id) : ?ActiveRow
-    {
-        return $this->database->table('users')->get($id);
-    }
+		$verification = new UserVerification($user, $token);
+		$this->entityManager->persist($verification);
+		$this->entityManager->flush();
 
-    /**
-     * @param int $id
-     * @param string $password
-     */
-    public function changePassword(int $id, string $password) : void
-    {
-        $this->database->table('users')->get($id)->update(['password' => $this->passwords->hash($password)]);
-    }
+		return $token;
+	}
 
-    /**
-     * @param int $user_id
-     * @return string
-     */
-    public function createVerification(int $user_id) : string
-    {
-        $exist = $this->database->table('users_verification')->where('user_id', $user_id)->fetch();
+	public function createRecovery(string $email): ?string
+	{
+		/** @var User $user */
+		$user = $this->entityManager->getUserRepository()->findOneByEmail(strtolower($email));
 
-        if ($exist) {
-            return $exist->token;
-        }
+		if ($user) {
+			$token = Random::generate(22);
 
-        $token = Random::generate(32);
+			while ($this->entityManager->getRepository(UserRecovery::class)->findOneBy(['token' => $token])) {
+				$token = Random::generate(22);
+			}
 
-        while ($this->database->table('users_verification')->where('token', $token)->fetch() !== null) {
-            $token = Random::generate(32);
-        }
+			$recovery = new UserRecovery($user, $token);
+			$this->entityManager->persist($recovery);
+			$this->entityManager->flush();
 
-        $this->database->table('users_verification')->insert([
-            'user_id' => $user_id,
-            'created' => new DateTime(),
-            'token' => $token
-        ]);
+			return $token;
+		}
 
-        return $token;
-    }
+		return null;
+	}
 
-    /**
-     * @param string $token
-     * @return bool
-     */
-    public function verify(string $token) : bool
-    {
-        $verification = $this->database->table('users_verification')->where('token', $token)->fetch();
+	public function loadAresData(string $ic): array
+	{
+		$client = new Client();
 
-        if ($verification) {
-            $verification->ref('user_id')->update(['verified' => 1]);
-            return true;
-        }
+		try {
+			$result = $client->get('https://wwwinfo.mfcr.cz/cgi-bin/ares/darv_std.cgi?ico=' . $ic);
+			$body = new SimpleXMLElement((string)$result->getBody());
 
-        return false;
-    }
+			$ns = $body->getDocNamespaces();
+			$data = $body->children($ns['are']);
 
-    /**
-     * @param int $id
-     * @param ArrayHash $values
-     * @return SimpleIdentity
-     */
-    public function updateUser(int $id, ArrayHash $values) : SimpleIdentity
-    {
-        foreach ($values as $key => $value) {
-            if ($value === '') {
-                $values->{$key} = null;
-            }
-        }
+			if (intval($data->Odpoved->Pocet_zaznamu[0]) > 0) {
+				$address = $data->Odpoved->Zaznam->Identifikace->Adresa_ARES->children($ns['dtt']);
 
-        $row = $this->database->table('users')->get($id);
+				return [
+					'company' => strval($data->Odpoved->Zaznam->Obchodni_firma[0]),
+					'street' => $address->Nazev_ulice . ' ' . $address->Cislo_domovni,
+					'city' => strval($address->Nazev_obce),
+					'zip' => strval($address->PSC),
+				];
+			}
+		} catch (Throwable $ex) {
+			captureException($ex);
+		}
 
-        $row->update($values);
+		return [];
+	}
 
-        $identity = $row->toArray();
-        unset($identity['password']);
-        return new SimpleIdentity($row->id, 0, $identity);
-    }
-
-    public function checkPromo(string $code) : bool
-    {
-        $promo = $this->database->table('promocodes')->where('code', $code)->fetch();
-
-        if (!$promo) {
-            return false;
-        }
-
-        if ($promo->used !== null) {
-            return false;
-        }
-
-        return true;
-    }
-
-    /**
-     * @param string $email
-     * @return bool
-     */
-    public function checkEmail(string $email) : bool
-    {
-        return (bool)$this->database->table('users')->where('email', $email)->fetch();
-    }
-
-    /**
-     * @param string $token
-     * @param int|null $district
-     */
-    public function saveNotificationsToken(string $token, ?int $district) : void
-    {
-        try {
-            $this->database->table('notifications')->insert([
-                'token' => $token,
-                'district' => $district,
-                'subscribed_on' => new DateTime()
-            ]);
-        } catch (UniqueConstraintViolationException) {
-
-        }
-    }
-
-    /**
-     * @param string $token
-     */
-    public function deleteNotificationsToken(string $token) : void
-    {
-        $this->database->table('notifications')->where('token', $token)->delete();
-    }
-
-    public function loadAresData(string $ic) : array
-    {
-        $client = new Client();
-
-        $result = $client->get('https://wwwinfo.mfcr.cz/cgi-bin/ares/darv_std.cgi?ico=' . $ic);
-
-        try {
-            $body = new \SimpleXMLElement($result->getBody());
-
-            $ns = $body->getDocNamespaces();
-            $data = $body->children($ns['are']);
-
-            if (intval($data->Odpoved->Pocet_zaznamu[0]) > 0) {
-                $address = $data->Odpoved->Zaznam->Identifikace->Adresa_ARES->children($ns['dtt']);
-
-                return [
-                    'company' => strval($data->Odpoved->Zaznam->Obchodni_firma[0]),
-                    'street' => strval($address->Nazev_ulice) . ' ' . strval($address->Cislo_domovni),
-                    'city' => strval($address->Nazev_obce),
-                    'zip' => strval($address->PSC)
-                ];
-            }
-        } catch (\Exception $ex) {
-
-        }
-
-        return [];
-    }
-
-    /**
-     * @param string $token
-     * @return bool
-     */
-    public function checkNotificationsToken(string $token) : bool
-    {
-        return (bool)$this->database->table('notifications')->where('token', $token)->fetch();
-    }
-
-    /**
-     * @param string $email
-     * @return string|null
-     */
-    public function createRecovery(string $email) : ?string
-    {
-        $user = $this->database->table('users')->where('email', strtolower($email))->fetch();
-
-        if ($user) {
-            $token = Random::generate(22);
-
-            while ($this->database->table('users_recovery')->where('token', $token)->fetch()) {
-                $token = Random::generate(22);
-            }
-
-            $this->database->table('users_recovery')->insert([
-                'user_id' => $user->id,
-                'token' => $token
-            ]);
-
-            return $token;
-        }
-
-        return null;
-    }
-
-    /**
-     * @param string $token
-     * @return ActiveRow|null
-     */
-    public function verifyRecovery(string $token) : ?ActiveRow
-    {
-        return $this->database->table('users_recovery')->where('token', $token)->fetch();
-    }
 }

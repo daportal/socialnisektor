@@ -34,10 +34,11 @@
     .nav-link {
         border: 0;
         padding:1rem 1rem;
-        background-color: $white;
+        color: $black;
+        background-color: $gray-500;
         &.active{
-            color: $white;
-            background-color: $primary;
+            color: $black;
+            background-color: $soft;
         }
     }
 

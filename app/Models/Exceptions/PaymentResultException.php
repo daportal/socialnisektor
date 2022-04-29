@@ -1,8 +1,10 @@
-<?php
+<?php declare(strict_types = 1);
 
 namespace App\Models;
 
-final class PaymentResultException extends \Exception
+use Exception;
+
+final class PaymentResultException extends Exception
 {
 
 }

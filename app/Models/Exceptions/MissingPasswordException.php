@@ -1,8 +1,10 @@
-<?php
+<?php declare(strict_types = 1);
 
 namespace App\Models;
 
-final class MissingPasswordException extends \Exception
+use Exception;
+
+final class MissingPasswordException extends Exception
 {
 
 }

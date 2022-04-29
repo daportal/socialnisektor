@@ -1,17 +1,21 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\AdministrationModule\Presenters;
 
 use App\Models\Translator;
 use Nette\Application\UI\Form;
+use Nette\DI\Attributes\Inject;
+use Nette\Utils\ArrayHash;
 
 final class TextsPresenter extends BasePresenter
 {
 
     use LoggedInPresenter;
 
-    /** @var Translator @inject */
-    public $translator;
+    #[Inject]
+    public Translator $translator;
 
     public function beforeRender()
     {
@@ -19,12 +23,7 @@ final class TextsPresenter extends BasePresenter
         $this->template->active = 'texts';
     }
 
-    public function renderDefault()
-    {
-
-    }
-
-    protected function createComponentEditForm() : Form
+    protected function createComponentEditForm(): Form
     {
         $form = new Form();
 
@@ -37,7 +36,7 @@ final class TextsPresenter extends BasePresenter
         return $form;
     }
 
-    public function editSubmitted(Form $form, $values) : void
+    public function editSubmitted(Form $form, ArrayHash $values): void
     {
         $this->translator->editTranslations($values);
 

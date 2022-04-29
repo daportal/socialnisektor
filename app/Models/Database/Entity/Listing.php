@@ -1,0 +1,347 @@
+<?php declare(strict_types = 1);
+
+namespace App\Models\Database\Entity;
+
+use App\Models\Database\Entity\Attributes\TId;
+use App\Models\Database\Repository\ListingRepository;
+use DateTime;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\Common\Collections\Criteria;
+use Doctrine\ORM\Mapping as ORM;
+use DOMDocument;
+use DOMXPath;
+use Nette\Utils\Random;
+use function Clue\StreamFilter\fun;
+
+#[ORM\Entity(repositoryClass: ListingRepository::class)]
+#[ORM\Table(name: 'listings')]
+#[ORM\HasLifecycleCallbacks]
+class Listing extends AbstractEntity
+{
+
+	use TId;
+
+	#[ORM\Column(type: 'datetime', nullable: false)]
+	protected DateTime $inserted;
+
+	#[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'listings')]
+	private User $user;
+
+	#[ORM\Column(type: 'integer', nullable: true)]
+	private ?int $type;
+
+	#[ORM\Column(type: 'string', length: 255, nullable: false)]
+	private string $title;
+
+	#[ORM\Column(type: 'string', length: 255, nullable: false)]
+	private string $jobtitle;
+
+	#[ORM\Column(type: 'text', nullable: false)]
+	private string $description;
+
+	#[ORM\Column(type: 'string', length: 255, nullable: false)]
+	private string $place;
+
+	#[ORM\Column(type: 'integer', nullable: false)]
+	private int $salaryFrom;
+
+	#[ORM\Column(type: 'integer', nullable: false)]
+	private int $salaryTo;
+
+	#[ORM\Column(type: 'text', nullable: false)]
+	private string $content;
+
+	#[ORM\Column(type: 'boolean', nullable: false)]
+	private bool $hourly;
+
+	#[ORM\Column(type: 'datetime', nullable: true)]
+	private ?DateTime $promoted;
+
+	#[ORM\Column(type: 'boolean', nullable: false)]
+	private bool $notified = false;
+
+	#[ORM\Column(type: 'datetime', nullable: true)]
+	private ?DateTime $scraped;
+
+	#[ORM\Column(type: 'string', length: 255, nullable: true)]
+	private ?string $token;
+
+	#[ORM\Column(type: 'boolean', nullable: false)]
+	private bool $new;
+
+    #[ORM\OneToMany(mappedBy: 'listing', targetEntity: Invoice::class)]
+    private Collection $invoices;
+
+    #[ORM\OneToMany(mappedBy: 'listing', targetEntity: ListingStat::class)]
+    private Collection $stats;
+
+    public function __construct()
+    {
+        $this->invoices = new ArrayCollection();
+        $this->stats = new ArrayCollection();
+    }
+
+    public function getInserted(): DateTime
+	{
+		return $this->inserted;
+	}
+
+	#[ORM\PrePersist]
+	public function setInserted(): void
+	{
+		$this->inserted = new DateTime();
+	}
+
+    public function getInvoices(): Collection
+    {
+        return $this->invoices;
+    }
+
+    public function get48hStats(): int
+    {
+        $date = new DateTime();
+        $date->sub(new \DateInterval('PT48H'));
+
+        $criteria = new Criteria();
+        $criteria->where($criteria::expr()->gte('date', $date));
+
+        return array_reduce($this->stats->matching($criteria)->toArray(), function ($sum, $item) {
+            $sum += $item->getViews();
+            return $sum;
+        });
+    }
+
+    public function get3dStats(): int
+    {
+        $date = new DateTime();
+        $date->sub(new \DateInterval('P3D'));
+
+        $criteria = new Criteria();
+        $criteria->where($criteria::expr()->gte('date', $date));
+        return array_reduce($this->stats->matching($criteria)->toArray(), function ($sum, $item) {
+            $sum += $item->getViews();
+            return $sum;
+        });
+    }
+
+    public function get7dStats(): int
+    {
+        $date = new DateTime();
+        $date->sub(new \DateInterval('P7D'));
+
+        $criteria = new Criteria();
+        $criteria->where($criteria::expr()->gte('date', $date));
+
+        return array_reduce($this->stats->matching($criteria)->toArray(), function ($sum, $item) {
+            $sum += $item->getViews();
+            return $sum;
+        });
+    }
+
+    public function getStats(): int
+    {
+        return array_reduce($this->stats->toArray(), function ($sum, $item) {
+            $sum += $item->getViews();
+            return $sum;
+        });
+    }
+
+	public function getType(): ?int
+	{
+		return $this->type;
+	}
+
+	public function setType(?int $type): Listing
+	{
+		$this->type = $type;
+
+		return $this;
+	}
+
+	public function getUser(): ?User
+	{
+		return $this->user;
+	}
+
+	public function setUser(?User $user): self
+	{
+		$user->addListing($this);
+		$this->user = $user;
+
+		return $this;
+	}
+
+	public function getTitle(): string
+	{
+		return $this->title;
+	}
+
+	public function setTitle(string $title): Listing
+	{
+		$this->title = $title;
+
+		return $this;
+	}
+
+	public function getJobtitle(): string
+	{
+		return $this->jobtitle;
+	}
+
+	public function setJobtitle(string $jobtitle): Listing
+	{
+		$this->jobtitle = $jobtitle;
+
+		return $this;
+	}
+
+	public function getDescription(): string
+	{
+		return $this->description;
+	}
+
+	public function setDescription(string $description): Listing
+	{
+		$this->description = $description;
+
+		return $this;
+	}
+
+	public function getPlace(): string
+	{
+		return $this->place;
+	}
+
+	public function setPlace(string $place): Listing
+	{
+		$this->place = $place;
+
+		return $this;
+	}
+
+	public function getSalaryFrom(): int
+	{
+		return $this->salaryFrom;
+	}
+
+	public function setSalaryFrom(int $salaryFrom): Listing
+	{
+		$this->salaryFrom = $salaryFrom;
+
+		return $this;
+	}
+
+	public function getSalaryTo(): int
+	{
+		return $this->salaryTo;
+	}
+
+	public function setSalaryTo(int $salaryTo): Listing
+	{
+		$this->salaryTo = $salaryTo;
+
+		return $this;
+	}
+
+	public function getContent(): string
+	{
+		return $this->content;
+	}
+
+	public function setContent(string $content): Listing
+	{
+		$this->content = $this->normalizeHtml($content);
+
+		return $this;
+	}
+
+	public function isHourly(): bool
+	{
+		return $this->hourly;
+	}
+
+	public function setHourly(bool $hourly): Listing
+	{
+		$this->hourly = $hourly;
+
+		return $this;
+	}
+
+	public function getPromoted(): ?DateTime
+	{
+		return $this->promoted;
+	}
+
+	public function setPromoted(?DateTime $promoted): Listing
+	{
+		$this->promoted = $promoted;
+
+		return $this;
+	}
+
+	public function isNotified(): bool
+	{
+		return $this->notified;
+	}
+
+	public function setNotified(bool $notified): Listing
+	{
+		$this->notified = $notified;
+
+		return $this;
+	}
+
+	public function getScraped(): ?DateTime
+	{
+		return $this->scraped;
+	}
+
+	public function setScraped(?DateTime $scraped): Listing
+	{
+		$this->scraped = $scraped;
+
+		return $this;
+	}
+
+	public function getToken(): ?string
+	{
+		return $this->token;
+	}
+
+	#[ORM\PrePersist]
+	public function setToken(): void
+	{
+		$this->token = Random::generate(32);
+	}
+
+	public function isNew(): bool
+	{
+		return $this->new;
+	}
+
+	public function setNew(bool $new): Listing
+	{
+		$this->new = $new;
+
+		return $this;
+	}
+
+	private function normalizeHtml(string $input): string
+	{
+		$html = new DOMDocument('5.0', 'utf-8');
+		$html->loadHtml(mb_convert_encoding(strip_tags($input, '<p><ul><ol><li><i><b><strong><em><br>'), 'HTML-ENTITIES', 'UTF-8'), LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+
+		$xpath = new DOMXPath($html);
+		$nodes = $xpath->query('//@*');
+
+		foreach ($nodes as $node) {
+			if ($node->nodeName !== 'style') {
+				$node->parentNode->removeAttribute($node->nodeName);
+			}
+		}
+
+		return $html->saveHtml();
+	}
+
+}

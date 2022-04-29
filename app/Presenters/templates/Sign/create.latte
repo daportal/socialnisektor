@@ -7,9 +7,9 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-12 col-md-8 text-center">
-                    <h1 class="display-3 mb-3 d-inline-flex align-items-center" n:block="title">{_}Vložte inzerát{/_}</h1>
+                    <h1 class="display-3 mb-3 d-inline-flex align-items-center" n:block="title">{translate}Vložte inzerát{/translate}</h1>
                     <p class="lead">
-                        {_}Inzerát můžete následně kdykoliv upravit.{/_}
+                        {translate}Inzerát můžete následně kdykoliv upravit.{/translate}
                     </p>
                 </div>
             </div>
@@ -18,20 +18,20 @@
 
     <div class="container mt--9 pb-5">
         <div class="row justify-content-center">
-            <div class="col-lg-10 col-md-10 col-sm-12">
+            <div class="col-xl-10 col-lg-12">
                 <div class="card bg-soft border border-light">
                     <div class="card-body px-lg-5 py-lg-5">
                         <div class="bg-primary text-white rounded px-4 py-3 mb-4 d-none d-md-block">
                             <div class="d-flex align-items-center justify-content-between">
-                                <p class="mb-0">{_}Máte inzerát na Juristic.cz? Chcete jej naimportovat jedním kliknutím?{/_}</p>
-                                <a href="#import" data-toggle="collapse" class="btn btn-outline-white"><i class="fal fa-file-import mr-2"></i> {_}Importovat{/_}</a>
+                                <p class="mb-0">{translate}Máte inzerát na Juristic.cz? Chcete jej naimportovat jedním kliknutím?{/translate}</p>
+                                <a href="#import" data-toggle="collapse" class="btn btn-outline-white"><i class="fal fa-file-import mr-2"></i> {translate}Importovat{/translate}</a>
                             </div>
 
                             <div id="import" class="collapse">
                                 <div class="input-group mt-3">
                                     <input id="importField" class="form-control" placeholder="Sem zkopírujte URL adresu vašeho inzerátu na portálu Juristic" type="text">
                                     <div class="input-group-append">
-                                        <button id="submitImport" type="button" class="btn btn-secondary"><i class="fal fa-arrow-circle-right mr-2"></i> {_}Nahrát{/_}</button>
+                                        <button id="submitImport" type="button" class="btn btn-secondary"><i class="fal fa-arrow-circle-right mr-2"></i> {translate}Nahrát{/translate}</button>
                                     </div>
                                 </div>
                             </div>
@@ -49,7 +49,7 @@
                                         </div>
                                         {input email, class => 'form-control'}
                                     </div>
-                                    <small class="form-text text-muted">{_}Tento email bude uveden jako kontaktní email ve vašem inzerátu. Dále bude sloužit pro přihlášení do sekce pro správu vašich inzerátů.{/_}</small>
+                                    <small class="form-text text-muted">{translate}Tento email bude uveden jako kontaktní email ve vašem inzerátu. Dále bude sloužit pro přihlášení do sekce pro správu vašich inzerátů.{/translate}</small>
                                 </div>
                                 <div class="col-md form-group">
                                     {label phone /}
@@ -59,7 +59,7 @@
                                         </div>
                                         {input phone, class => 'form-control'}
                                     </div>
-                                    <small class="form-text text-muted">{_}Nepovinné. Tento telefon bude uveden jako kontaktní telefon ve vašem inzerátu.{/_}</small>
+                                    <small class="form-text text-muted">{translate}Nepovinné. Tento telefon bude uveden jako kontaktní telefon ve vašem inzerátu.{/translate}</small>
                                 </div>
                             </div>
                             <div class="form-group" n:if="!$user->isLoggedIn()">
@@ -70,7 +70,7 @@
                                     </div>
                                     {input contact, class => 'form-control'}
                                 </div>
-                                <small class="form-text text-muted">{_}Nepovinné. Kontaktní osoba zveřejněná ve vašem inzerátu.{/_}</small>
+                                <small class="form-text text-muted">{translate}Nepovinné. Kontaktní osoba zveřejněná ve vašem inzerátu.{/translate}</small>
                             </div>
                             <div class="form-group" n:if="!$user->isLoggedIn()">
                                 {label company /}
@@ -81,7 +81,7 @@
                                     {input company, class => 'form-control'}
                                 </div>
                                 <div class="d-flex w-100 align-items-start justify-content-between">
-                                    <small class="form-text text-muted">{_}Obchodní firma, označení, název.{/_}</small>
+                                    <small class="form-text text-muted">{translate}Obchodní firma, označení, název.{/translate}</small>
                                     <small class="form-text char-counter ml-3 d-none"><span class="cur">0</span>/<span class="max"></span></small>
                                 </div>
                             </div>
@@ -95,7 +95,7 @@
                                         {input title, class => 'form-control'}
                                     </div>
                                     <div class="d-flex w-100 align-items-start justify-content-between">
-                                        <small class="form-text text-muted">{_}Nebojte se být kreativní. Titulek inzerátu zaujme jako první.{/_}</small>
+                                        <small class="form-text text-muted">{translate}Nebojte se být kreativní. Titulek inzerátu zaujme jako první.{/translate}</small>
                                         <small class="form-text char-counter ml-3 d-none"><span class="cur">0</span>/<span class="max"></span></small>
                                     </div>
                                 </div>
@@ -108,10 +108,20 @@
                                         {input jobtitle, class => 'form-control'}
                                     </div>
                                     <div class="d-flex w-100 align-items-start justify-content-between">
-                                        <small class="form-text text-muted">{_}Název pozice, kterou chcete obsadit.{/_}</small>
+                                        <small class="form-text text-muted">{translate}Název pozice, kterou chcete obsadit.{/translate}</small>
                                         <small class="form-text char-counter ml-3 d-none"><span class="cur">0</span>/<span class="max"></span></small>
                                     </div>
                                 </div>
+                            </div>
+                            <div class="form-group">
+                                {label type /}
+                                <div class="input-group input-group-merge input-group-alternative">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fal fa-briefcase"></i></span>
+                                    </div>
+                                    {input type, class => 'form-control'}
+                                </div>
+                                <small class="form-text text-muted">{translate}Vyberte kategorii. která nejlépe odpovídá pozici, kterou nabízíte.{/translate}</small>
                             </div>
                             <div class="form-group">
                                 {label desc /}
@@ -122,7 +132,7 @@
                                     {input desc, class => 'form-control'}
                                 </div>
                                 <div class="d-flex w-100 align-items-start justify-content-between">
-                                    <small class="form-text text-muted">{_}Krátký popis inzerátu. Stručný obsah vaší nabídky. Zobrazuje se na úvodní stránce.{/_}</small>
+                                    <small class="form-text text-muted">{translate}Krátký popis inzerátu. Stručný obsah vaší nabídky. Zobrazuje se na úvodní stránce.{/translate}</small>
                                     <small class="form-text char-counter ml-3 d-none"><span class="cur">0</span>/<span class="max"></span></small>
                                 </div>
                             </div>
@@ -135,7 +145,7 @@
                                         </div>
                                         {input place, class => 'form-control'}
                                     </div>
-                                    <small class="form-text text-muted">{_}Zadejte město nebo kraj.{/_}</small>
+                                    <small class="form-text text-muted">{translate}Zadejte město nebo kraj.{/translate}</small>
                                 </div>
                             </div>
 
@@ -152,18 +162,18 @@
                                             <span class="range-slider-value value-high" id="input-slider-range-value-high"></span>
                                         </div>
                                     </div>
-                                    <small class="form-text text-muted">{_}Zadejte rozpětí odměny. Minimální rozpětí mezi hodnotami je 5 000 Kč a maximální 40 000 Kč. V případě hodinové sazby je minimální rozpětí 40 Kč a maximální 300 Kč.{/_}</small>
+                                    <small class="form-text text-muted">{translate}Zadejte rozpětí odměny. Minimální rozpětí mezi hodnotami je 5 000 Kč a maximální 40 000 Kč. V případě hodinové sazby je minimální rozpětí 40 Kč a maximální 300 Kč.{/translate}</small>
                                 </div>
 
                                 <div class="form-group form-check mt-0 text-left">
                                     <input type="checkbox" class="form-check-input" n:name="hourly">
-                                    <label class="form-check-label form-check-sign-white" n:name="hourly">{_}Hodinová sazba{/_}</label>
+                                    <label class="form-check-label form-check-sign-white" n:name="hourly">{translate}Hodinová sazba{/translate}</label>
                                 </div>
                             </div>
 
                             <div class="form-group form-check mt-0 text-left">
                                 <input type="checkbox" class="form-check-input" n:name="no_salary">
-                                <label class="form-check-label form-check-sign-white" n:name="no_salary">{_}Nechci uvádět mzdové rozpětí{/_}</label>
+                                <label class="form-check-label form-check-sign-white" n:name="no_salary">{translate}Nechci uvádět mzdové rozpětí{/translate}</label>
                             </div>
 
                             <div class="form-group">
@@ -174,15 +184,33 @@
                                     </div>
                                     {input content, class => 'form-control editor'}
                                 </div>
-                                <small class="form-text text-muted">{_}Úplný text vašeho inzerátu. Podrobný popis vaší nabídky.{/_}</small>
+                                <small class="form-text text-muted">{translate}Úplný text vašeho inzerátu. Podrobný popis vaší nabídky.{/translate}</small>
                             </div>
-                            <div class="form-group form-check mt-3 text-center" n:if="!$user->isLoggedIn()">
+
+                            <div class="form-group">
+                                {label period /}
+
+                                <div class="btn-group btn-group-toggle d-flex" id="period-picker" data-toggle="buttons">
+                                    {foreach $form[period]->items as $key => $label}
+                                        <label class="btn btn-outline-secondary pb-3 {if $iterator->isFirst()}active{/if}" n:name="period:$key">
+                                            <h5 class="">{$label} dní</h5>
+                                            <p class="font-small m-0">{$price - ($iterator->getCounter0() * 10)} Kč / den</p>
+                                            <p class="font-weight-bold mb-0">{($price - ($iterator->getCounter0() * 10)) * $label} Kč</p>
+                                            <input type="radio" {if $iterator->isFirst()}checked{/if} n:name="period:$key">
+                                            <span></span>
+                                        </label>
+                                    {/foreach}
+                                </div>
+                            </div>
+
+                            <div class="form-group form-check mt-3 text-md-center" n:if="!$user->isLoggedIn()">
                                 <input type="checkbox" class="form-check-input" n:name="terms">
                                 <label class="form-check-label form-check-sign-white" n:name="terms">Souhlasím s <a target="_blank" n:href="Homepage:terms">podmínkami používání</a> a <a target="_blank" n:href="Homepage:privacyPolicy">zásadami zpracování osobních údajů</a> (nebojte, nebudeme vás spamovat!)</label>
                             </div>
+
                             <p class="text-center mb-0">
-                                <button type="button" data-toggle="modal" data-target="#previewModal" class="btn btn-outline-primary mr-3"><i class="fal fa-search mr-2"></i> {_}Náhled{/_}</button>
-                                <button type="submit" n:name="submit" class="btn btn-secondary"><i class="fal fa-check-circle mr-2"></i> {_}Vložit{/_}</button>
+                                <button type="button" data-toggle="modal" data-target="#previewModal" class="btn btn-outline-primary mr-3"><i class="fal fa-search mr-2"></i> {translate}Náhled{/translate}</button>
+                                <button type="submit" n:name="submit" class="btn btn-secondary"><i class="fal fa-check-circle mr-2"></i> {translate}Vložit{/translate}</button>
                             </p>
                         {/form}
                     </div>
@@ -195,7 +223,7 @@
         <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="previewModalLabel">{_}Náhled inzerátu{/_}</h5>
+                    <h5 class="modal-title" id="previewModalLabel">{translate}Náhled inzerátu{/translate}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -219,15 +247,15 @@
                                 </div>
                                 <div class="col-md-6">
                                     <p>
-                                        <strong><i class="fa fa-map-marker mr-1"></i> {_}Místo výkonu práce{/_}:</strong><br><span id="preview-place"></span>
+                                        <strong><i class="fa fa-map-marker mr-1"></i> {translate}Místo výkonu práce{/translate}:</strong><br><span id="preview-place"></span>
                                     </p>
 
                                     <p>
-                                        <strong><i class="fa fa-money-bill mr-1"></i> {_}Platové rozpětí{/_}:</strong><br><span id="preview-salary_from"></span> - <span id="preview-salary_to"></span> Kč
+                                        <strong><i class="fa fa-money-bill mr-1"></i> {translate}Platové rozpětí{/translate}:</strong><br><span id="preview-salary_from"></span> - <span id="preview-salary_to"></span> Kč
                                     </p>
                                 </div>
                                 <div class="col-md-6">
-                                    <strong>{_}Kontaktní údaje{/_}:</strong><br>
+                                    <strong>{translate}Kontaktní údaje{/translate}:</strong><br>
                                     <i class="fa fa-envelope mr-1"></i> <a href="#" class="reply-btn"><span id="preview-email"></span></a>
                                 </div>
                             </div>
@@ -235,7 +263,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">{_}Zavřít{/_}</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">{translate}Zavřít{/translate}</button>
                 </div>
             </div>
         </div>
@@ -400,7 +428,7 @@
             var value = $(this).val();
             var input = $(this);
 
-            $.get({link checkEmail!} + '&email=' + value, function (data) {
+            $.get({link checkEmail!}, { email: value }, function (data) {
                 if (data.status) {
                     $('#frm-create button[type="submit"]').addClass('disabled').prop('disabled', true);
                     $('<div></div>').addClass('alert alert-danger font-weight-bold d-flex align-items-center justify-content-between').html('Tento email je již registrován, pokud chcete vložit další inzerát, prosím přihlašte se. <a class="btn btn-outline-white btn-sm" href="' + {link Sign:in} + '">Přihlášení</a>').insertAfter(input.parent().parent().parent());

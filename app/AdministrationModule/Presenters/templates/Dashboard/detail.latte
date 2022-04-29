@@ -1,3 +1,5 @@
+{varType App\Models\Database\Entity\User $item}
+
 {block content}
 
 <div class="header bg-primary pb-6">
@@ -5,10 +7,10 @@
         <div class="header-body">
             <div class="row align-items-center py-4">
                 <div class="col-lg-9 col-7">
-                    <h6 class="h2 text-white d-inline-block mb-0">Uživatel - {$item->email}<br><small>{$item->company}</small></h6>
+                    <h6 class="h2 text-white d-inline-block mb-0">Uživatel - {$item->getEmail()}<br><small>{$item->getCompany()}</small></h6>
                 </div>
                 <div class="col-lg-3 col-5">
-                    <img n:if="$item->image" class="img-fluid bg-white rounded p-3" alt="{$item->email}" src="{asset 'logos/' . $item->id}.png">
+                    <img n:if="$item->isImage()" class="img-fluid bg-white rounded p-3" alt="{$item->getEmail()}" src="{asset 'logos/' . $item->getId()}.png">
                 </div>
             </div>
         </div>
@@ -32,12 +34,12 @@
                 <div class="card-body">
                     <h6 class="heading-small text-muted">Uživatel</h6>
                     <p class="pl-2 small">
-                        <strong>Email:</strong> {$item->email}<br>
-                        <strong>Telefon:</strong> {$item->phone}<br>
-                        <strong>Datum registrace:</strong> {$item->registered|date:'d.m.Y - H:i'}<br>
+                        <strong>Email:</strong> {$item->getEmail()}<br>
+                        <strong>Telefon:</strong> {$item->getPhone()}<br>
+                        <strong>Datum registrace:</strong> {$item->getRegistered()|date:'d.m.Y - H:i'}<br>
                         <strong>Ověřený:</strong>
                         <span class="badge badge-dot ml-2">
-                            {if $item->verified}
+                            {if $item->isVerified()}
                                 <i class="bg-success"></i> <span class="status small">ano</span>
                             {else}
                                 <i class="bg-warning"></i> <span class="status small">ne</span>
@@ -46,24 +48,23 @@
                         <br>
                         <strong>Automatický:</strong>
                         <span class="badge badge-dot ml-2">
-                            {if $item->scraped}
+                            {if $item->getScraped()}
                                 <i class="bg-success"></i> <span class="status small">ano</span>
                             {else}
                                 <i class="bg-warning"></i> <span class="status small">ne</span>
                             {/if}
                         </span>
-                        {if $item->paid != 0}<span class="small">(do {$item->expiration|date:'d.m.Y - H:i'})</span>{/if}
                         <br>
                     </p>
                     <h6 class="heading-small text-muted">Společnost</h6>
                     <p class="pl-2 small">
-                        <strong>Společnost:</strong> {$item->company}<br>
-                        <strong>Kontaktní osoba:</strong> {$item->contact}<br>
-                        <strong>IČ:</strong> {$item->ic}<br>
-                        <strong>Adresa:</strong> {$item->street}, {$item->city} {$item->zip}<br>
-                        <strong>Popis:</strong><br>{$item->desc|breaklines}<br>
-                        <strong>Odkaz na web:</strong> {$item->web}<br>
-                        <strong>Odkaz na LinkedIn:</strong> {$item->linkedin}
+                        <strong>Společnost:</strong> {$item->getCompany()}<br>
+                        <strong>Kontaktní osoba:</strong> {$item->getContact()}<br>
+                        <strong>IČ:</strong> {$item->getIc()}<br>
+                        <strong>Adresa:</strong> {$item->getStreet()}, {$item->getCity()} {$item->getZip()}<br>
+                        <strong>Popis:</strong><br>{$item->getDesc()|breaklines}<br>
+                        <strong>Odkaz na web:</strong> {$item->getWeb()}<br>
+                        <strong>Odkaz na LinkedIn:</strong> {$item->getLinkedin()}
                     </p>
                 </div>
             </div>
@@ -78,12 +79,12 @@
                     </div>
                 </div>
                 <div class="list-group list-group-flush">
-                    {if $item->related('invoices')->count() == 0}
+                    {if $item->getInvoices()->count() == 0}
                         <p class="small text-center pt-2">Žádné platby.</p>
                     {/if}
-                    {foreach $item->related('invoices') as $invoice}
-                        <a n:href="invoice $invoice->id" class="list-group-item list-group-item-action small">
-                            <i class="fal fa-file-invoice mr-2"></i> Faktura #{$invoice->created->format('Y')}{$invoice->created->format('m')}{$invoice->id|padLeft:4:0} - {$invoice->created|date:'d. m. Y'}
+                    {foreach $item->getInvoices() as $invoice}
+                        <a n:href="invoice $invoice->getId()" class="list-group-item list-group-item-action small">
+                            <i class="fal fa-file-invoice mr-2"></i> Faktura #{$invoice->getCreated()->format('Y')}{$invoice->getCreated()->format('m')}{$invoice->getId()|padLeft:4,0} - {$invoice->getCreated()|date:'d. m. Y'}
                         </a>
                     {/foreach}
                 </div>
@@ -99,16 +100,16 @@
                     </div>
                 </div>
                 <div class="card-body">
-                    {foreach $listings as $listing}
+                    {foreach $item->getListings() as $listing}
                         <div class="d-flex w-1OO align-items-center justify-content-between">
-                            <h4>{$listing->title}<br><small>{$listing->jobtitle}</small></h4>
+                            <h4>{$listing->getTitle()}<br><small>{$listing->getJobtitle()}</small></h4>
 
                             <div>
-                                <a n:href="activate! $listing->id" n:if="$listing->promoted === null || $listing->promoted <= new DateTime()" class="btn btn-sm btn-warning">Aktivovat inzerát</a>
-                                <a n:href=":Homepage:detail $listing->title, $listing->id" target="_blank" class="btn btn-sm btn-primary">Zobrazit inzerát</a>
+                                <a n:href="activate! $listing->getId()" n:if="!$listing->getPromoted() || $listing->getPromoted() <= new DateTime()" class="btn btn-sm btn-warning">Aktivovat inzerát</a>
+                                <a n:href=":Homepage:detail $listing->getTitle(), $listing->getId()" target="_blank" class="btn btn-sm btn-primary">Zobrazit inzerát</a>
                             </div>
                         </div>
-                        <p class="small">Vloženo: {$listing->inserted|date:'d. m. Y - H:i'}</p>
+                        <p class="small">Vloženo: {$listing->getInserted()|date:'d. m. Y - H:i'}</p>
 
                         <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
                             <tr>
@@ -117,19 +118,19 @@
                             </tr>
                             <tr>
                                 <th>24 hodin</th>
-                                <td class="text-center">{$listing->stats['48h'][0]}x</td>
+                                <td class="text-center">{$listing->get48hStats()}x</td>
                             </tr>
                             <tr>
                                 <th>3 dny</th>
-                                <td class="text-center">{$listing->stats['3d'][0]}x</td>
+                                <td class="text-center">{$listing->get3dStats()}x</td>
                             </tr>
                             <tr>
                                 <th>7 dní</th>
-                                <td class="text-center">{$listing->stats['7d'][0]}x</td>
+                                <td class="text-center">{$listing->get7dStats()}x</td>
                             </tr>
                             <tr>
                                 <th>Celkem</th>
-                                <td class="text-center">{$listing->stats['total'][0]}x</td>
+                                <td class="text-center">{$listing->getStats()}x</td>
                             </tr>
                         </table>
                         {sep}<hr>{/sep}

@@ -6,35 +6,35 @@ namespace App;
 
 use Nette\Configurator;
 
-
 class Bootstrap
 {
 
     public static function boot(): Configurator
-	{
-		$configurator = new Configurator;
+    {
+        $configurator = new Configurator;
 
         $ips = ['83.208.44.54', '78.102.24.93', '90.178.21.210'];
 
-        if (isset($_SERVER['HTTP_X_FORWARDED_FOR']) && in_array($_SERVER['HTTP_X_FORWARDED_FOR'], $ips) && $_COOKIE['nette-debug'] === 'secret'){
+        if (isset($_SERVER['HTTP_X_FORWARDED_FOR']) &&
+            in_array($_SERVER['HTTP_X_FORWARDED_FOR'], $ips) &&
+            $_COOKIE['nette-debug'] === 'secret'
+        ) {
             $configurator->setDebugMode(true);
         }
 
-		$configurator->enableTracy(__DIR__ . '/../log');
+        $configurator->enableTracy(__DIR__ . '/../log');
 
-		$configurator->setTimeZone('Europe/Prague');
-		$configurator->setTempDirectory(__DIR__ . '/../temp');
+        $configurator->setTimeZone('Europe/Prague');
+        $configurator->setTempDirectory(__DIR__ . '/../temp');
 
-		$configurator->createRobotLoader()
-			->addDirectory(__DIR__)
-			->register();
+        $configurator->createRobotLoader()
+            ->addDirectory(__DIR__)
+            ->register();
 
-		$configurator->addConfig(__DIR__ . '/config/common.neon');
-		$configurator->addConfig(__DIR__ . '/config/local.neon');
+        $configurator->addConfig(__DIR__ . '/../config/common.neon');
+        $configurator->addConfig(__DIR__ . '/../config/local.neon');
 
-        \Sentry\init(['dsn' => 'https://1d8001fef67c4428a75ff13396f54a5c@o694795.ingest.sentry.io/5775246' ]);
-
-    	return $configurator;
-	}
+        return $configurator;
+    }
 
 }

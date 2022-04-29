@@ -4,9 +4,9 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-12 col-md-8 text-center">
-                    <h1 class="display-3 mb-3 d-inline-flex align-items-center" n:block="title">{_}Aktivovat inzerát{/_}</h1>
+                    <h1 class="display-3 mb-3 d-inline-flex align-items-center" n:block="title">{translate}Aktivovat inzerát{/translate}</h1>
                     <p class="lead">
-                        {_}Inzerát můžete následně kdykoliv upravit.{/_}
+                        {translate}Inzerát můžete následně kdykoliv upravit.{/translate}
                     </p>
                 </div>
             </div>
@@ -28,7 +28,7 @@
                                     {input company, class => 'form-control'}
                                 </div>
                                 <div class="d-flex w-100 align-items-start justify-content-between">
-                                    <small class="form-text text-muted">{_}Obchodní firma, označení, název.{/_}</small>
+                                    <small class="form-text text-muted">{translate}Obchodní firma, označení, název.{/translate}</small>
                                     <small class="form-text char-counter ml-3 d-none"><span class="cur">0</span>/<span class="max"></span></small>
                                 </div>
                             </div>
@@ -42,7 +42,7 @@
                                         {input title, class => 'form-control'}
                                     </div>
                                     <div class="d-flex w-100 align-items-start justify-content-between">
-                                        <small class="form-text text-muted">{_}Nebojte se být kreativní. Titulek inzerátu zaujme jako první.{/_}</small>
+                                        <small class="form-text text-muted">{translate}Nebojte se být kreativní. Titulek inzerátu zaujme jako první.{/translate}</small>
                                         <small class="form-text char-counter ml-3 d-none"><span class="cur">0</span>/<span class="max"></span></small>
                                     </div>
                                 </div>
@@ -55,7 +55,7 @@
                                         {input jobtitle, class => 'form-control'}
                                     </div>
                                     <div class="d-flex w-100 align-items-start justify-content-between">
-                                        <small class="form-text text-muted">{_}Název pozice, kterou chcete obsadit.{/_}</small>
+                                        <small class="form-text text-muted">{translate}Název pozice, kterou chcete obsadit.{/translate}</small>
                                         <small class="form-text char-counter ml-3 d-none"><span class="cur">0</span>/<span class="max"></span></small>
                                     </div>
                                 </div>
@@ -69,7 +69,7 @@
                                     {input desc, class => 'form-control'}
                                 </div>
                                 <div class="d-flex w-100 align-items-start justify-content-between">
-                                    <small class="form-text text-muted">{_}Krátký popis inzerátu. Stručný obsah vaší nabídky. Zobrazuje se na úvodní stránce.{/_}</small>
+                                    <small class="form-text text-muted">{translate}Krátký popis inzerátu. Stručný obsah vaší nabídky. Zobrazuje se na úvodní stránce.{/translate}</small>
                                     <small class="form-text char-counter ml-3 d-none"><span class="cur">0</span>/<span class="max"></span></small>
                                 </div>
                             </div>
@@ -82,7 +82,7 @@
                                         </div>
                                         {input place, class => 'form-control'}
                                     </div>
-                                    <small class="form-text text-muted">{_}Zadejte město nebo kraj.{/_}</small>
+                                    <small class="form-text text-muted">{translate}Zadejte město nebo kraj.{/translate}</small>
                                 </div>
                             </div>
 
@@ -99,18 +99,18 @@
                                             <span class="range-slider-value value-high" id="input-slider-range-value-high"></span>
                                         </div>
                                     </div>
-                                    <small class="form-text text-muted">{_}Zadejte rozpětí odměny. Minimální rozpětí mezi hodnotami je 5 000 Kč a maximální 40 000 Kč. V případě hodinové sazby je minimální rozpětí 40 Kč a maximální 300 Kč.{/_}</small>
+                                    <small class="form-text text-muted">{translate}Zadejte rozpětí odměny. Minimální rozpětí mezi hodnotami je 5 000 Kč a maximální 40 000 Kč. V případě hodinové sazby je minimální rozpětí 40 Kč a maximální 300 Kč.{/translate}</small>
                                 </div>
 
                                 <div class="form-group form-check mt-0 text-left">
                                     <input type="checkbox" class="form-check-input" n:name="hourly">
-                                    <label class="form-check-label form-check-sign-white" n:name="hourly">{_}Hodinová sazba{/_}</label>
+                                    <label class="form-check-label form-check-sign-white" n:name="hourly">{translate}Hodinová sazba{/translate}</label>
                                 </div>
                             </div>
 
                             <div class="form-group form-check mt-0 text-left">
                                 <input type="checkbox" class="form-check-input" n:name="no_salary">
-                                <label class="form-check-label form-check-sign-white" n:name="no_salary">{_}Nechci uvádět mzdové rozpětí{/_}</label>
+                                <label class="form-check-label form-check-sign-white" n:name="no_salary">{translate}Nechci uvádět mzdové rozpětí{/translate}</label>
                             </div>
 
                             <div class="form-group">
@@ -121,7 +121,7 @@
                                     </div>
                                     {input content, class => 'form-control editor'}
                                 </div>
-                                <small class="form-text text-muted">{_}Úplný text vašeho inzerátu. Podrobný popis vaší nabídky.{/_}</small>
+                                <small class="form-text text-muted">{translate}Úplný text vašeho inzerátu. Podrobný popis vaší nabídky.{/translate}</small>
                             </div>
 
                             <div class="form-group form-check mt-3 text-center">
@@ -132,7 +132,7 @@
                             {input id, value => $id}
 
                             <p class="text-center mb-0">
-                                <button type="submit" n:name="submit" class="btn btn-secondary"><i class="fal fa-check-circle mr-2"></i> {_}Aktivovat{/_}</button>
+                                <button type="submit" n:name="submit" class="btn btn-secondary"><i class="fal fa-check-circle mr-2"></i> {translate}Aktivovat{/translate}</button>
                             </p>
                         {/form}
                     </div>

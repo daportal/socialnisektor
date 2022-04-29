@@ -1,3 +1,5 @@
+{varType App\Models\Database\Entity\Listing[] $listings}
+
 {block title}Moje inzeráty{/block}
 
 {block content}
@@ -5,12 +7,9 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-12 col-md-10 text-center">
-                    <h1 class="display-3 mb-3">{_}Moje inzeráty{/_}</h1>
+                    <h1 class="display-3 mb-3">{translate}Moje inzeráty{/translate}</h1>
                     <p class="lead px-5">
-                        {_}Správa vložených inzerátů{/_}
-                        {if $user->getIdentity()->paid !== 0 && $user->getIdentity()->expiration >= new Nette\Utils\DateTime()}
-                            <br><span class="badge badge-warning">{if $user->getIdentity()->paid == 1}Promování inzerátů{else}Prémiové inzeráty{/if} aktivní do: {$user->getIdentity()->expiration|date:'d.m.Y'}</span>
-                        {/if}
+                        {translate}Správa vložených inzerátů{/translate}
                     </p>
                 </div>
             </div>
@@ -18,7 +17,7 @@
     </section>
     {if $user->isLoggedIn() && !$user->getIdentity()->verified}
         <div class="alert alert-warning alert-main mb-0 text-center font-weight-bold">
-            {_}Váš email nebyl doposud ověřen! Prosím ověřte váš email kliknutím na odkaz, který jsme právě zaslali na váš email. Po ověření budou vaše inzeráty publikovány. Pokud nemůžete ověřovací email nalézt, podívejte se prosím do nevyžádané nebo hromadné pošty ve vaší emailové schránce.{/_}
+            {translate}Váš email nebyl doposud ověřen! Prosím ověřte váš email kliknutím na odkaz, který jsme právě zaslali na váš email. Po ověření budou vaše inzeráty publikovány. Pokud nemůžete ověřovací email nalézt, podívejte se prosím do nevyžádané nebo hromadné pošty ve vaší emailové schránce.{/translate}
 
             <a n:href="resendVerify!" class="btn btn-outline-white btn-sm ml-2">Poslat ověřovací email znovu</a>
         </div>
@@ -38,152 +37,94 @@
             {/if}
 
             {foreach $listings as $item}
-                {var $expires = (clone $item->inserted)->add(new \DateInterval('P7D'))}
-                {if $item['promoted'] !== null}
-                    {var $expires = $item['promoted']}
-                {/if}
-
-                <div class="card shadow-pixel {if $item['promoted'] !== null && $item['promoted'] >= new DateTime()}bg-white border-warning{elseif $expires <= new DateTime()}border-light bg-light{else}bg-white border-light{/if} mb-3">
-                    {*}<div class="bg-gradient-{if $item['promoted'] !== null && $item['promoted'] >= new DateTime()}warning text-white{/if} px-3 py-2 rounded-top d-flex align-items-center border-light border-bottom">
-                        <span class="mr-3">{_'Pozice inzerátu:'}</span>
-                        <span class="h3 m-0">{$item['position']}.</span>
-                    </div>{*}
+                <div class="card shadow-pixel {if $item->getPromoted() && $item->getPromoted() >= new DateTime()}bg-white border-warning{else}bg-white border-light{/if} mb-3">
                     <div class="card-body">
                         <div class="row justify-content-between">
                             <div class="col-md-6">
                                 <div>
-                                    <h5>{$item->title} <span class="text-muted"> #{$item->id}</span><br><small>{$item->jobtitle}</small></h5>
+                                    <h5>{$item->getTitle()} <span class="text-muted"> #{$item->getId()}</span><br><small>{$item->getJobtitle()}</small></h5>
 
-                                    <div class="row">
-                                        <div class="col">
-                                            <p class="font-small">
-                                                <strong><i class="fal fa-fw fa-calendar mr-1"></i> {_}Vloženo{/_}:</strong><br>{$item->inserted|date:'d. m. Y - H:i'}
-                                            </p>
-                                        </div>
-                                        <div class="col">
-                                            <p class="font-small">
-                                                <strong><i class="fal fa-fw fa-calendar-exclamation mr-1"></i> {_}Platný do{/_}:</strong><br>{$expires|date:'d. m. Y - H:i'}
-                                            </p>
-                                        </div>
+                                    <div class="bg-light px-4 py-1 rounded mb-3">
+                                        {if $item->getInvoices()->isEmpty()}
+                                            <p class=""><a n:href="Sign:promote $item->getId()" class="btn btn-secondary mt-3">{translate}Zakoupit promovaný inzerát{/translate} <i class="fal fa-badge-check ml-3"></i></a></p>
+                                        {elseif $item->getPromoted() && $item->getPromoted() >= new DateTime()}
+                                            <p class="font-weight-bold text-danger mt-4"><i class="fal fa-check-double"></i> {translate}Propagace aktivní do:{/translate} {$item->getPromoted()|date:'d.m.Y - H:i'}</p>
+                                        {else}
+                                            <h5 class="mt-3"><i class="fal fa-exclamation-triangle"></i> {_'Neaktivní - nezaplaceno'}</h5>
+                                            <p class="font-small">{translate}Inzerce objednána. Bližší pokyny k dokončení a zaplacení objednávky byly zaslány emailem.{/translate}</p>
+                                        {/if}
                                     </div>
 
                                     <div class="row">
                                         <div class="col">
-                                            <p class="font-small">
-                                                <strong><i class="fal fa-fw fa-map-marker mr-1"></i> {_}Místo výkonu práce{/_}:</strong><br>{$item->place}
+                                            <p class="font-small mb-0">
+                                                <strong><i class="fal fa-fw fa-calendar mr-1"></i> {translate}Vloženo{/translate}:</strong><br>{$item->getInserted()|date:'d. m. Y - H:i'}
                                             </p>
                                         </div>
                                         <div class="col">
-                                            <p class="font-small">
-                                                <strong><i class="fal fa-fw fa-money-bill mr-1"></i> {_}Odměna (rozpětí){/_}:</strong><br>{$item->salary_from|number:0,',',' '} - {$item->salary_to|number:0,',',' '} Kč
+                                            <p class="font-small mb-0">
+                                                <strong><i class="fal fa-fw fa-map-marker mr-1"></i> {translate}Místo výkonu{/translate}:</strong><br>{$item->getPlace()}
                                             </p>
                                         </div>
-                                    </div>
-
-
-                                    <h6>{_'Teasery ke stažení'}</h6>
-
-                                    <div class="row">
-                                        <div class="col-6 col-sm-3">
-                                            <a href="{link Webhooks:image $item->id}" target="_blank">
-                                                <img loading="lazy" src="{link Webhooks:image $item->id}" class="rounded mb-3">
-                                            </a>
-                                        </div>
-                                        <div class="col-6 col-sm-3">
-                                            <a href="{link Webhooks:image $item->id, 2}" target="_blank">
-                                                <img loading="lazy" src="{link Webhooks:image $item->id, 2}" class="rounded">
-                                            </a>
+                                        <div class="col">
+                                            <p class="font-small mb-0">
+                                                <strong><i class="fal fa-fw fa-money-bill mr-1"></i> {translate}Odměna (rozpětí){/translate}:</strong><br>{$item->getSalaryFrom()|number:0,',',' '} - {$item->getSalaryTo()|number:0,',',' '} Kč
+                                            </p>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="col-md-6">
-                                <h5>{_}Dosavadní statistiky{/_}</h5>
+                                <h5>{translate}Statistiky{/translate}</h5>
 
-                                {if $item['promoted'] !== null && $item['promoted'] >= new DateTime()}
-                                    <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
-                                        <tr>
-                                            <th class="text-right"><i class="fal fa-clock fa-fw mr-1"></i> {_}Časové období{/_}</th>
-                                            <th class="text-center"><i class="fal fa-eye fa-fw mr-1"></i> {_}Zobrazení{/_}</th>
-                                        </tr>
-                                        <tr>
-                                            <th class="text-right">24 hodin</th>
-                                            <td class="text-center">{$item->stats['48h'][0]}x</td>
-                                        </tr>
-                                        <tr>
-                                            <th class="text-right">3 dny</th>
-                                            <td class="text-center">{$item->stats['3d'][0]}x</td>
-                                        </tr>
-                                        <tr>
-                                            <th class="text-right">7 dní</th>
-                                            <td class="text-center">{$item->stats['7d'][0]}x</td>
-                                        </tr>
-                                        <tr>
-                                            <th class="text-right">Celkem</th>
-                                            <td class="text-center">{$item->stats['total'][0]}x</td>
-                                        </tr>
-                                    </table>
-                                {elseif $expires <= new DateTime()}
-                                    <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
-                                        <tr>
-                                            <th class="text-right"><i class="fal fa-clock fa-fw mr-1"></i> {_}Časové období{/_}</th>
-                                            <th class="text-center"><i class="fal fa-eye fa-fw mr-1"></i> {_}Zobrazení{/_}</th>
-                                        </tr>
-                                        <tr>
-                                            <th class="text-right">24 hodin</th>
-                                            <td class="text-center"><i class="fal fa-lock fa-fw"></i></td>
-                                        </tr>
-                                        <tr>
-                                            <th class="text-right">3 dny</th>
-                                            <td class="text-center"><i class="fal fa-lock fa-fw"></i></td>
-                                        </tr>
-                                        <tr>
-                                            <th class="text-right">7 dní</th>
-                                            <td class="text-center"><i class="fal fa-lock fa-fw"></i></td>
-                                        </tr>
-                                        <tr>
-                                            <th class="text-right">Celkem</th>
-                                            <td class="text-center"><i class="fal fa-lock fa-fw"></i></td>
-                                        </tr>
-                                    </table>
-                                {else}
-                                    <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
-                                        <tr>
-                                            <th class="text-right"><i class="fal fa-clock fa-fw mr-1"></i> {_}Časové období{/_}</th>
-                                            <th class="text-center"><i class="fal fa-eye fa-fw mr-1"></i> {_}Zobrazení{/_}</th>
-                                        </tr>
-                                        <tr>
-                                            <th class="text-right">24 hodin</th>
-                                            <td class="text-center">{$item->stats['48h'][0]}x</td>
-                                        </tr>
-                                        <tr>
-                                            <th class="text-right">3 dny</th>
-                                            <td class="text-center">{$item->stats['3d'][0]}x</td>
-                                        </tr>
-                                        <tr>
-                                            <th class="text-right">7 dní</th>
-                                            <td class="text-center">{$item->stats['7d'][0]}x</td>
-                                        </tr>
-                                        <tr>
-                                            <th class="text-right">Celkem</th>
-                                            <td class="text-center">{$item->stats['total'][0]}x</td>
-                                        </tr>
-                                    </table>
-                                {/if}
+                                <table class="table table-sm table-bordered table-striped mb-0 rounded overflow-hidden">
+                                    <tr>
+                                        <th class="text-right"><i class="fal fa-clock fa-fw mr-1"></i> {translate}Časové období{/translate}</th>
+                                        <th class="text-center"><i class="fal fa-eye fa-fw mr-1"></i> {translate}Zobrazení{/translate}</th>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-right">24 hodin</th>
+                                        <td class="text-center">{$item->get48hStats()}x</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-right">3 dny</th>
+                                        <td class="text-center">{$item->get3dStats()}x</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-right">7 dní</th>
+                                        <td class="text-center">{$item->get7dStats()}x</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-right">Celkem</th>
+                                        <td class="text-center">{$item->getStats()}x</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p class="font-weight-bold font-small m-0">{_'Obrázky pro použití na sociální sítě'}</p>
 
-                                {if !$item['invoice']}
-                                    <p class="text-center"><a n:href="Sign:pay $item->id" class="btn btn-secondary mt-3">{_}Zakoupit promovaný inzerát{/_} <i class="fal fa-badge-check ml-3"></i></a></p>
-                                {elseif $item['promoted'] !== null && $item['promoted'] >= new DateTime()}
-                                    <p class="text-center font-weight-bold text-danger mt-4"><i class="fal fa-check-double"></i> {_}Propagace aktivní do:{/_} {$item['promoted']|date:'d.m.Y - H:i'}</p>
-                                {else}
-                                    <p class="text-center mt-3">{_}Propagace objednána. Bližší pokyny k dokončení objednávky byly zaslány emailem.{/_}</p>
-                                {/if}
-
-                                <div class="btn-group w-100">
-                                    <a n:href="Homepage:detail $item->title, $item->id" class="btn btn-outline-gray"><i class="fal fa-fw fa-search mr-1"></i> {_}Náhled{/_}</a>
-                                    <a n:href="Sign:edit $item->id" class="btn btn-outline-primary"><i class="fal fa-fw fa-edit mr-1"></i> {_}Upravit{/_}</a>
-                                    <a n:href="delete! $item->id" class="btn btn-outline-secondary confirm"><i class="fal fa-fw fa-trash mr-1"></i> {_}Odstranit{/_}</a>
+                                <div class="row">
+                                    <div class="col-6 col-sm-3 font-small">
+                                        <a href="{link Webhooks:image $item->getId()}" target="_blank">
+                                            {_'S textem'}
+                                        </a>
+                                    </div>
+                                    <div class="col-6 col-sm-3 font-small">
+                                        <a href="{link Webhooks:image $item->getId(), 2}" target="_blank">
+                                            {_'S QR kódem'}
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 text-right">
+                                <div class="btn-group">
+                                    <a n:href="Homepage:detail $item->getTitle(), $item->getId()" class="btn btn-outline-gray"><i class="fal fa-fw fa-search mr-1"></i> {translate}Náhled{/translate}</a>
+                                    <a n:href="Sign:edit $item->getId()" class="btn btn-outline-primary"><i class="fal fa-fw fa-edit mr-1"></i> {translate}Upravit{/translate}</a>
+                                    <a n:href="delete! $item->getId()" class="btn btn-outline-secondary confirm"><i class="fal fa-fw fa-trash mr-1"></i> {translate}Odstranit{/translate}</a>
                                 </div>
                             </div>
                         </div>
@@ -193,7 +134,7 @@
 
             <div class="text-center mt-4">
                 <a n:href="Sign:create" class="btn btn-outline-secondary animate-up-2">
-                    <span class="mr-2"><i class="fal fa-plus"></i></span> {_}Vložit inzerát{/_}
+                    <span class="mr-2"><i class="fal fa-plus"></i></span> {translate}Vložit inzerát{/translate}
                 </a>
             </div>
         </div>

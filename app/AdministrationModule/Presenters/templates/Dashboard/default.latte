@@ -1,3 +1,5 @@
+{varType App\Models\Database\Entity\User[] $users}
+
 {block content}
 
 <div class="header bg-primary pb-6">
@@ -54,19 +56,19 @@
                                 <tr>
                                     <th scope="row">
                                         <div class="media align-items-center">
-                                            <a href="#" class="avatar bg-white mr-3" n:if="$item->image">
-                                                <img alt="{$item->email}" src="{asset 'logos/' . $item->id}.png">
+                                            <a href="#" class="avatar bg-white mr-3" n:if="$item->isImage()">
+                                                <img alt="{$item->getEmail()}" src="{asset 'logos/' . $item->getId()}.png">
                                             </a>
                                             <div class="media-body">
-                                                <span class="name mb-0 text-sm">{$item->email}</span>
+                                                <span class="name mb-0 text-sm">{$item->getEmail()}</span>
                                             </div>
                                         </div>
                                     </th>
-                                    <td>{$item->company|truncate:50}</td>
-                                    <td>{$item->registered|date:'d.m.Y - H:i'}</td>
+                                    <td>{$item->getCompany()|truncate:50}</td>
+                                    <td>{$item->getRegistered()|date:'d.m.Y - H:i'}</td>
                                     <td>
                                         <span class="badge badge-dot mr-4">
-                                            {if $item->verified}
+                                            {if $item->isVerified()}
                                                 <i class="bg-success"></i> <span class="status">ano</span>
                                             {else}
                                                 <i class="bg-warning"></i> <span class="status">ne</span>
@@ -75,22 +77,22 @@
                                     </td>
                                     <td>
                                         <span class="badge badge-dot mr-4">
-                                            {if $item->scraped}
+                                            {if $item->getScraped()}
                                                 <i class="bg-success"></i> <span class="status">ano</span>
                                             {else}
                                                 <i class="bg-warning"></i> <span class="status">ne</span>
                                             {/if}
                                         </span>
                                     </td>
-                                    <td>{$item->related('listings')->count()}</td>
+                                    <td>{$item->getListings()->count()}</td>
                                     <td class="text-right">
                                         <div class="dropdown">
                                             <a class="btn btn-sm btn-icon-only text-light" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                 <i class="fas fa-ellipsis-v"></i>
                                             </a>
                                             <div class="dropdown-menu dropdown-menu-right dropdown-menu-arrow">
-                                                <a class="dropdown-item" n:href="detail $item->id">Zobrazit detail</a>
-                                                <a class="dropdown-item" n:href="verify! $item->id">Ověřit</a>
+                                                <a class="dropdown-item" n:href="detail $item->getId()">Zobrazit detail</a>
+                                                <a class="dropdown-item" n:href="verify! $item->getId()">Ověřit</a>
                                             </div>
                                         </div>
                                     </td>

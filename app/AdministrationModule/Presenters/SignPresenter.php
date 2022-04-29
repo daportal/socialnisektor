@@ -4,14 +4,10 @@ namespace App\AdministrationModule\Presenters;
 
 use Nette\Application\UI\Form;
 use Nette\Security\AuthenticationException;
+use Nette\Utils\ArrayHash;
 
 final class SignPresenter extends BasePresenter
 {
-
-    public function renderIn()
-    {
-
-    }
 
     public function actionOut()
     {
@@ -19,7 +15,7 @@ final class SignPresenter extends BasePresenter
         $this->redirect('Sign:in');
     }
 
-    protected function createComponentSignIn() : Form
+    protected function createComponentSignIn(): Form
     {
         $form = new Form();
 
@@ -35,7 +31,7 @@ final class SignPresenter extends BasePresenter
         return $form;
     }
 
-    public function signIn(Form $form, $values) : void
+    public function signIn(Form $form, ArrayHash $values): void
     {
         try {
             $this->getUser()->setExpiration('14 days');
@@ -50,7 +46,7 @@ final class SignPresenter extends BasePresenter
         $this->redirect('tfa');
     }
 
-    protected function createComponentTfa() : Form
+    protected function createComponentTfa(): Form
     {
         $form = new Form();
 
@@ -64,7 +60,7 @@ final class SignPresenter extends BasePresenter
         return $form;
     }
 
-    public function tfaSubmitted(Form $form, $values)
+    public function tfaSubmitted(Form $form, ArrayHash $values): void
     {
         $user = $this->getSession('tfa')->user_id;
 
