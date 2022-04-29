@@ -19,13 +19,10 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;600;800&display=swap" rel="stylesheet">
 	<link rel="preload" as="font" type="font/woff2" href="{$basePath}/webfonts/fa-light-300.woff2" crossorigin>
+	<link href="{$basePath}/css/styles.css" rel="stylesheet">
 
 	<meta name="msapplication-TileColor" content="#3872d0">
 	<meta name="theme-color" content="#3872d0">
-
-	<style>
-		{file_get_contents('css/styles.css')|noescape}
-	</style>
 
 	<link rel="preload" href="{$basePath}/css/font-awesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 	<noscript><link rel="stylesheet" href="{$basePath}/css/font-awesome.all.min.css" media="screen"></noscript>
@@ -33,7 +30,6 @@
 	{block head}{/block}
 
 	<link rel="manifest" href="{$basePath}/manifest.json">
-	<script type="text/javascript" src="https://platform-api.sharethis.com/js/sharethis.js#property=61769820e35b180013fb2a3f&product=inline-share-buttons" async="async"></script>
 </head>
 
 <body>
