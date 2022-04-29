@@ -10,7 +10,6 @@ http:
         X-Powered-By: ''
         X-XSS-Protection: "1; mode=block"
         Strict-Transport-Security: "max-age=63072000; includeSubDomains; preload"
-    proxy: 10.133.88.136
 
 session:
 	expiration: 30 days
@@ -36,6 +35,22 @@ sentry:
     integrations: true
     client:
         dsn: "https://1d8001fef67c4428a75ff13396f54a5c@o694795.ingest.sentry.io/5775246"
+
+database:
+	dsn: 'mysql:host=%db.host%:%db.port%;dbname=%db.name%'
+	user: %db.user%
+	password: %db.password%
+
+nettrine.dbal:
+    debug:
+        panel: %debugMode%
+    connection:
+        driver: 'mysqli'
+        host: %db.host%
+        user: %db.user%
+        password: %db.password%
+        dbname: %db.name%
+        port: %db.port%
 
 nettrine.orm:
 	entityManagerDecoratorClass: App\Models\Database\EntityManager
