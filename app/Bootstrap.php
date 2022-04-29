@@ -13,11 +13,12 @@ class Bootstrap
     {
         $configurator = new Configurator;
 
-        $ips = ['83.208.44.54', '78.102.24.93', '90.178.21.210'];
+        $ips = ['89.177.166.66', '213.29.241.59'];
 
-        if (isset($_SERVER['HTTP_X_FORWARDED_FOR']) &&
-            in_array($_SERVER['HTTP_X_FORWARDED_FOR'], $ips) &&
-            $_COOKIE['nette-debug'] === 'secret'
+        if (
+            isset($_SERVER['HTTP_X_FORWARDED_FOR']) &&
+            count(array_intersect(explode(',', $_SERVER['HTTP_X_FORWARDED_FOR']), $ips)) > 0 &&
+            isset($_COOKIE['nette-debug']) && $_COOKIE['nette-debug'] === 'secret'
         ) {
             $configurator->setDebugMode(true);
         }
