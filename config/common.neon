@@ -6,6 +6,7 @@ application:
 		*: App\*Module\Presenters\*Presenter
 
 http:
+    proxy: '10.244.8.41'
     headers:
         X-Powered-By: ''
         X-XSS-Protection: "1; mode=block"

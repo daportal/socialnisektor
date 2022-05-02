@@ -36,20 +36,20 @@
             </div>
 
             {if count($listings) == 0}
-                <div class="row justify-content-center" n:snippet="newsletter">
+                <div class="row justify-content-center mb-5" n:snippet="newsletter">
                     <div class="col-md-6 text-center d-none d-md-block">
                         <img src="{$basePath}/img/illustrations/list.svg" loading="lazy" alt="PrávníPozice.cz">
                     </div>
 
                     <div class="col-md-6 align-self-center">
-                        <h4 class="text-center text-md-left text-white mb-3">
+                        <h4 class="text-center text-md-left mb-3">
                             {translate}Bohužel, v této chvíli pro Vás nemáme žádné nabídky z této lokality.{/translate}
                             <small class="d-block mt-2 mt-md-0">{translate}Nechte nám na sebe e-mail a dáme Vám vědět hned jakmile se nějaká objeví.{/translate}</small>
                         </h4>
 
                         {ifset $formSuccess}
                             <h1 class="text-center text-success"><i class="fal fa-check-circle fa-2x"></i></h1>
-                            <h4 class="text-center text-white">{translate}Upozornění nastaveno{/translate}</h4>
+                            <h4 class="text-center ">{translate}Upozornění nastaveno{/translate}</h4>
                         {/ifset}
 
                         {if !isset($formSuccess)}
@@ -62,7 +62,7 @@
                                         <button n:name="save" class="btn btn-secondary mt-3 mt-md-0 btn-block" type="submit"><i class="fal fa-bell pt-1 pb-2 mr-2"></i> {translate}Nastavit upozornění{/translate}</button>
                                     </div>
                                 </div>
-                                <p class="text-white mt-2 mb-0 font-small">{translate}Zadáním e-mailu souhlasíte se <a class="font-weight-bold" href="{$basePath}/privacy-policy">zásadami zpracování osobních údajů</a>.{/translate}</p>
+                                <p class="mt-2 mb-0 font-small">{translate}Zadáním e-mailu souhlasíte se <a class="font-weight-bold" href="{$basePath}/privacy-policy">zásadami zpracování osobních údajů</a>.{/translate}</p>
                                 {input region, value => $activeRegion}
                             {/form}
                         {/if}
