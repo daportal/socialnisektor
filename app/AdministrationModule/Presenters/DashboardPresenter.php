@@ -89,6 +89,20 @@ final class DashboardPresenter extends BasePresenter
         $this->redirect('this');
     }
 
+    public function handleChangeType(): void
+    {
+        $id = $this->getRequest()->getPost('id');
+        $type = $this->getRequest()->getPost('type');
+
+        /** @var Listing $listing */
+        $listing = $this->entityManager->getListingsRepository()->find($id);
+        $listing->setType($type);
+
+        $this->entityManager->flush();
+
+        $this->sendJson([]);
+    }
+
     protected function createComponentSearch() : Form
     {
         $form = new Form();

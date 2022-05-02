@@ -98,7 +98,7 @@ class Listing extends AbstractEntity
         return $this->invoices;
     }
 
-    public function get48hStats(): int
+    public function get48hStats(): ?int
     {
         $date = new DateTime();
         $date->sub(new \DateInterval('PT48H'));
@@ -112,7 +112,7 @@ class Listing extends AbstractEntity
         });
     }
 
-    public function get3dStats(): int
+    public function get3dStats(): ?int
     {
         $date = new DateTime();
         $date->sub(new \DateInterval('P3D'));
@@ -125,7 +125,7 @@ class Listing extends AbstractEntity
         });
     }
 
-    public function get7dStats(): int
+    public function get7dStats(): ?int
     {
         $date = new DateTime();
         $date->sub(new \DateInterval('P7D'));
@@ -139,7 +139,7 @@ class Listing extends AbstractEntity
         });
     }
 
-    public function getStats(): int
+    public function getStats(): ?int
     {
         return array_reduce($this->stats->toArray(), function ($sum, $item) {
             $sum += $item->getViews();
