@@ -4,16 +4,22 @@ declare(strict_types = 1);
 
 namespace App\Presenters;
 
+use App\Models\Database\Entity\Office;
+use App\Models\GoogleMaps;
 use chillerlan\QRCode\QRCode;
 use chillerlan\QRCode\QROptions;
 use GDText\Box;
 use GDText\Color;
+use Nette\DI\Attributes\Inject;
 use Nette\Http\IResponse;
 use Nette\Utils\Image;
 use Throwable;
 
 final class WebhooksPresenter extends BasePresenter
 {
+
+    #[Inject]
+    public GoogleMaps $googleMaps;
 
     public function actionImage(int $id, int $type = 1)
     {
@@ -86,6 +92,31 @@ final class WebhooksPresenter extends BasePresenter
         }
 
         exit;
+    }
+
+    public function actionScrape()
+    {
+        /** @var Office[] $offices */
+        $offices = $this->entityManager->getOfficeRepository()->findBy(['form' => 's.r.o.']);
+
+        foreach ($offices as $office) {
+            $place = $this->googleMaps->findPlace($office->getName());
+
+            if (count($place) > 0) {
+                $detail = $this->googleMaps->getDetail($place[0]->place_id);
+
+                $office->getGoogle()->setId($place[0]->place_id);
+
+                if (isset($detail->rating)) {
+                    $office->getGoogle()->setRating($detail->rating);
+                    $office->getGoogle()->setRatingCount($detail->user_ratings_total);
+                    $office->getGoogle()->setUrl($detail->url);
+                }
+            }
+        }
+
+        $this->entityManager->flush();
+        $this->sendJson([]);
     }
 
 }
