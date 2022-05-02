@@ -58,7 +58,6 @@ final class WebhooksPresenter extends BasePresenter
                     $box->draw($listing->title);
 
                     break;
-
                 case 2:
                     $box = new Box($resource);
                     $box->setFontFace('webfonts/Nunito-Bold.ttf');
@@ -97,7 +96,7 @@ final class WebhooksPresenter extends BasePresenter
     public function actionScrape()
     {
         /** @var Office[] $offices */
-        $offices = $this->entityManager->getOfficeRepository()->findBy(['form' => 's.r.o.']);
+        $offices = $this->entityManager->getOfficeRepository()->findBy(['form' => 's.r.o.', 'google.id' => null], null, 50);
 
         foreach ($offices as $office) {
             $place = $this->googleMaps->findPlace($office->getName());
