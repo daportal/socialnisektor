@@ -47,48 +47,56 @@ final class HomepagePresenter extends BasePresenter
 
         foreach (Listings::TYPES as $key => $type) {
             if ($key === '') $key = null;
-            $counts[$key] = $this->entityManager->getListingsRepository()->count(['type' => $key]);
-            $listings[$key] = $this->entityManager->getListingsRepository()->findByType($key);
+            $counts[$key] = $this->entityManager->getListingsRepository()->countByType($key);
+            $listings[$key] = $this->entityManager->getListingsRepository()->findByType($key, true);
         }
 
         $this->template->listings = $listings;
         $this->template->counts = $counts;
     }
 
-    public function actionArchive(int $type, string $typeLabel, string $order = '', string $region = 'cr')
+    public function actionArchive(int $type, string $typeLabel = '', string $order = '', string $region = 'cr')
     {
         if ($region === 'cr') {
-            $count = $this->entityManager->getListingsRepository()->count(['type' => $type]);
+            $count = $this->entityManager->getListingsRepository()->countByType($type);
         } else {
-            $count = $this->entityManager->getListingsRepository()->count(['type' => $type, 'region' => Helpers::falseToNull($region)]);
+            $count = $this->entityManager->getListingsRepository()->countByType($type, Helpers::falseToNull($region));
         }
 
         $this->paginator->setItemCount($count);
 
-        $this->template->activeRegion = array_search($region, Listings::REGIONS_TRANSFORMED);
+        $this->template->activeRegion = array_search($region, Listings::REGIONS);
         $this->template->paginator = $this->paginator;
         $this->template->regions = Listings::REGIONS;
         $this->template->order = $order;
         $this->template->type = $type;
+        $this->template->typeLabel = $typeLabel;
     }
 
-    public function renderArchive(int $type, string $typeLabel, string $order = '', string $region = 'cr')
+    public function renderArchive(int $type, string $typeLabel = '', string $order = '', string $region = 'cr')
     {
         $orderBy = match ($order) {
-            '' => ['inserted' => 'DESC'],
-            'insertedASC' => ['inserted' => 'ASC'],
-            'salaryDESC' => ['salary_to' => 'DESC'],
-            'salaryASC' => ['salary_to' => 'ASC'],
+            '' => ['l.inserted', 'DESC'],
+            'insertedASC' => ['l.inserted', 'ASC'],
+            'salaryDESC' => ['l.salary_to', 'DESC'],
+            'salaryASC' => ['l.salary_to', 'ASC'],
         };
 
-        $this->template->listings = $listings = $this->entityManager->getListingsRepository()->findBy(
-            ['type' => $type],
-            $orderBy,
+        if ($region === 'cr') {
+            $region = null;
+        }
+
+        $this->template->premium = $this->entityManager->getListingsRepository()->findByType($type, true);
+
+        $this->template->listings = $listings = $this->entityManager->getListingsRepository()->findByType(
+            $type,
+            false,
+            Helpers::falseToNull($region),
+            $orderBy[0],
+            $orderBy[1],
             $this->paginator->getItemsPerPage(),
             $this->paginator->getOffset()
         );
-
-        $this->template->premium = $this->entityManager->getListingsRepository()->findByType($type);
 
         foreach ($listings as $item) {
             $this->listings->addView($item->getId());

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Router;
 
+use App\Models\Listings;
 use Nette\Application\Routers\RouteList;
 use Nette\Routing\Route;
 use Nette\StaticClass;
@@ -35,11 +36,17 @@ final class RouterFactory
             'sort' => 'rating'
         ]);
 
-        $router->addRoute('pracovni-nabidky/<type>-<typeLabel>', [
+        $router->addRoute('pracovni-nabidky/<type>-<typeLabel>[/<region>]', [
             'presenter' => 'Homepage',
             'action' => 'archive',
             'typeLabel' => [
                 Route::FILTER_OUT => 'Nette\Utils\Strings::webalize'
+            ],
+            'region' => [
+                Route::FILTER_OUT => 'Nette\Utils\Strings::webalize',
+                Route::FILTER_IN => function ($region) {
+                    return Listings::REGIONS[array_search($region, Listings::REGIONS_TRANSFORMED)];
+                }
             ]
         ]);
 

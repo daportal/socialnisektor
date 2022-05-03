@@ -15,18 +15,49 @@ use Nette\Utils\DateTime;
 class ListingRepository extends AbstractRepository
 {
 
-	public function findByType(?int $type)
+    public function countByType(?int $type, ?string $region = null)
+    {
+        $qb = $this->getEntityManager()->createQueryBuilder();
+
+        $qb->select('count(l)')
+            ->from(Listing::class, 'l')
+            ->join('l.user', 'u')
+            ->andWhere($qb->expr()->eq('u.verified', true))
+            ->andWhere($qb->expr()->eq('l.type', ':type'))
+            ->setParameter('type', $type);
+
+        if ($region) {
+            $qb->andWhere($qb->expr()->eq('l.place', ':region'))
+                ->setParameter('region', $region);
+        }
+
+        return $qb->getQuery()->getSingleScalarResult();
+    }
+
+	public function findByType(?int $type, bool $premium = false, ?string $region = null, string $orderBy = 'l.promoted', string $orderType = 'desc', int $limit = 10, int $offset = 0)
 	{
 		$qb = $this->getEntityManager()->createQueryBuilder();
 
 		$qb->select('l')
 			->from(Listing::class, 'l')
-			->andWhere($qb->expr()->gte('l.promoted', ':date'))
-			->andWhere($qb->expr()->isNotNull('l.promoted'))
+            ->join('l.user', 'u')
+            ->andWhere($qb->expr()->eq('u.verified', true))
 			->andWhere($qb->expr()->eq('l.type', ':type'))
-			->orderBy('l.promoted', 'desc')
-			->setParameter('date', new DateTime())
-			->setParameter('type', $type);
+			->orderBy($orderBy, $orderType)
+			->setParameter('type', $type)
+            ->setMaxResults($limit)
+            ->setFirstResult($offset);
+
+        if ($premium) {
+            $qb->andWhere($qb->expr()->gte('l.promoted', ':date'))
+                ->andWhere($qb->expr()->isNotNull('l.promoted'))
+                ->setParameter('date', new DateTime());
+        }
+
+        if ($region) {
+            $qb->andWhere($qb->expr()->eq('l.place', ':region'))
+                ->setParameter('region', $region);
+        }
 
 		return $qb->getQuery()->getResult();
 	}

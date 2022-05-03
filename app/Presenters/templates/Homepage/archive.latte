@@ -11,9 +11,9 @@
                         </a>
 
                         <div class="dropdown-menu dropdown-menu-left dropdown-menu-md-right" aria-labelledby="dropdownMenuLink">
-                            <a class="dropdown-item {if !$activeRegion}active{/if}" n:href="archive, $type, $order, null">{_'Vše'}</a>
+                            <a class="dropdown-item {if !$activeRegion}active{/if}" n:href="archive, $type, $typeLabel, $order, null">{_'Vše'}</a>
                             {foreach $regions as $key => $region}
-                                <a class="dropdown-item {if $activeRegion == $key}active{/if}" n:href="archive, $type, $order, $region">{$region}</a>
+                                <a class="dropdown-item {if $activeRegion == $key}active{/if}" n:href="archive, $type, $typeLabel, $order, region: $region">{$region}</a>
                             {/foreach}
                         </div>
                     </div>
@@ -25,11 +25,11 @@
 
                         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuLinkSort">
                             <h6 class="dropdown-header">Datum vložení</h6>
-                            <a class="dropdown-item {if $order == 'insertedASC'}active{/if}" n:href="archive, $type, 'insertedASC', $activeRegion ? $regions[$activeRegion] : null">{_'Od nejstarších'}</a>
-                            <a class="dropdown-item {if $order == ''}active{/if}" n:href="archive, $type, '', $activeRegion ? $regions[$activeRegion] : null">{_'Od nejnovějších'}</a>
+                            <a class="dropdown-item {if $order == 'insertedASC'}active{/if}" n:href="archive, $type, $typeLabel, 'insertedASC', region: $activeRegion ? $regions[$activeRegion] : null">{_'Od nejstarších'}</a>
+                            <a class="dropdown-item {if $order == ''}active{/if}" n:href="archive, $type, $typeLabel, '', region: $activeRegion ? $regions[$activeRegion] : null">{_'Od nejnovějších'}</a>
                             <h6 class="dropdown-header">Odměna</h6>
-                            <a class="dropdown-item {if $order == 'salaryASC'}active{/if}" n:href="archive, $type, 'salaryASC', $activeRegion ? $regions[$activeRegion] : null">{_'Od nejnižší odměny'}</a>
-                            <a class="dropdown-item {if $order == 'salaryDESC'}active{/if}" n:href="archive, $type, 'salaryDESC', $activeRegion ? $regions[$activeRegion] : null">{_'Od nejvyšší odměny'}</a>
+                            <a class="dropdown-item {if $order == 'salaryASC'}active{/if}" n:href="archive, $type, $typeLabel, 'salaryASC', region: $activeRegion ? $regions[$activeRegion] : null">{_'Od nejnižší odměny'}</a>
+                            <a class="dropdown-item {if $order == 'salaryDESC'}active{/if}" n:href="archive, $type, $typeLabel, 'salaryDESC', region: $activeRegion ? $regions[$activeRegion] : null">{_'Od nejvyšší odměny'}</a>
                         </div>
                     </div>
                 </div>
