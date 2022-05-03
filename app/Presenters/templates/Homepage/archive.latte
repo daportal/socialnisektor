@@ -78,11 +78,13 @@
                 </div>
             {/snippet}
 
-            <div class="row justify-content-center" n:snippet="listings" data-ajax-append="true">
+            <div class="row justify-content-center">
                 {foreach $premium as $item}
                     {include ../parts/premium_listing.latte, item => $item}
                 {/foreach}
+            </div>
 
+            <div class="row justify-content-center" n:snippet="listings" data-ajax-append="true">
                 {foreach $listings as $item}
                     {include ../parts/listing.latte, item => $item}
                 {/foreach}
