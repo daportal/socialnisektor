@@ -79,12 +79,12 @@
             {/snippet}
 
             <div class="row justify-content-center" n:snippet="listings" data-ajax-append="true">
+                {foreach $premium as $item}
+                    {include ../parts/premium_listing.latte, item => $item}
+                {/foreach}
+
                 {foreach $listings as $item}
-                    {if $item->getPromoted() && $item->getPromoted() >= new DateTime()}
-                        {include ../parts/premium_listing.latte, item => $item}
-                    {else}
-                        {include ../parts/listing.latte, item => $item}
-                    {/if}
+                    {include ../parts/listing.latte, item => $item}
                 {/foreach}
 
                 {if $paginator->getPage() == 1}
