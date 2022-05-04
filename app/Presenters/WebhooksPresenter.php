@@ -10,8 +10,10 @@ use chillerlan\QRCode\QRCode;
 use chillerlan\QRCode\QROptions;
 use GDText\Box;
 use GDText\Color;
+use Nette\Application\Responses\TextResponse;
 use Nette\DI\Attributes\Inject;
 use Nette\Http\IResponse;
+use Nette\Http\Response;
 use Nette\Utils\Image;
 use Throwable;
 
@@ -93,29 +95,57 @@ final class WebhooksPresenter extends BasePresenter
         exit;
     }
 
-    public function actionScrape()
+    public function actionAccept(int $id, string $place_id)
     {
-        /** @var Office[] $offices */
-        $offices = $this->entityManager->getOfficeRepository()->findBy(['form' => 's.r.o.', 'google.id' => null], null, 50);
+        /** @var Office $office */
+        $office = $this->entityManager->getOfficeRepository()->find($id);
+        $office->getGoogle()->setId($place_id);
 
-        foreach ($offices as $office) {
-            $place = $this->googleMaps->findPlace($office->getName());
+        $detail = $this->googleMaps->getDetail($place_id);
 
-            if (count($place) > 0) {
-                $detail = $this->googleMaps->getDetail($place[0]->place_id);
-
-                $office->getGoogle()->setId($place[0]->place_id);
-
-                if (isset($detail->rating)) {
-                    $office->getGoogle()->setRating($detail->rating);
-                    $office->getGoogle()->setRatingCount($detail->user_ratings_total);
-                    $office->getGoogle()->setUrl($detail->url);
-                }
-            }
+        if (isset($detail->rating)) {
+            $office->getGoogle()->setRating($detail->rating);
+            $office->getGoogle()->setRatingCount($detail->user_ratings_total);
+            $office->getGoogle()->setUrl($detail->url);
         }
 
         $this->entityManager->flush();
-        $this->sendJson([]);
+
+        $this->redirect('scrape');
+    }
+
+    public function actionDeny(int $id)
+    {
+        /** @var Office $office */
+        $office = $this->entityManager->getOfficeRepository()->find($id);
+        $office->getGoogle()->setIgnore(true);
+        $this->entityManager->flush();
+
+        $this->redirect('scrape');
+    }
+
+    public function actionScrape()
+    {
+        /** @var Office $office */
+        $office = $this->entityManager->getOfficeRepository()->findOneBy(['form' => 's.r.o.', 'google.id' => null, 'google.ignore' => false]);
+
+        $place = $this->googleMaps->findPlace($office->getName(), $office->getStreet(), $office->getStreetNo(), $office->getCity(), $office->getZip());
+
+        if (count($place) > 0) {
+            foreach ($place as $key => $p) {
+                if ($p->name === $office->getName()) {
+                    $this->redirect('accept', ['id' => $office->getId(), 'place_id' => $p->place_id]);
+                }
+
+                dump($office->getName(), $office->getStreet(), $office->getStreetNo(), $office->getCity(), $office->getZip());
+                dump($place);
+                echo '<a href="' . $this->link('accept', ['id' => $office->getId(), 'place_id' => $p->place_id]) . '">Accept ' . $key . '</a><br><br>';
+            }
+        }
+
+        echo '<a href="' . $this->link('deny', ['id' => $office->getId()]) . '">Deny</a>';
+
+        die;
     }
 
 }

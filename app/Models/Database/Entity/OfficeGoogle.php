@@ -22,6 +22,9 @@ class OfficeGoogle
     #[ORM\Column(type: "integer", nullable: true)]
     private ?int $ratingCount;
 
+    #[ORM\Column(type: "boolean", nullable: false)]
+    private bool $ignore = false;
+
     public function getId(): ?string
     {
         return $this->id;
@@ -63,6 +66,17 @@ class OfficeGoogle
     public function setRatingCount(?int $ratingCount): OfficeGoogle
     {
         $this->ratingCount = $ratingCount;
+        return $this;
+    }
+
+    public function isIgnore(): bool
+    {
+        return $this->ignore;
+    }
+
+    public function setIgnore(bool $ignore): OfficeGoogle
+    {
+        $this->ignore = $ignore;
         return $this;
     }
 

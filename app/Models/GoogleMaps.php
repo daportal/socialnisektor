@@ -22,14 +22,14 @@ final class GoogleMaps
         ]);
     }
 
-    public function findPlace(string $name)
+    public function findPlace(string $name, string $street, string $streetNo, string $city, string $zip)
     {
         $response = $this->client->get('findplacefromtext/json', [
             'query' => [
                 'key' => $this->key,
-                'input' => $name,
+                'input' => "$name, $street $streetNo, $city $zip",
                 'inputtype' => 'textquery',
-                'fields' => 'place_id'
+                'fields' => 'name,formatted_address,place_id'
             ]
         ]);
 

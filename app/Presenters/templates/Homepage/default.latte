@@ -10,7 +10,7 @@
                     <div class="col-lg-4">
                         <div class="card bg-white border-light shadow-sm rounded mb-5">
                             <div class="card-header font-weight-bolder">
-                                {$type} ({$counts[$key]})
+                                <a n:href="archive $key, $type">{$type} ({$counts[$key]})</a>
                             </div>
                             <div class="card-body pt-0">
                                 <a n:href="Sign:create $key" class="d-block p-2 font-weight-bold font-small text-center border-dashed rounded-lg">
