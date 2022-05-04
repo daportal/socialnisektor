@@ -51,6 +51,8 @@ final class HomepagePresenter extends BasePresenter
             $listings[$key] = $this->entityManager->getListingsRepository()->findByType($key, true);
         }
 
+        $this->paginator->setPage(1);
+
         $this->template->listings = $listings;
         $this->template->counts = $counts;
     }
@@ -105,7 +107,7 @@ final class HomepagePresenter extends BasePresenter
         $this->template->active = 'listings';
     }
 
-    public function handleLoadMore(int $page) : void
+    public function handleLoadMore(int $page): void
     {
         $this->paginator->setPage($page + 1);
 
@@ -113,7 +115,7 @@ final class HomepagePresenter extends BasePresenter
         $this->redrawControl('loader');
     }
 
-    public function handleReset() : void
+    public function handleReset(): void
     {
         $this->paginator->setPage(1);
         $this->redirect('this');
@@ -140,7 +142,7 @@ final class HomepagePresenter extends BasePresenter
         $this->template->active = 'about';
     }
 
-    public function handleLoadToast() : void
+    public function handleLoadToast(): void
     {
         $listing = $this->listings->getRandom(1);
 
@@ -155,7 +157,7 @@ final class HomepagePresenter extends BasePresenter
         $this->sendJson([]);
     }
 
-    protected function createComponentUnlockForm() : Form
+    protected function createComponentUnlockForm(): Form
     {
         $form = new Form();
 
@@ -170,7 +172,7 @@ final class HomepagePresenter extends BasePresenter
         return $form;
     }
 
-    public function unlockSubmitted(Form $form, $values) : void
+    public function unlockSubmitted(Form $form, $values): void
     {
         $this->mailchimp->addContact($values->email);
 

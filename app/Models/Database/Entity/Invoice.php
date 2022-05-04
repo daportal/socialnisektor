@@ -88,4 +88,9 @@ class Invoice extends AbstractEntity
         return $this;
     }
 
+    public function getPaymentId(): int
+    {
+        return $this->payment_id;
+    }
+
 }

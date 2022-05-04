@@ -87,7 +87,7 @@ final class SignPresenter extends BasePresenter
         }
     }
 
-    public function renderPromote(int $id, ?int $period = null)
+    public function actionPromote(int $id, ?int $period = null)
     {
         if (!$this->getUser()->isLoggedIn()) {
             $this->redirect('Sign:in');
@@ -109,6 +109,8 @@ final class SignPresenter extends BasePresenter
         $this->template->listing = $listing;
         $this->template->period = $period;
         $this->template->price = $price;
+
+        $this['order']['period']->setDefaultValue($period);
     }
 
     public function renderEdit($id)
@@ -339,7 +341,7 @@ final class SignPresenter extends BasePresenter
         $form->addHidden('id');
         $form->addHidden('token');
 
-        $form->addSelect('type', 'Kategorie', Listings::TYPES);
+        $form->addSelect('type', 'Kategorie', Listings::TYPES_LONG);
 
         $form->addEmail('email', 'Email')
             ->setHtmlAttribute('placeholder', 'email@priklad.cz')
@@ -465,7 +467,9 @@ final class SignPresenter extends BasePresenter
         $form = new Form();
 
         $form->addHidden('id');
-        $form->addHidden('period');
+
+        $form->addRadioList('period', 'Délka propagace')
+            ->setItems([4, 7, 10, 14, 21, 30], false);
 
         $form->addText('company', 'Název společnosti')
             ->setHtmlAttribute('placeholder', 'Firma s.r.o.')
@@ -499,7 +503,7 @@ final class SignPresenter extends BasePresenter
         /** @var User $user */
         $user = $this->entityManager->getUserRepository()->find($this->getUser()->getId());
         $user->setCompany($values->company);
-        $user->setIc($values->ic);
+        $user->setIc((string)$values->ic);
         $user->setStreet($values->street);
         $user->setCity($values->city);
         $user->setZip($values->zip);

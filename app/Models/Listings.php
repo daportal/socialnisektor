@@ -31,6 +31,15 @@ final class Listings
         0 => 'Ostatní',
     ];
 
+    public const TYPES_LONG = [
+        1 => 'Právníci (firemní, veřejná a státní správa)',
+        2 => 'Advokacie (advokáti, koncipienti, odborná praxe)',
+        3 => 'Notářství (notář, notářský koncipient, notářský kandidát, tajemník)',
+        4 => 'Exekutoři (exekutor, exekutorský koncipient, exekutorský kandidát)',
+        5 => 'Soudnictví (soudce, justiční kandidát, asistent soudce)',
+        0 => 'Ostatní (administrativa, jiné)',
+    ];
+
     public const REGIONS = [
         1 => 'Hlavní město Praha',
         'Karlovarský kraj',

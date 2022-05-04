@@ -45,13 +45,13 @@
                                     <h5>{$item->getTitle()} <span class="text-muted"> #{$item->getId()}</span><br><small>{$item->getJobtitle()}</small></h5>
 
                                     <div class="bg-light px-4 py-1 rounded mb-3">
-                                        {if $item->getInvoices()->isEmpty()}
-                                            <p class=""><a n:href="Sign:promote $item->getId()" class="btn btn-secondary mt-3">{translate}Zakoupit promovaný inzerát{/translate} <i class="fal fa-badge-check ml-3"></i></a></p>
-                                        {elseif $item->getPromoted() && $item->getPromoted() >= new DateTime()}
-                                            <p class="font-weight-bold text-danger mt-4"><i class="fal fa-check-double"></i> {translate}Propagace aktivní do:{/translate} {$item->getPromoted()|date:'d.m.Y - H:i'}</p>
-                                        {else}
+                                        {if $item->getPromoted() && $item->getPromoted() >= new DateTime()}
+                                            <p class="font-weight-bold text-danger my-4"><i class="fal fa-check-double"></i> {translate}Propagace aktivní do:{/translate} {$item->getPromoted()|date:'d.m.Y - H:i'}</p>
+                                        {elseif $item->hasUnpaidInvoice()}
                                             <h5 class="mt-3"><i class="fal fa-exclamation-triangle"></i> {_'Neaktivní - nezaplaceno'}</h5>
                                             <p class="font-small">{translate}Inzerce objednána. Bližší pokyny k dokončení a zaplacení objednávky byly zaslány emailem.{/translate}</p>
+                                        {elseif $item->getInvoices()->isEmpty() || $item->getPromoted() < new DateTime()}
+                                            <p class=""><a n:href="Sign:promote $item->getId()" class="btn btn-secondary btn-block mt-3">{translate}Zakoupit zveřejnění inzerátu{/translate} <i class="fal fa-badge-check ml-3"></i></a></p>
                                         {/if}
                                     </div>
 

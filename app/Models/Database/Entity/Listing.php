@@ -93,6 +93,18 @@ class Listing extends AbstractEntity
 		$this->inserted = new DateTime();
 	}
 
+    public function hasUnpaidInvoice(): bool
+    {
+        /** @var Invoice $invoice */
+        foreach ($this->invoices as $invoice) {
+            if ($invoice->getPaymentId() === 0) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public function getInvoices(): Collection
     {
         return $this->invoices;
