@@ -137,7 +137,7 @@ final class Listings
         $this->entityManager->flush();
 
         if (!$this->user->isLoggedIn()) {
-            $this->user->login($values->email, $password);
+            $this->user->login($user->toIdentity());
             $this->user->setExpiration('14 days');
 
             if (!$this->user->getIdentity()->verified) {
