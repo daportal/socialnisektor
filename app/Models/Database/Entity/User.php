@@ -31,40 +31,40 @@ class User extends AbstractEntity
 	private string $company;
 
 	#[ORM\Column(type: 'string', length: 255, nullable: true)]
-	private ?string $phone;
+	private ?string $phone = null;
 
 	#[ORM\Column(type: 'boolean', nullable: false)]
 	private bool $verified = false;
 
 	#[ORM\Column(type: 'string', length: 255, nullable: true)]
-	private ?string $ic;
+	private ?string $ic = null;
 
 	#[ORM\Column(type: 'string', length: 255, nullable: true)]
-	private ?string $street;
+	private ?string $street = null;
 
 	#[ORM\Column(type: 'string', length: 255, nullable: true)]
-	private ?string $city;
+	private ?string $city = null;
 
 	#[ORM\Column(type: 'integer', nullable: true)]
-	private ?int $zip;
+	private ?int $zip = null;
 
 	#[ORM\Column(type: 'text', nullable: true)]
-	private ?string $description;
+	private ?string $description = null;
 
 	#[ORM\Column(type: 'string', length: 255, nullable: true)]
-	private ?string $web;
+	private ?string $web = null;
 
 	#[ORM\Column(type: 'string', length: 255, nullable: true)]
-	private ?string $linkedin;
+	private ?string $linkedin = null;
 
 	#[ORM\Column(type: 'string', length: 255, nullable: true)]
-	private ?string $contact;
+	private ?string $contact = null;
 
 	#[ORM\Column(type: 'boolean', nullable: false)]
 	private bool $image = false;
 
 	#[ORM\Column(type: 'datetime', nullable: true)]
-	private ?DateTime $scraped;
+	private ?DateTime $scraped = null;
 
 	#[ORM\OneToMany(mappedBy: 'user', targetEntity: Listing::class)]
 	private Collection $listings;
