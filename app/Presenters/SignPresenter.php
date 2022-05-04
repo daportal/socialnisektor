@@ -154,6 +154,7 @@ final class SignPresenter extends BasePresenter
         }
 
         $this->entityManager->remove($listing);
+        $this->entityManager->flush();
 
         $this->flashMessage('Inzerát byl odstraněn', 'info');
         $this->redirect('this');
