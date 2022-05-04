@@ -42,7 +42,7 @@
                         {form create}
                             <div class="row" n:if="!$user->isLoggedIn()">
                                 <div class="col-md-8 form-group">
-                                    {label email /}
+                                    {label email, class => 'font-weight-bold' /}
                                     <div class="input-group input-group-merge input-group-alternative">
                                         <div class="input-group-prepend">
                                             <span class="input-group-text"><i class="fal fa-envelope"></i></span>
@@ -52,7 +52,7 @@
                                     <small class="form-text text-muted">{translate}Tento email bude uveden jako kontaktní email ve vašem inzerátu. Dále bude sloužit pro přihlášení do sekce pro správu vašich inzerátů.{/translate}</small>
                                 </div>
                                 <div class="col-md form-group">
-                                    {label phone /}
+                                    {label phone, class => 'font-weight-bold' /}
                                     <div class="input-group input-group-merge input-group-alternative">
                                         <div class="input-group-prepend">
                                             <span class="input-group-text"><i class="fal fa-phone"></i></span>
@@ -63,7 +63,7 @@
                                 </div>
                             </div>
                             <div class="form-group" n:if="!$user->isLoggedIn()">
-                                {label contact /}
+                                {label contact, class => 'font-weight-bold' /}
                                 <div class="input-group input-group-merge input-group-alternative">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fal fa-user"></i></span>
@@ -73,7 +73,7 @@
                                 <small class="form-text text-muted">{translate}Nepovinné. Kontaktní osoba zveřejněná ve vašem inzerátu.{/translate}</small>
                             </div>
                             <div class="form-group" n:if="!$user->isLoggedIn()">
-                                {label company /}
+                                {label company, class => 'font-weight-bold' /}
                                 <div class="input-group input-group-merge input-group-alternative">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fal fa-building"></i></span>
@@ -87,7 +87,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-md-7 form-group">
-                                    {label title /}
+                                    {label title, class => 'font-weight-bold' /}
                                     <div class="input-group input-group-merge input-group-alternative">
                                         <div class="input-group-prepend">
                                             <span class="input-group-text"><i class="fal fa-font"></i></span>
@@ -100,7 +100,7 @@
                                     </div>
                                 </div>
                                 <div class="col-md-5 form-group">
-                                    {label jobtitle /}
+                                    {label jobtitle, class => 'font-weight-bold' /}
                                     <div class="input-group input-group-merge input-group-alternative">
                                         <div class="input-group-prepend">
                                             <span class="input-group-text"><i class="fal fa-briefcase"></i></span>
@@ -114,7 +114,7 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                {label type /}
+                                {label type, class => 'font-weight-bold' /}
                                 <div class="input-group input-group-merge input-group-alternative">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fal fa-briefcase"></i></span>
@@ -124,7 +124,7 @@
                                 <small class="form-text text-muted">{translate}Vyberte kategorii. která nejlépe odpovídá pozici, kterou nabízíte.{/translate}</small>
                             </div>
                             <div class="form-group">
-                                {label desc /}
+                                {label desc, class => 'font-weight-bold' /}
                                 <div class="input-group input-group-merge input-group-alternative">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fal fa-align-left"></i></span>
@@ -138,7 +138,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-md form-group">
-                                    {label place /}
+                                    {label place, class => 'font-weight-bold' /}
                                     <div class="input-group input-group-merge input-group-alternative">
                                         <div class="input-group-prepend">
                                             <span class="input-group-text"><i class="fal fa-map-marker-alt"></i></span>
@@ -151,7 +151,7 @@
 
                             <div class="collapse show" id="salary">
                                 <div class="form-group">
-                                    <label class="mb-5">Odměna od - do (Kč)</label>
+                                    <label class="mb-5 font-weight-bold">Odměna od - do (Kč)</label>
 
                                     <div id="input-slider-range"></div>
                                     <div class="row d-none">
@@ -177,7 +177,7 @@
                             </div>
 
                             <div class="form-group">
-                                {label content /}
+                                {label content, class => 'font-weight-bold' /}
                                 <div class="input-group input-group-merge input-group-alternative">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fal fa-align-left"></i></span>

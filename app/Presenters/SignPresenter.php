@@ -508,7 +508,7 @@ final class SignPresenter extends BasePresenter
         $user->setCity($values->city);
         $user->setZip($values->zip);
 
-        $this->fakturoid->createContact($this->getUser()->getId());
+        $this->fakturoid->createContact($user);
 
         $periods = [4, 7, 10, 14, 21, 30];
 

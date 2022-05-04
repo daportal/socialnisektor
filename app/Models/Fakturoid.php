@@ -3,8 +3,8 @@
 namespace App\Models;
 
 use App\Models\Database\Entity\Invoice;
+use App\Models\Database\Entity\User;
 use GuzzleHttp\Client;
-use Nette\Database\Explorer;
 use Nette\SmartObject;
 use Nette\Utils\Json;
 use Throwable;
@@ -20,7 +20,7 @@ final class Fakturoid
 
 	private Client $client;
 
-	public function __construct(private Explorer $database, private string $key, private string $slug)
+	public function __construct(private string $key, private string $slug)
 	{
 		$this->client = new Client([
 			'base_uri' => 'https://app.fakturoid.cz/api/v2/',
@@ -31,21 +31,19 @@ final class Fakturoid
 		]);
 	}
 
-	public function createContact(int $user_id): ?int
+	public function createContact(User $user): ?int
 	{
-		$user = $this->database->table('users')->get($user_id);
-
 		try {
 			$response = $this->client->post('accounts/' . $this->slug . '/subjects.json', [
 				'json' => [
-					'custom_id' => $user->id,
-					'name' => $user->company,
-					'street' => $user->street,
-					'city' => $user->city,
-					'zip' => $user->zip,
-					'registration_no' => $user->ic,
-					'email' => $user->email,
-					'phone' => $user->phone,
+					'custom_id' => $user->getId(),
+					'name' => $user->getCompany(),
+					'street' => $user->getStreet(),
+					'city' => $user->getCity(),
+					'zip' => $user->getZip(),
+					'registration_no' => $user->getIc(),
+					'email' => $user->getEmail(),
+					'phone' => $user->getPhone(),
 				],
 			]);
 
@@ -54,18 +52,18 @@ final class Fakturoid
 			return $json->id;
 		} catch (Throwable $ex) {
 			if ($ex->getCode() === 422) {
-				$record_id = $this->findContact($user_id);
+				$record_id = $this->findContact($user->getId());
 
 				$response = $this->client->patch('accounts/' . $this->slug . '/subjects/' . $record_id . '.json', [
 					'json' => [
-						'custom_id' => $user->id,
-						'name' => $user->company,
-						'street' => $user->street,
-						'city' => $user->city,
-						'zip' => $user->zip,
-						'registration_no' => $user->ic,
-						'email' => $user->email,
-						'phone' => $user->phone,
+						'custom_id' => $user->getId(),
+						'name' => $user->getCompany(),
+						'street' => $user->getStreet(),
+						'city' => $user->getCity(),
+						'zip' => $user->getZip(),
+						'registration_no' => $user->getIc(),
+						'email' => $user->getEmail(),
+						'phone' => $user->getPhone(),
 					],
 				]);
 

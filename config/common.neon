@@ -78,7 +78,7 @@ services:
 	mailchimp: App\Models\Mailchimp
 	cdn: App\Models\Cdn(%spaces.bucket%, %spaces.endpoint%, %spaces.key%, %spaces.secret%, %spaces.region%, %spaces.cdn_bucket%)
 	settings: App\Models\Settings(@Nette\Database\Explorer, %recaptcha.siteKey%, %recaptcha.secretKey%)
-	fakturoid: App\Models\Fakturoid(@Nette\Database\Explorer, %fakturoid.key%, %fakturoid.slug%)
+	fakturoid: App\Models\Fakturoid(%fakturoid.key%, %fakturoid.slug%)
 	mailer: App\Models\Mailer
 	translator: App\Models\Translator
 	juristic: App\Models\Scrapers\Juristic
