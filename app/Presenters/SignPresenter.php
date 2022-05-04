@@ -397,7 +397,7 @@ final class SignPresenter extends BasePresenter
             ->setRequired('Musíte souhlasit s podmínkami služby.')
             ->addRule($form::EQUAL, 'Bez udělení souhlasu s podmínkami používání a ochrany osobních údajů není možné formulář odeslat.', true);
 
-        $form->addRadioList('period', 'Délka propagace')
+        $form->addRadioList('period', 'Délka zveřejnění')
             ->setItems([4, 7, 10, 14, 21, 30], false);
 
         $form->addSubmit('submit');

@@ -188,7 +188,7 @@
                             </div>
 
                             <div class="form-group">
-                                {label period /}
+                                {label period, class => 'font-weight-bold' /}
 
                                 <div class="btn-group btn-group-toggle d-flex" id="period-picker" data-toggle="buttons">
                                     {foreach $form[period]->items as $key => $label}
@@ -428,7 +428,7 @@
             var value = $(this).val();
             var input = $(this);
 
-            $.get({link checkEmail!}, { email: value }, function (data) {
+            $.post({link checkEmail!}, { email: value }, function (data) {
                 if (data.status) {
                     $('#frm-create button[type="submit"]').addClass('disabled').prop('disabled', true);
                     $('<div></div>').addClass('alert alert-danger font-weight-bold d-flex align-items-center justify-content-between').html('Tento email je již registrován, pokud chcete vložit další inzerát, prosím přihlašte se. <a class="btn btn-outline-white btn-sm" href="' + {link Sign:in} + '">Přihlášení</a>').insertAfter(input.parent().parent().parent());

@@ -48,7 +48,7 @@ class User extends AbstractEntity
 	#[ORM\Column(type: 'integer', nullable: true)]
 	private ?int $zip;
 
-	#[ORM\Column(type: 'text', nullable: true)]
+	#[ORM\Column(name: "`desc`", type: 'text', nullable: true)]
 	private ?string $desc;
 
 	#[ORM\Column(type: 'string', length: 255, nullable: true)]
@@ -76,6 +76,7 @@ class User extends AbstractEntity
 	{
         $this->listings = new ArrayCollection();
         $this->invoices = new ArrayCollection();
+        $this->desc = '';
 	}
 
 	public function getRegistered(): DateTime
