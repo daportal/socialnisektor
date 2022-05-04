@@ -108,7 +108,7 @@
                                     <div class="col-md-8">
                                         <h4>{$listing->getUser()->getCompany()}</h4>
                                         <p>
-                                            {$listing->getUser()->getDesc()}
+                                            {$listing->getUser()->getDescription()}
                                         </p>
                                         <a n:if="$listing->getUser()->getWeb()" href="{$listing->getUser()->getWeb()}" class="btn btn-outline-secondary btn-sm"><i class="fal fa-globe mr-2"></i> {_'Web společnosti'}</a>
                                         <a n:if="$listing->getUser()->getLinkedin()" href="{$listing->getUser()->getLinkedin()}" class="btn btn-outline-primary btn-sm"><i class="fab fa-linkedin mr-2"></i> {_'LinkedIn společnosti'}</a>

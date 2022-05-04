@@ -34,7 +34,7 @@ class User extends AbstractEntity
 	private ?string $phone;
 
 	#[ORM\Column(type: 'boolean', nullable: false)]
-	private bool $verified;
+	private bool $verified = false;
 
 	#[ORM\Column(type: 'string', length: 255, nullable: true)]
 	private ?string $ic;
@@ -48,8 +48,8 @@ class User extends AbstractEntity
 	#[ORM\Column(type: 'integer', nullable: true)]
 	private ?int $zip;
 
-	#[ORM\Column(name: "`desc`", type: 'text', nullable: true)]
-	private ?string $desc;
+	#[ORM\Column(type: 'text', nullable: true)]
+	private ?string $description;
 
 	#[ORM\Column(type: 'string', length: 255, nullable: true)]
 	private ?string $web;
@@ -61,7 +61,7 @@ class User extends AbstractEntity
 	private ?string $contact;
 
 	#[ORM\Column(type: 'boolean', nullable: false)]
-	private bool $image;
+	private bool $image = false;
 
 	#[ORM\Column(type: 'datetime', nullable: true)]
 	private ?DateTime $scraped;
@@ -72,11 +72,13 @@ class User extends AbstractEntity
     #[ORM\OneToMany(mappedBy: 'user', targetEntity: Invoice::class)]
     private Collection $invoices;
 
-	public function __construct()
+	public function __construct(string $email, string $password, string $company)
 	{
         $this->listings = new ArrayCollection();
         $this->invoices = new ArrayCollection();
-        $this->desc = '';
+        $this->email = $email;
+        $this->password = $password;
+        $this->company = $company;
 	}
 
 	public function getRegistered(): DateTime
@@ -198,14 +200,14 @@ class User extends AbstractEntity
 		return $this;
 	}
 
-	public function getDesc(): ?string
+	public function getDescription(): ?string
 	{
-		return $this->desc;
+		return $this->description;
 	}
 
-	public function setDesc(?string $desc): User
+	public function setDescription(?string $description): User
 	{
-		$this->desc = $desc;
+		$this->description = $description;
 
 		return $this;
 	}
@@ -301,7 +303,7 @@ class User extends AbstractEntity
                 'street' => $this->street,
                 'city' => $this->city,
                 'zip' => $this->zip,
-                'desc' => $this->desc,
+                'desc' => $this->description,
                 'web' => $this->web,
                 'linkedin' => $this->linkedin,
                 'contact' => $this->contact

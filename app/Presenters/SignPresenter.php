@@ -602,7 +602,7 @@ final class SignPresenter extends BasePresenter
         $user->setStreet($values->street);
         $user->setCity($values->city);
         $user->setZip($values->zip);
-        $user->setDesc($values->desc);
+        $user->setDescription($values->desc);
         $user->setWeb($values->web);
         $user->setLinkedin($values->linkedin);
         $user->setContact($values->contact);

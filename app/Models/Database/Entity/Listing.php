@@ -32,28 +32,28 @@ class Listing extends AbstractEntity
 	private ?int $type;
 
 	#[ORM\Column(type: 'string', length: 255, nullable: false)]
-	private string $title;
+	private string $title = '';
 
 	#[ORM\Column(type: 'string', length: 255, nullable: false)]
-	private string $jobtitle;
+	private string $jobtitle = '';
 
 	#[ORM\Column(type: 'text', nullable: false)]
-	private string $description;
+	private string $description = '';
 
 	#[ORM\Column(type: 'string', length: 255, nullable: false)]
-	private string $place;
+	private string $place = '';
 
 	#[ORM\Column(type: 'integer', nullable: false)]
-	private int $salaryFrom;
+	private int $salaryFrom = 0;
 
 	#[ORM\Column(type: 'integer', nullable: false)]
-	private int $salaryTo;
+	private int $salaryTo = 0;
 
 	#[ORM\Column(type: 'text', nullable: false)]
-	private string $content;
+	private string $content = '';
 
 	#[ORM\Column(type: 'boolean', nullable: false)]
-	private bool $hourly;
+	private bool $hourly = false;
 
 	#[ORM\Column(type: 'datetime', nullable: true)]
 	private ?DateTime $promoted;
@@ -68,7 +68,7 @@ class Listing extends AbstractEntity
 	private ?string $token;
 
 	#[ORM\Column(type: 'boolean', nullable: false)]
-	private bool $new;
+	private bool $new = false;
 
     #[ORM\OneToMany(mappedBy: 'listing', targetEntity: Invoice::class)]
     private Collection $invoices;

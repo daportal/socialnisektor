@@ -112,10 +112,7 @@ final class Listings
             if ($this->entityManager->getUserRepository()->findOneByEmail($values->email)) {
                 throw new UniqueConstraintViolationException();
             }
-            $user = new \App\Models\Database\Entity\User();
-            $user->setEmail($values->email);
-            $user->setPassword($password);
-            $user->setCompany($values->company);
+            $user = new \App\Models\Database\Entity\User($values->email, $password, $values->company);
             $user->setPhone($values->phone);
             $user->setContact($values->contact);
             $this->entityManager->persist($user);
@@ -157,7 +154,7 @@ final class Listings
         $user = $this->database->table('users')->where(['email' => $values['email']])->fetch();
 
         if (!$user) {
-            $user = new \App\Models\Database\Entity\User();
+            $user = new \App\Models\Database\Entity\User($values['email'], Random::generate(), $values['company']);
             $user->setEmail($values['email'])
                 ->setScraped(new \DateTime())
                 ->setCompany($values['company'])
