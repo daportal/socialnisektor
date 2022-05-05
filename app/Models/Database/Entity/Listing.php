@@ -70,6 +70,21 @@ class Listing extends AbstractEntity
 	#[ORM\Column(type: 'boolean', nullable: false)]
 	private bool $new = false;
 
+    #[ORM\Column(type: 'string', length: 255, nullable: true)]
+    private ?string $sourceName;
+
+    #[ORM\Column(type: 'string', length: 255, unique: true, nullable: true)]
+    private ?string $sourceUrl;
+
+    #[ORM\Column(type: 'string', length: 255, nullable: true)]
+    private ?string $sourceCompany;
+
+    #[ORM\Column(type: 'string', length: 255, nullable: true)]
+    private ?string $sourceEmail;
+
+    #[ORM\Column(type: 'string', length: 255, nullable: true)]
+    private ?string $sourcePhone;
+
     #[ORM\OneToMany(mappedBy: 'listing', targetEntity: Invoice::class)]
     private Collection $invoices;
 
@@ -338,6 +353,61 @@ class Listing extends AbstractEntity
 
 		return $this;
 	}
+
+    public function getSourceName(): ?string
+    {
+        return $this->sourceName;
+    }
+
+    public function setSourceName(?string $sourceName): Listing
+    {
+        $this->sourceName = $sourceName;
+        return $this;
+    }
+
+    public function getSourceUrl(): ?string
+    {
+        return $this->sourceUrl;
+    }
+
+    public function setSourceUrl(?string $sourceUrl): Listing
+    {
+        $this->sourceUrl = $sourceUrl;
+        return $this;
+    }
+
+    public function getSourceCompany(): ?string
+    {
+        return $this->sourceCompany;
+    }
+
+    public function setSourceCompany(?string $sourceCompany): Listing
+    {
+        $this->sourceCompany = $sourceCompany;
+        return $this;
+    }
+
+    public function getSourceEmail(): ?string
+    {
+        return $this->sourceEmail;
+    }
+
+    public function setSourceEmail(?string $sourceEmail): Listing
+    {
+        $this->sourceEmail = $sourceEmail;
+        return $this;
+    }
+
+    public function getSourcePhone(): ?string
+    {
+        return $this->sourcePhone;
+    }
+
+    public function setSourcePhone(?string $sourcePhone): Listing
+    {
+        $this->sourcePhone = $sourcePhone;
+        return $this;
+    }
 
 	private function normalizeHtml(string $input): string
 	{

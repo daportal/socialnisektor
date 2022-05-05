@@ -44,7 +44,8 @@
 		"nettrine/migrations": "^0.8.0",
 		"nettrine/fixtures": "^0.6.2",
 		"contributte/scheduler": "^0.7.3",
-		"contributte/sentry": "^0.1.0"
+		"contributte/sentry": "^0.1.0",
+		"wa72/htmlpagedom": "^3.0"
     },
 	"require-dev": {
 		"nette/tester": "^2.0",

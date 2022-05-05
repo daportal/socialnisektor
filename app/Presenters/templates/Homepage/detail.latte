@@ -55,9 +55,9 @@
                                 {$listing->getContent()|noescape}
                             </div>
 
-                            {if $listing->getScraped()}
+                            {if $listing->getScraped() && !$listing->getPromoted()}
                                 {if $listing->getScraped() < $expired}
-                                    <p class="text-center"><strong>{_'Tento inzerát je starší než 3 měsíce.'}</strong></p>
+                                    <p class="text-center mt-5"><strong>{_'Tento inzerát je starší než 3 měsíce.'}</strong></p>
                                 {/if}
                             {/if}
 
@@ -73,6 +73,20 @@
                             <p>
                                 <strong><i class="fal fa-map-marker mr-1"></i> {_'Místo výkonu práce'}:</strong><br>{$listing->getPlace()}
                             </p>
+
+                            {if $listing->getSourceUrl()}
+                                <p>
+                                    <strong><i class="fal fa-link mr-1"></i> {_'Převzato z:'}</strong><br>
+                                    <a href="{$listing->getSourceUrl()}" target="_blank">
+                                        {$listing->getSourceName()}
+                                        <i class="fal fa-external-link fa-sm ml-1"></i>
+                                    </a>
+                                </p>
+                                <p>
+                                    <strong><i class="fal fa-building mr-1"></i> {_'Společnost:'}</strong><br>{$listing->getSourceCompany()}
+                                </p>
+                            {/if}
+
                             <p n:if="$listing->getUser()->getContact()">
                                 <strong><i class="fal fa-user mr-1"></i> {_'Kontaktní osoba'}:</strong><br>{$listing->getUser()->getContact()}
                             </p>
@@ -93,7 +107,13 @@
                             </p>
                             <p>
                                 <strong><i class="fal fa-envelope mr-1"></i> {_'Kontaktní email'}:</strong><br>
-                                <a href="javascript:;" class="cpy" data-toggle="tooltip" data-placement="bottom" title="Kliknutím zkopírujete email">{$listing->getUser()->getEmail()}</a>
+                                <a href="javascript:;" class="cpy" data-toggle="tooltip" data-placement="bottom" title="Kliknutím zkopírujete email">
+                                    {if $listing->getSourceUrl()}
+                                        {$listing->getSourceEmail()}
+                                    {else}
+                                        {$listing->getUser()->getEmail()}
+                                    {/if}
+                                </a>
                             </p>
                         </div>
 
@@ -117,16 +137,6 @@
                             </div>
                         {/if}
                     </div>
-                </div>
-                <div class="col mt-4 d-flex justify-content-between d-md-none">
-                    <a class="text-muted text-hover-primary d-flex align-items-center" n:ifset="$prev" n:href="Homepage:detail $prev->title, $prev->id">
-                        <i class="fal fa-angle-left fa-2x mr-2"></i>
-                        <small>Předchozí inzerát</small>
-                    </a>
-                    <a class="text-muted text-hover-primary d-flex align-items-center" n:ifset="$next" n:href="Homepage:detail $next->title, $next->id">
-                        <small>Další inzerát</small>
-                        <i class="fal fa-angle-right fa-2x ml-2"></i>
-                    </a>
                 </div>
             </div>
         </div>

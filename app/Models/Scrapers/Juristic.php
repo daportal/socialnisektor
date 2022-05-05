@@ -2,93 +2,75 @@
 
 namespace App\Models\Scrapers;
 
+use App\Models\Database\Entity\Listing;
+use App\Models\Database\EntityManager;
 use App\Models\Listings;
-use App\Models\Mailer;
-use DateInterval;
-use Nette\Http\Url;
 use Nette\SmartObject;
-use Nette\Utils\DateTime;
-use PHPHtmlParser\Dom;
-use Postmark\Models\PostmarkAttachment;
-use Spatie\IcalendarGenerator\Components\Event;
-use Throwable;
-use Tracy\Debugger;
-use Tracy\ILogger;
+use Wa72\HtmlPageDom\HtmlPage;
 
-final class Juristic
+final class Juristic implements Scraper
 {
 
 	use SmartObject;
 
-	public const LIST_URL = 'http://jobs.juristic.cz/JobsOverview.action';
+    const USER = 'juristic@pravnipozice.cz';
 
-	public function __construct(private Listings $listings, private Mailer $mailer)
+    const URLS = [
+        'https://jobs.juristic.cz/nabidky-zamestnani/student/',
+        'https://jobs.juristic.cz/nabidky-zamestnani/absolvent/',
+        'https://jobs.juristic.cz/nabidky-zamestnani/pravnik/',
+        'https://jobs.juristic.cz/nabidky-zamestnani/ostatni/',
+    ];
+
+	public function __construct(private EntityManager $entityManager)
 	{
 	}
 
 	public function scrape(): void
 	{
-		$dom = new Dom();
-		$dom->loadFromUrl(self::LIST_URL);
+        foreach (self::URLS as $url) {
+            $options = [
+                'ssl' => [
+                    'verify_peer' => false,
+                    'verify_peer_name' => false
+                ]
+            ];
 
-		$trs = $dom->find('table.ui.table tbody tr');
+            $document = new HtmlPage(file_get_contents($url, false, stream_context_create($options)));
 
-		foreach ($trs as $tr) {
-			$tds = $tr->find('td');
+            foreach ($document->filter('td a') as $item) {
+                $user = $this->entityManager->getUserRepository()->findOneByEmail(self::USER);
 
-			$url = 'http://jobs.juristic.cz' . $tds[0]->find('a')->getAttribute('href');
+                if (str_starts_with($item->getAttribute('href'), '/JobDetail')) {
+                    $url = 'https://jobs.juristic.cz' . preg_replace('/;jsessionid=(.*)\?/', '?', $item->getAttribute('href'));
+                    $page = new HtmlPage(file_get_contents($url, false, stream_context_create($options)));
+                    if (!$this->entityManager->getListingsRepository()->findOneBy(['sourceUrl' => $url])) {
+                        $tds = $page->filter('td');
+                        $listing = new Listing();
 
-			$id = preg_replace('/(.*)recordId=/', '', $url);
+                        $listing->setUser($user);
+                        $listing->setType(1);
+                        $listing->setTitle(str_replace('TOP:', '', $page->filter('h1')->getCombinedText()));
+                        $listing->setPlace(Listings::REGIONS[Listings::JURISTIC_REGIONS[$tds->getNode(13)->nodeValue]]);
 
-			if ($this->listings->checkJuristicId($id)) {
-				$url = preg_replace('/\;jsessionid\=[a-zA-z0-9]*/', '', $url);
-				$url = str_replace('&amp;', '&', $url);
+                        if (!$tds->getNode(7)->nodeValue) {
+                            continue;
+                        }
 
-				try {
-					$data = $this->extract($url);
+                        $listing->setContent($tds->getNode(7)->nodeValue);
+                        $listing->setSourceUrl($url);
+                        $listing->setSourceName('jobs.juristic.cz');
+                        $listing->setSourceEmail($tds->getNode(25)->nodeValue);
+                        $listing->setSourcePhone($tds->getNode(27)->nodeValue);
+                        $listing->setSourceCompany($tds->getNode(3)->nodeValue);
 
-					$listing = $this->listings->createFromScrape($data);
+                        $this->entityManager->persist($listing);
+                    }
+                }
 
-					if ($listing) {
-						$now = new DateTime();
-						$now->setTime(10, 0);
-
-						$event = Event::create()
-							->name('Potvrzení vložení inzerátu')
-							->description('Vložit inzerát na PrávníPozice.cz')
-							->organizer('info@pravnipozice.cz', 'PrávníPozice.cz')
-							->attendee($listing->getUser()->getEmail())
-							->startsAt($now->add(new DateInterval('P3D')))
-							->endsAt($now->add(new DateInterval('PT10M')));
-
-						$this->mailer->sendEmail($listing->getUser()->getEmail(), 25203059, [
-							'token' => $listing->getToken(),
-						], [PostmarkAttachment::fromRawData($event->toString(), 'pozvanka.ics', 'text/calendar')]);
-					}
-				} catch (Throwable $ex) {
-					Debugger::log($ex->getMessage(), ILogger::ERROR);
-				}
-			}
-		}
-	}
-
-	public function extract(Url|string $url): array
-	{
-		$dom = new Dom();
-		$dom->loadFromUrl($url);
-
-		$tds = $dom->find('td');
-
-		return [
-			'company' => $tds[3]?->text,
-			'jobtitle' => $tds[1]?->text,
-			'place' => $tds[13] && isset(Listings::JURISTIC_REGIONS[$tds[13]->text]) ? Listings::REGIONS[Listings::JURISTIC_REGIONS[$tds[13]->text]] : 'Hlavní město Praha',
-			'email' => $tds[25]?->text,
-			'contact' => $tds[23]?->text,
-			'phone' => $tds[27]?->text,
-			'title' => $dom->find('h1')[0]->text,
-			'content' => $tds[7]?->innerHtml,
-		];
+                $this->entityManager->flush();
+            }
+        }
 	}
 
 }

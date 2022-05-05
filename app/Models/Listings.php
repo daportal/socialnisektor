@@ -89,6 +89,9 @@ final class Listings
         'Olomouc' => 12,
         'Brno' => 13,
         'Zlín' => 14,
+        'Celá ČR' => 1,
+        'Nerozhoduje' => 1,
+        '' => 1
     ];
 
     public function __construct(
