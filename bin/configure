@@ -1,0 +1,17 @@
+#!/bin/sh
+echo "parameters:" >> config/local.neon
+echo "    recaptcha:" >> config/local.neon
+echo "        siteKey: $recaptcha_siteKey" >> config/local.neon
+echo "        secretKey: $recaptcha_secretKey" >> config/local.neon
+echo "    fakturoid:" >> config/local.neon
+echo "        key: $fakturoid_key" >> config/local.neon
+echo "        slug: $fakturoid_slug" >> config/local.neon
+echo "    spaces:" >> config/local.neon
+echo "        bucket: $spaces_bucket" >> config/local.neon
+echo "        endpoint: $spaces_endpoint" >> config/local.neon
+echo "        key: $spaces_key" >> config/local.neon
+echo "        secret: $spaces_secret" >> config/local.neon
+echo "        region: $spaces_region" >> config/local.neon
+echo "        cdn_bucket: $spaces_cdn_bucket" >> config/local.neon
+echo "    google:" >> config/local.neon
+echo "        maps: $google_maps" >> config/local.neon
