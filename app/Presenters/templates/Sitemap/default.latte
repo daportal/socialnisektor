@@ -1,3 +1,5 @@
+{varType App\Models\Database\Entity\Listing[] $listings}
+{varType App\Models\Database\Entity\Office[] $offices}
 <?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'>
     <url>
@@ -34,14 +36,14 @@
     {/foreach}
     {foreach $listings as $item}
     <url>
-        <loc>{$baseUrl}/detail/{$item->title|webalize}/{$item->id}</loc>
+        <loc>{$baseUrl}/detail/{$item->getTitle()|webalize}/{$item->getId()}</loc>
         <changefreq>daily</changefreq>
         <priority>1.0</priority>
     </url>
     {/foreach}
     {foreach $offices as $item}
     <url>
-        <loc>{$baseUrl}/spolecnost/{$item->name|webalize}/{$item->ic}</loc>
+        <loc>{$baseUrl}/spolecnost/{$item->getName()|webalize}/{$item->getIc()}</loc>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>

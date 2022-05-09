@@ -4,6 +4,7 @@ declare(strict_types = 1);
 
 namespace App\Presenters;
 
+use App\Models\Database\Entity\Listing;
 use App\Models\Database\Entity\Office;
 use App\Models\GoogleMaps;
 use chillerlan\QRCode\QRCode;
@@ -26,6 +27,7 @@ final class WebhooksPresenter extends BasePresenter
     public function actionImage(int $id, int $type = 1)
     {
         try {
+            /** @var Listing $listing */
             $listing = $this->entityManager->getListingsRepository()->find($id);
 
             $template = Image::fromFile('img/template.png');
@@ -49,7 +51,7 @@ final class WebhooksPresenter extends BasePresenter
                     $box->setFontSize(75);
                     $box->setBox(117, 106, 845, 195);
                     $box->setTextAlign('center', 'top');
-                    $box->draw($listing->user->company);
+                    $box->draw($listing->getUser()->getCompany());
 
                     $box = new Box($resource);
                     $box->setFontFace('webfonts/Nunito-Regular.ttf');
@@ -57,7 +59,7 @@ final class WebhooksPresenter extends BasePresenter
                     $box->setFontSize(70);
                     $box->setBox(40, 0, 1000, 1040);
                     $box->setTextAlign('center', 'center');
-                    $box->draw($listing->title);
+                    $box->draw($listing->getTitle());
 
                     break;
                 case 2:
@@ -67,7 +69,7 @@ final class WebhooksPresenter extends BasePresenter
                     $box->setFontSize(50);
                     $box->setBox(40, 60, 1000, 1020);
                     $box->setTextAlign('center', 'top');
-                    $box->draw($listing->title);
+                    $box->draw($listing->getTitle());
 
                     $options = new QROptions([
                         'outputType' => QRCode::OUTPUT_IMAGE_PNG,

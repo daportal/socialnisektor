@@ -55,6 +55,12 @@ final class HomepagePresenter extends BasePresenter
 
         $this->template->listings = $listings;
         $this->template->counts = $counts;
+
+        foreach ($listings as $items) {
+            foreach ($items as $item) {
+                $this->listings->addView($item->getId());
+            }
+        }
     }
 
     public function actionArchive(int $type, string $typeLabel = '', string $order = '', string $region = 'cr')
@@ -80,8 +86,8 @@ final class HomepagePresenter extends BasePresenter
         $orderBy = match ($order) {
             '' => ['l.inserted', 'DESC'],
             'insertedASC' => ['l.inserted', 'ASC'],
-            'salaryDESC' => ['l.salary_to', 'DESC'],
-            'salaryASC' => ['l.salary_to', 'ASC'],
+            'salaryDESC' => ['l.salaryTo', 'DESC'],
+            'salaryASC' => ['l.salaryTo', 'ASC'],
         };
 
         if ($region === 'cr') {
