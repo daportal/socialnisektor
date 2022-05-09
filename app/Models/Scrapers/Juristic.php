@@ -5,7 +5,9 @@ namespace App\Models\Scrapers;
 use App\Models\Database\Entity\Listing;
 use App\Models\Database\EntityManager;
 use App\Models\Listings;
+use GuzzleHttp\Client;
 use Nette\SmartObject;
+use Nette\Utils\Strings;
 use Wa72\HtmlPageDom\HtmlPage;
 
 final class Juristic implements Scraper
@@ -22,28 +24,29 @@ final class Juristic implements Scraper
         'https://jobs.juristic.cz/nabidky-zamestnani/ostatni/',
     ];
 
+    private Client $client;
+
 	public function __construct(private EntityManager $entityManager)
 	{
+        $this->client = new Client();
 	}
 
 	public function scrape(): void
 	{
         foreach (self::URLS as $url) {
-            $options = [
-                'ssl' => [
-                    'verify_peer' => false,
-                    'verify_peer_name' => false
-                ]
-            ];
+            $response = $this->client->get($url);
 
-            $document = new HtmlPage(file_get_contents($url, false, stream_context_create($options)));
+            $document = new HtmlPage((string)$response->getBody());
 
             foreach ($document->filter('td a') as $item) {
                 $user = $this->entityManager->getUserRepository()->findOneByEmail(self::USER);
 
                 if (str_starts_with($item->getAttribute('href'), '/JobDetail')) {
                     $url = 'https://jobs.juristic.cz' . preg_replace('/;jsessionid=(.*)\?/', '?', $item->getAttribute('href'));
-                    $page = new HtmlPage(file_get_contents($url, false, stream_context_create($options)));
+
+                    $subresponse = $this->client->get($url);
+
+                    $page = new HtmlPage((string)$subresponse->getBody());
                     if (!$this->entityManager->getListingsRepository()->findOneBy(['sourceUrl' => $url])) {
                         $tds = $page->filter('td');
                         $listing = new Listing();
@@ -57,7 +60,7 @@ final class Juristic implements Scraper
                             continue;
                         }
 
-                        $listing->setContent($tds->getNode(7)->nodeValue);
+                        $listing->setContent(htmlspecialchars(Strings::normalize($tds->getNode(7)->nodeValue)));
                         $listing->setSourceUrl($url);
                         $listing->setSourceName('jobs.juristic.cz');
                         $listing->setSourceEmail($tds->getNode(25)->nodeValue);
