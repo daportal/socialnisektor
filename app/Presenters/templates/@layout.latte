@@ -186,7 +186,16 @@
 	<!-- End Google Tag Manager -->
 
 	{block scripts}
-
+		{if $user->isLoggedIn()}
+			<script>
+				window.addEventListener("chatwoot:ready", function () {
+					window.$chatwoot.setUser({$user->getId()}, {
+						email: {$user->getIdentity()->email},
+						company_name: {$user->getIdentity()->company},
+					});
+				});
+			</script>
+		{/if}
 	{/block}
 </body>
 </html>
