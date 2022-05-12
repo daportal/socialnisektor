@@ -1,7 +1,7 @@
 {varType App\Models\Database\Entity\Listing $item}
 
 <div class="col-12">
-    <div class="card shadow-soft {if $item->getInserted() < new Nette\Utils\DateTime('2 months ago')}bg-light{else}bg-white border-light{/if} animate-up-3 text-gray mb-2 mb-sm-3" itemscope itemtype="https://schema.org/JobPosting">
+    <div class="card {if $item->getInserted() < new Nette\Utils\DateTime('2 months ago')}bg-light{else}bg-white border-light{/if} animate-up-3 text-gray mb-2" itemscope itemtype="https://schema.org/JobPosting">
         <div class="card-body px-3 py-2">
             <div class="row align-items-center">
                 <div class="col-12 col-sm-8 text-sm-center text-md-left">
@@ -17,6 +17,7 @@
                         <span class="sr-only" itemprop="jobLocation" itemscope itemtype="https://schema.org/Place"><span itemprop="address">{$item->getPlace()}</span></span>
                         <span class="sr-only" itemprop="description">{$item->getDescription()}</span>
 
+                        {*}
                         <p class="mb-0 font-small">
                             <strong>
                                 {if $item->getSalaryFrom() === 0 && $item->getSalaryTo() === 0}
@@ -39,6 +40,7 @@
                                 <span itemprop="estimatedSalary">{$item->getSalaryFrom()|number:0,',',' '}</span> - {$item->getSalaryTo()|number:0,',',' '} <span itemprop="salaryCurrency">Kč</span> {if $item->isHourly()}/ hod.{/if}
                             {/if}
                         </p>
+                        {*}
                     </div>
                 </div>
                 <div class="col-6 col-sm-2 text-right text-sm-center position-static">
