@@ -28,7 +28,7 @@ final class TextsPresenter extends BasePresenter
         $form = new Form();
 
         foreach ($this->translator->getTranslations() as $translation) {
-            $form->addTextArea($translation->id, $translation->original)
+            $form->addTextArea((string)$translation->id, $translation->original)
                 ->setDefaultValue($translation->text);
         }
 
