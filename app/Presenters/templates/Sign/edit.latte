@@ -1,3 +1,5 @@
+{varType App\Models\Database\Entity\Listing $listing}
+
 {block content}
     <section class="section-header pb-8 pb-lg-8 mb-4 mb-lg-6 bg-jobs text-white">
         <div class="container">
@@ -5,7 +7,7 @@
                 <div class="col-12 col-md-8 text-center">
                     <h1 class="display-3 mb-3" n:block="title">Úprava inzerátu</h1>
                     <p class="lead">
-                        Inzerát #{$listing->id}: {$listing->title}
+                        Inzerát #{$listing->getId()}: {$listing->getTitle()}
                     </p>
                 </div>
             </div>
@@ -72,6 +74,16 @@
                                         <small class="form-text char-counter ml-3 d-none"><span class="cur">0</span>/<span class="max"></span></small>
                                     </div>
                                 </div>
+                            </div>
+                            <div class="form-group">
+                                {label type /}
+                                <div class="input-group input-group-merge input-group-alternative">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fal fa-briefcase"></i></span>
+                                    </div>
+                                    {input type, class => 'form-control'}
+                                </div>
+                                <small class="form-text text-muted">{translate}Vyberte kategorii. která nejlépe odpovídá pozici, kterou nabízíte.{/translate}</small>
                             </div>
                             <div class="form-group">
                                 {label desc /}
@@ -177,7 +189,7 @@
 
             if ($("#input-slider-range")[0]) {
                 noUiSlider.create(c, {
-                    start: [{$listing->salary_from}, {$listing->salary_to}],
+                    start: [{$listing->getSalaryFrom()}, {$listing->getSalaryTo()}],
                     connect: true,
                     margin: 5000,
                     limit: 40000,

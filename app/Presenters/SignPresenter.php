@@ -120,16 +120,28 @@ final class SignPresenter extends BasePresenter
         }
 
         try {
+            /** @var Listing $listing */
             $this->template->listing = $listing = $this->entityManager->getListingsRepository()->find($id);
         } catch (\Exception $ex) {
             $this->error($ex->getMessage(), IResponse::S404_NOT_FOUND);
         }
 
-        if ($this->getUser()->getId() != $listing->user_id) {
+        if ($this->getUser()->getId() != $listing->getUser()->getId()) {
             $this->redirect('Homepage:');
         }
 
-        $this['create']->setDefaults($listing);
+        $this['create']->setDefaults([
+            'id' => $listing->getId(),
+            'type' => $listing->getType(),
+            'title' => $listing->getTitle(),
+            'jobtitle' => $listing->getJobtitle(),
+            'desc' => $listing->getDescription(),
+            'place' => $listing->getPlace(),
+            'salary_from' => $listing->getSalaryFrom(),
+            'salary_to' => $listing->getSalaryTo(),
+            'content' => $listing->getContent(),
+            'hourly' => $listing->isHourly()
+        ]);
     }
 
     public function renderDashboard()
@@ -417,15 +429,33 @@ final class SignPresenter extends BasePresenter
             $this->redirect('this');
         }
 
-        try {
-            $this->mailchimp->addContact($values->email, $values->place, 'zamestnavatel');
-            $id = $this->listings->create($values);
-        } catch (UniqueConstraintViolationException) {
-            $this->flashMessage('Tento email je již přiřazen k uživatelskému účtu, pro vytvoření nového inzerátu se prosím přihlašte.', 'danger');
-            $this->redirect('this');
-        }
+        if (is_numeric($values->id)) {
+            /** @var Listing $listing */
+            $listing = $this->entityManager->getListingsRepository()->find($values->id);
 
-        $this->redirect('promote', [ 'id' => $id, 'period' => $values->period ]);
+            $listing->setTitle($values->title);
+            $listing->setJobtitle($values->jobtitle);
+            $listing->setType($values->type);
+            $listing->setDescription($values->desc);
+            $listing->setPlace($values->place);
+            $listing->setSalaryFrom($values->no_salary ? 0 : $values->salary_from);
+            $listing->setSalaryTo($values->no_salary ? 0 : $values->salary_to);
+            $listing->setHourly($values->hourly);
+            $listing->setContent($values->content);
+
+            $this->entityManager->flush();
+
+            $this->redirect('Sign:dashboard');
+        } else {
+            try {
+                $this->mailchimp->addContact($values->email, $values->place, 'zamestnavatel');
+                $id = $this->listings->create($values);
+            } catch (UniqueConstraintViolationException) {
+                $this->flashMessage('Tento email je již přiřazen k uživatelskému účtu, pro vytvoření nového inzerátu se prosím přihlašte.', 'danger');
+                $this->redirect('this');
+            }
+            $this->redirect('promote', ['id' => $id, 'period' => $values->period]);
+        }
     }
 
     protected function createComponentSetup() : Form
