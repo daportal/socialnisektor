@@ -94,7 +94,7 @@ final class HomepagePresenter extends BasePresenter
             $region = null;
         }
 
-        $this->template->premium = $this->entityManager->getListingsRepository()->findByType($type, true);
+        $this->template->premium = $this->entityManager->getListingsRepository()->findByType($type, true, Helpers::falseToNull($region));
 
         $this->template->listings = $listings = $this->entityManager->getListingsRepository()->findByType(
             $type,
