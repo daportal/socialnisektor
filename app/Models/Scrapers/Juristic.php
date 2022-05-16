@@ -77,12 +77,12 @@ final class Juristic implements Scraper
 		$tds = $page->filter('td');
 
 		return [
-			'company' =>  Strings::trim($tds->getNode(3)?->nodeValue),
-			'jobtitle' =>  Strings::trim($tds->getNode(1)?->nodeValue),
+			'company' =>  $tds->getNode(3)?->nodeValue,
+			'jobtitle' =>  $tds->getNode(1)?->nodeValue,
 			'place' => Listings::REGIONS[Listings::JURISTIC_REGIONS[$tds->getNode(13)?->nodeValue]] ?? 'Hlavní město Praha',
-			'email' =>  Strings::trim($tds->getNode(25)?->nodeValue),
-			'contact' =>  Strings::trim($tds->getNode(23)?->nodeValue),
-			'phone' =>  Strings::trim($tds->getNode(27)?->nodeValue),
+			'email' =>  $tds->getNode(25)?->nodeValue,
+			'contact' =>  $tds->getNode(23)?->nodeValue,
+			'phone' =>  $tds->getNode(27)?->nodeValue,
 			'title' => Strings::trim($page->filter('h1')->getCombinedText()),
 			'content' => $tds->getNode(7)?->nodeValue,
 		];
