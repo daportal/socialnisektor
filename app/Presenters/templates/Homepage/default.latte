@@ -24,8 +24,15 @@
                             <div class="list-group list-group-flush px-3">
                                 {foreach $listings[$key] as $listing}
                                     <a n:href="Homepage:detail $listing->getTitle(), $listing->getId()" class="list-group-item list-group-item-action">
-                                        <h2 class="h6">{$listing->getTitle()}</h2>
+                                        <h2 class="h6 mb-0">{$listing->getTitle()}</h2>
+
+                                        <div class="mb-2 mt-1 d-flex">
+                                            <span class="badge badge-secondary mr-1"><i class="fal fa-map-marker-alt"></i> {$listing->getPlace()}</span>
+                                            <span class="badge badge-light text-truncate"><i class="fal fa-building"></i> {$listing->getUser()->getCompany()}</span>
+                                        </div>
+
                                         <p class="m-0 font-small">{$listing->getDescription()|truncate:150}</p>
+
                                         <div class="text-right">
                                             <span class="font-small font-weight-bold">Zobrazit více <i class="fal fa-arrow-right ml-1"></i></span>
                                         </div>
