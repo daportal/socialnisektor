@@ -314,7 +314,7 @@ final class SignPresenter extends BasePresenter
 
     public function activateSubmitted(Form $form, $values) : void
     {
-        $listing = $this->entityManager->getListingsRepository()->findBy(['token' => $id]);
+        $listing = $this->entityManager->getListingsRepository()->findBy(['token' => $values->id]);
 
         if (!$listing) {
             $this->error('Inzerát nenalezen');
