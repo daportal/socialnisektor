@@ -5,7 +5,7 @@
 {block content}
     <section class="section section-lg pt-7 pb-5 bg-soft">
         <div class="container z-2">
-            <div class="row mt-0 mt-md-0 mb-3 mb-md-4">
+            <div class="row mt-0 mt-md-0 mb-3 mb-md-4" data-masonry='{"percentPosition": true }'>
                 {foreach App\Models\Listings::TYPES as $key => $type}
                     <div class="col-lg-4">
                         <div class="card bg-white border-light shadow-sm rounded mb-5">
@@ -50,4 +50,8 @@
             </div>
         </div>
     </section>
+{/block}
+
+{block scripts}
+    <script src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" async></script>
 {/block}
