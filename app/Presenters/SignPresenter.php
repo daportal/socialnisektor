@@ -168,18 +168,15 @@ final class SignPresenter extends BasePresenter
 
     public function actionVerify(string $id)
     {
-        /** @var User $user */
-        $user = $this->entityManager->getUserRepository()->find($this->getUser()->getId());
-
         /** @var UserVerification $verification */
         $verification = $this->entityManager->getRepository(UserVerification::class)->findOneBy(['token' => $id]);
 
         if ($verification) {
-            $user->setVerified(true);
+            $verification->getUser()->setVerified(true);
             $this->entityManager->flush();
         }
 
-        $this->getUser()->login($user->toIdentity());
+        $this->getUser()->login($verification->getUser()->toIdentity());
 
         $this->flashMessage('Váš email byl úspěšně ověřen.', 'success');
         $this->redirect('Sign:dashboard');
