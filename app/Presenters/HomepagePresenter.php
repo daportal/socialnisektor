@@ -84,10 +84,10 @@ final class HomepagePresenter extends BasePresenter
     public function renderArchive(int $type, string $typeLabel = '', string $order = '', string $region = 'cr')
     {
         $orderBy = match ($order) {
-            '' => ['l.inserted', 'DESC'],
             'insertedASC' => ['l.inserted', 'ASC'],
             'salaryDESC' => ['l.salaryTo', 'DESC'],
             'salaryASC' => ['l.salaryTo', 'ASC'],
+            default => ['l.inserted', 'DESC'],
         };
 
         if ($region === 'cr') {
