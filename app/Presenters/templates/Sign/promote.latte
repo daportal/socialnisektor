@@ -71,24 +71,16 @@
                         </div>
 
                         <div class="text-center mt-3">
-                            <p class="mb-3 font-weight-bold">
-                                Propagace inzerátu č. {$listing->getId()} na {$period} dní - {$price|number:0,',',' '} Kč
-
-                                <a href="#" class="d-block" id="toggle"><i class="fal fa-edit"></i> Změnit</a>
-                            </p>
-
-                            <div class="collapse" id="picker">
-                                <div class="btn-group btn-group-toggle d-flex mb-5" id="period-picker" data-toggle="buttons">
-                                    {foreach $form[period]->items as $key => $label}
-                                        <label class="btn btn-outline-secondary pb-3 {if $key === $period}active{/if}" n:name="period:$key">
-                                            <h5 class="">{$label} dní</h5>
-                                            <p class="font-small m-0">{App\Models\Fakturoid::BASE_PRICE - ($iterator->getCounter0() * 10)} Kč / den</p>
-                                            <p class="font-weight-bold mb-0">{(App\Models\Fakturoid::BASE_PRICE - ($iterator->getCounter0() * 10)) * $label} Kč</p>
-                                            <input type="radio" {if $key === $period}checked{/if} n:name="period:$key">
-                                            <span></span>
-                                        </label>
-                                    {/foreach}
-                                </div>
+                            <div class="btn-group btn-group-toggle d-flex mb-5" id="period-picker" data-toggle="buttons">
+                                {foreach $form[period]->items as $key => $label}
+                                    <label class="btn btn-outline-secondary pb-3 {if $key === $period}active{/if}" n:name="period:$key">
+                                        <h5 class="">{$label} dní</h5>
+                                        <p class="font-small m-0">{App\Models\Fakturoid::BASE_PRICE - ($iterator->getCounter0() * 10)} Kč / den</p>
+                                        <p class="font-weight-bold mb-0">{(App\Models\Fakturoid::BASE_PRICE - ($iterator->getCounter0() * 10)) * $label} Kč</p>
+                                        <input type="radio" {if $key === $period}checked{/if} n:name="period:$key">
+                                        <span></span>
+                                    </label>
+                                {/foreach}
                             </div>
 
                             <button type="submit" n:name="save" class="btn btn-secondary animate-up-2"><i class="fal fa-check-circle mr-2"></i> {translate}Objednat inzerci{/translate}</button>

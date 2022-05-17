@@ -407,9 +407,6 @@ final class SignPresenter extends BasePresenter
             ->setRequired('Musíte souhlasit s podmínkami služby.')
             ->addRule($form::EQUAL, 'Bez udělení souhlasu s podmínkami používání a ochrany osobních údajů není možné formulář odeslat.', true);
 
-        $form->addRadioList('period', 'Délka zveřejnění')
-            ->setItems([4, 7, 10, 14, 21, 30], false);
-
         $form->addSubmit('submit');
 
         if ($this->getUser()->isLoggedIn()) {
@@ -454,7 +451,7 @@ final class SignPresenter extends BasePresenter
                 $this->flashMessage('Tento email je již přiřazen k uživatelskému účtu, pro vytvoření nového inzerátu se prosím přihlašte.', 'danger');
                 $this->redirect('this');
             }
-            $this->redirect('promote', ['id' => $id, 'period' => $values->period]);
+            $this->redirect('promote', ['id' => $id]);
         }
     }
 
