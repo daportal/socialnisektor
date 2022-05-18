@@ -45,7 +45,7 @@ final class Chatwoot
         $conversation = $this->client->post('conversations', [
             'json' => [
                 'inbox_id' => 14281,
-                'source_id' => $contact->payload[0]->contact_inboxes[1]->source_id,
+                'source_id' => $contact->payload[0]->contact_inboxes[0]->source_id,
                 'contact_id' => $contact->payload[0]->id,
                 'status' => 'open'
             ]
