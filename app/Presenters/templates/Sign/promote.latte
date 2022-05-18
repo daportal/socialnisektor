@@ -94,6 +94,12 @@
 
 {block scripts}
     <script>
+        window.addEventListener("chatwoot:ready", function () {
+            setTimeout(function () {
+                $.get({plink payment!});
+            }, 10000);
+        });
+
         $('#toggle').on('click', function (e) {
             e.preventDefault();
 

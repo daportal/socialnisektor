@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Presenters;
 
+use App\Models\Chatwoot;
 use App\Models\Database\Entity\Invoice;
 use App\Models\Database\Entity\Listing;
 use App\Models\Database\Entity\User;
@@ -33,6 +34,9 @@ final class SignPresenter extends BasePresenter
 
     #[Inject]
     public Juristic $juristic;
+
+    #[Inject]
+    public Chatwoot $chatwoot;
 
     public function renderCreate(int $type = 1)
     {
@@ -151,6 +155,33 @@ final class SignPresenter extends BasePresenter
         }
 
         $this->template->listings = $this->entityManager->getListingsRepository()->findBy(['user' => $this->getUser()->getId()]);
+    }
+
+    public function handlePayment()
+    {
+        $message = 'Dobrý den,
+
+váháte, jestli za inzerci platit? Pokud nevíte, dovolte mi vysvětlit, co za svoje peníze dostanete.
+
+V současnosti je ohromný problém dostat na pohovor kvalitní uchazeče. Přes obecné weby, jako jobs.cz, slušné kandidáty nezískáte. Šance je pouze přes portál specializovaný na volné pozice v oblasti práva, jako je PravniPozice.cz. My navíc na tomhle webu sdružujeme veškeré nabídky práce v oblasti práva. Uchazeči tak nemají potřebu chodit na jiný web. Jestli tedy dává smysl zadat někam inzerát s právní pozicí, je to na náš web.
+
+Za vaše peníze pak budeme inzerát propagovat placenou reklamou na Googlu a pomocí dalších kanálů (FB, Instagram) oslovíme prakticky všechny právníky u nás (a také koncipienty, studenty a absolventy).
+
+Pokud chcete mít šanci získat na pohovor kvalitní uchazeče, pak ji získáte právě s naší propagací.
+
+Pokud potřebujete cokoli vysvětlit, neváhejte mi napsat zde do chatu. Nebo mi můžete mezi 9 a 17 hod zavolat na +420 732 985 992.
+
+S pozdravem
+
+Jakub Mocek, PravniPozice.cz';
+
+        try {
+            $this->chatwoot->createMessage($this->getUser()->getIdentity()->email, $message);
+        } catch (\Exception $ex) {
+            Debugger::log($ex->getMessage(), ILogger::EXCEPTION);
+        }
+
+        $this->sendJson([]);
     }
 
     public function handleDelete(int $id)

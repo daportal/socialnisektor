@@ -185,17 +185,18 @@
 		})(window,document,'script','dataLayer','GTM-K9PTNDW');</script>
 	<!-- End Google Tag Manager -->
 
-	{block scripts}
-		{if $user->isLoggedIn()}
-			<script>
-				window.addEventListener("chatwoot:ready", function () {
-					window.$chatwoot.setUser({$user->getId()}, {
-						email: {$user->getIdentity()->email},
-						company_name: {$user->getIdentity()->company},
-					});
+	{if $user->isLoggedIn()}
+		<script>
+			window.addEventListener("chatwoot:ready", function () {
+				window.$chatwoot.setUser({$user->getId()}, {
+					email: {$user->getIdentity()->email},
+					company_name: {$user->getIdentity()->company},
 				});
-			</script>
-		{/if}
+			});
+		</script>
+	{/if}
+
+	{block scripts}
 	{/block}
 </body>
 </html>

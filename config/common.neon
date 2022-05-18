@@ -72,6 +72,7 @@ nettrine.migrations:
 services:
 	- App\Models\UnleashContextProvider
 	- App\Models\Notifications
+	- App\Models\Chatwoot
 	elsa: App\Models\Scrapers\Elsa
 	cuni: App\Models\Scrapers\Cuni
 	juristic: App\Models\Scrapers\Juristic
