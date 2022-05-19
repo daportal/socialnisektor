@@ -23,7 +23,7 @@
                 </div>
                 <div class="col-md-8 col-8 text-center">
                     <h1>{$listing->getTitle()}</h1>
-                    <h2 class="d-none d-md-block">{$listing->getUser()->getCompany()}</h2>
+                    <h2 class="d-none d-md-block">{if $listing->getSourceUrl()}{$listing->getSourceCompany()}{else}{$listing->getUser()->getCompany()}{/if}</h2>
                 </div>
                 <div class="col-md col text-center">
                     <a class="text-muted" n:ifset="$next" n:href="Homepage:detail $next->title, $next->id">
