@@ -64,6 +64,7 @@
                             <hr class="w-100">
                         </div>
 
+                        <span class="sr-only" itemprop="employmentType">{if $listing->isHourly()}part-time{else}full-time{/if}</span>
                         <span class="sr-only" itemprop="title">{$listing->getTitle()}</span>
                         <span class="sr-only" itemprop="datePosted">{$listing->getInserted()|date:'Y-m-d'}</span>
                         <span class="sr-only" itemprop="hiringOrganization" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">{if $listing->getSourceUrl()}{$listing->getSourceCompany()}{else}{$listing->getUser()->getCompany()}{/if}</span></span>
