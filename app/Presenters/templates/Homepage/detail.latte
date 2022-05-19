@@ -66,7 +66,7 @@
 
                         <span class="sr-only" itemprop="title">{$listing->getTitle()}</span>
                         <span class="sr-only" itemprop="datePosted">{$listing->getInserted()|date:'Y-m-d'}</span>
-                        <span class="sr-only" itemprop="hiringOrganization" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">{$listing->getUser()->getCompany()}</span></span>
+                        <span class="sr-only" itemprop="hiringOrganization" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">{if $listing->getSourceUrl()}{$listing->getSourceCompany()}{else}{$listing->getUser()->getCompany()}{/if}</span></span>
                         <span class="sr-only" itemprop="jobLocation" itemscope itemtype="https://schema.org/Place"><span itemprop="address">{$listing->getPlace()}</span></span>
 
                         <div class="col-md-6">
