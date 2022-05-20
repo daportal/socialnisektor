@@ -127,7 +127,7 @@ final class HomepagePresenter extends BasePresenter
         $this->redirect('this');
     }
 
-    public function renderDetail(string $slug, int $id)
+    public function renderDetail(?string $slug, int $id)
     {
         $this->template->listing = $listing = $this->entityManager->getListingsRepository()->find($id);
 
