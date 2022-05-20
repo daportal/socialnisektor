@@ -61,6 +61,8 @@ final class HomepagePresenter extends BasePresenter
                 $this->listings->addView($item->getId());
             }
         }
+
+        $this->template->active = 'listings';
     }
 
     public function actionArchive(int $type, string $typeLabel = '', string $order = '', string $region = 'cr')
