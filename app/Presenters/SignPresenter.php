@@ -217,9 +217,10 @@ Jakub Mocek, PravniPozice.cz';
         if ($verification) {
             $verification->getUser()->setVerified(true);
             $this->entityManager->flush();
+            $this->getUser()->login($verification->getUser()->toIdentity());
+        } else {
+            $this->error();
         }
-
-        $this->getUser()->login($verification->getUser()->toIdentity());
 
         $this->flashMessage('Váš email byl úspěšně ověřen.', 'success');
         $this->redirect('Sign:dashboard');
