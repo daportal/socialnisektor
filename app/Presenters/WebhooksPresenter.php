@@ -11,6 +11,7 @@ use chillerlan\QRCode\QRCode;
 use chillerlan\QRCode\QROptions;
 use GDText\Box;
 use GDText\Color;
+use League\Csv\Writer;
 use Nette\Application\Responses\TextResponse;
 use Nette\DI\Attributes\Inject;
 use Nette\Http\IResponse;
@@ -148,6 +149,34 @@ final class WebhooksPresenter extends BasePresenter
         echo '<a href="' . $this->link('deny', ['id' => $office->getId()]) . '">Deny</a>';
 
         die;
+    }
+
+    public function actionAds()
+    {
+        $header = ['Job ID', 'Title', 'Final URL', 'Image URL', 'Subtitle', 'Description'];
+
+        $csv = Writer::createFromString();
+        $csv->insertOne($header);
+
+        $listings = $this->entityManager->getListingsRepository()->findAll();
+
+        /** @var Listing $listing */
+        foreach ($listings as $listing) {
+            if (!$listing->getUser()->isVerified()) {
+                continue;
+            }
+
+            $csv->insertOne([
+                $listing->getId(),
+                $listing->getTitle(),
+                $this->link('//Homepage:detail', ['id' => $listing->getId(), 'slug' => $listing->getTitle()]),
+                $this->link('//Webhooks:image', ['id' => $listing->getId()]),
+                $listing->getJobtitle(),
+                $listing->getDescription()
+            ]);
+        }
+
+        $this->sendResponse(new TextResponse($csv->toString()));
     }
 
 }
