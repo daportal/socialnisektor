@@ -17,6 +17,7 @@ use Nette\DI\Attributes\Inject;
 use Nette\Http\IResponse;
 use Nette\Http\Response;
 use Nette\Utils\Image;
+use Nette\Utils\Strings;
 use Throwable;
 
 final class WebhooksPresenter extends BasePresenter
@@ -168,11 +169,11 @@ final class WebhooksPresenter extends BasePresenter
 
             $csv->insertOne([
                 $listing->getId(),
-                $listing->getTitle(),
+                Strings::truncate($listing->getTitle(), 25),
                 $this->link('//Homepage:detail', ['id' => $listing->getId(), 'slug' => $listing->getTitle()]),
                 $this->link('//Webhooks:image', ['id' => $listing->getId()]),
-                $listing->getJobtitle(),
-                $listing->getDescription()
+                Strings::truncate($listing->getJobtitle(), 25),
+                Strings::truncate($listing->getDescription(), 25)
             ]);
         }
 
