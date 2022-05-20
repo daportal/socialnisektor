@@ -159,7 +159,17 @@ final class WebhooksPresenter extends BasePresenter
         $csv = Writer::createFromString();
         $csv->insertOne($header);
 
-        $listings = $this->entityManager->getListingsRepository()->findAll();
+        $date = new \DateTime();
+        $date->sub(new \DateInterval('P60D'));
+
+        $qb = $this->entityManager->createQueryBuilder();
+
+        $qb->select('l')
+            ->from(Listing::class, 'l')
+            ->where($qb->expr()->gte('l.inserted', ':date'))
+            ->setParameter('date', $date);
+
+        $listings = $qb->getQuery()->getResult();
 
         /** @var Listing $listing */
         foreach ($listings as $listing) {
