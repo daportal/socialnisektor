@@ -185,16 +185,15 @@
 	{*include parts/notifications.latte*}
 
 	<script src="https://nette.github.io/resources/js/3/netteForms.min.js"></script>
-	{if $pushEnabled}
-	<script>const state = {$pushNotifications};</script>
-	<script type="module" src="{$basePath}/js/firebase.js"></script>
-	{/if}
 	<script src="{$basePath}/js/jquery.min.js"></script>
 	<script src="{$basePath}/js/bootstrap.bundle.min.js"></script>
 	{*}<script src="{$basePath}/js/js.cookie.js"></script>{*}
 	<script src="{$basePath}/js/nette.ajax.js"></script>
 	<script src="{$basePath}/js/headroom.js/dist/headroom.min.js"></script>
 	<script src="{$basePath}/js/front.js?v={$version}"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+	</script>
 
 	<!-- Google Tag Manager -->
 	<script n:syntax="off">(function(w,d,s,l,i){ w[l]=w[l]||[];w[l].push({'gtm.start':

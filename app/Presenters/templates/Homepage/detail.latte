@@ -153,6 +153,11 @@
     <script src="{$basePath}/js/clipboard.min.js"></script>
     <script n:if="$listing->getUser()->getStreet() != null && $listing->getUser()->getCity() != null && $listing->getPromoted() !== null && $listing->getPromoted() > new Nette\Utils\DateTime()" defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDC5C0EljU-N_2mYPdXZzubOqAX3CjrHzI&callback=initMap"></script>
     <script>
+        dataLayer.push({
+            'event': 'job_view',
+            'job_id': {$listing->getId()}
+        });
+
         $(function () {
             bsCustomFileInput.init();
 
