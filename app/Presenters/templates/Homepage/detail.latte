@@ -155,7 +155,10 @@
     <script>
         dataLayer.push({
             'event': 'job_view',
-            'job_id': {$listing->getId()}
+            'items': [{
+                'job_id': {$listing->getId()},
+                'google_business_vertical': 'jobs'
+            }]
         });
 
         $(function () {
