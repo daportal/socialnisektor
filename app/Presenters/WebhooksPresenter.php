@@ -53,7 +53,7 @@ final class WebhooksPresenter extends BasePresenter
                     $box->setFontSize(75);
                     $box->setBox(117, 106, 845, 195);
                     $box->setTextAlign('center', 'top');
-                    $box->draw($listing->getUser()->getCompany() === '' ? $listing->getSourceCompany() : $listing->getUser()->getCompany());
+                    $box->draw($listing->getSourceCompany() ?? $listing->getUser()->getCompany());
 
                     $box = new Box($resource);
                     $box->setFontFace('webfonts/Nunito-Regular.ttf');
