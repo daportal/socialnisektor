@@ -179,11 +179,11 @@ final class WebhooksPresenter extends BasePresenter
 
             $csv->insertOne([
                 $listing->getId(),
-                Strings::truncate(Strings::firstUpper(Strings::lower(Strings::trim($listing->getTitle()))), 25),
+                Strings::truncate(Strings::firstUpper(Strings::lower(Strings::trim($listing->getTitle()))), 90),
                 $this->link('//Homepage:detail', ['id' => $listing->getId(), 'slug' => $listing->getTitle()]),
                 $this->link('//Webhooks:image', ['id' => $listing->getId()]),
-                Strings::truncate($listing->getJobtitle() === '' ? $listing->getSourceCompany() : $listing->getJobtitle(), 25),
-                Strings::truncate($listing->getDescription() === '' ? html_entity_decode(strip_tags($listing->getContent())) : $listing->getDescription(), 25)
+                Strings::truncate($listing->getJobtitle() === '' ? $listing->getSourceCompany() : $listing->getJobtitle(), 90),
+                Strings::truncate($listing->getDescription() === '' ? html_entity_decode(strip_tags($listing->getContent())) : $listing->getDescription(), 90)
             ]);
         }
 
