@@ -183,7 +183,7 @@ final class WebhooksPresenter extends BasePresenter
                 $this->link('//Homepage:detail', ['id' => $listing->getId(), 'slug' => $listing->getTitle()]),
                 $this->link('//Webhooks:image', ['id' => $listing->getId()]),
                 Strings::truncate($listing->getJobtitle() === '' ? $listing->getSourceCompany() : $listing->getJobtitle(), 25),
-                Strings::truncate($listing->getDescription() === '' ? $listing->getSourceCompany() : $listing->getDescription(), 25)
+                Strings::truncate($listing->getDescription() === '' ? strip_tags($listing->getContent()) : $listing->getDescription(), 25)
             ]);
         }
 
