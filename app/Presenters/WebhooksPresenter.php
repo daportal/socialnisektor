@@ -166,7 +166,6 @@ final class WebhooksPresenter extends BasePresenter
 
         $qb->select('l')
             ->from(Listing::class, 'l')
-            ->where($qb->expr()->neq('l.jobtitle', ''))
             ->where($qb->expr()->gte('l.inserted', ':date'))
             ->setParameter('date', $date);
 
@@ -183,8 +182,8 @@ final class WebhooksPresenter extends BasePresenter
                 Strings::truncate(Strings::firstUpper(Strings::lower($listing->getTitle())), 25),
                 $this->link('//Homepage:detail', ['id' => $listing->getId(), 'slug' => $listing->getTitle()]),
                 $this->link('//Webhooks:image', ['id' => $listing->getId()]),
-                Strings::truncate($listing->getJobtitle(), 25),
-                Strings::truncate($listing->getDescription(), 25)
+                Strings::truncate($listing->getJobtitle() ?? $listing->getSourceCompany(), 25),
+                Strings::truncate($listing->getDescription() ?? $listing->getSourceCompany(), 25)
             ]);
         }
 
