@@ -53,7 +53,7 @@ final class WebhooksPresenter extends BasePresenter
                     $box->setFontSize(75);
                     $box->setBox(117, 106, 845, 195);
                     $box->setTextAlign('center', 'top');
-                    $box->draw($listing->getUser()->getCompany());
+                    $box->draw($listing->getUser()->getCompany() === '' ? $listing->getSourceCompany() : $listing->getUser()->getCompany());
 
                     $box = new Box($resource);
                     $box->setFontFace('webfonts/Nunito-Regular.ttf');
@@ -61,7 +61,7 @@ final class WebhooksPresenter extends BasePresenter
                     $box->setFontSize(70);
                     $box->setBox(40, 0, 1000, 1040);
                     $box->setTextAlign('center', 'center');
-                    $box->draw($listing->getTitle());
+                    $box->draw(Strings::trim($listing->getTitle()));
 
                     break;
                 case 2:
@@ -71,7 +71,7 @@ final class WebhooksPresenter extends BasePresenter
                     $box->setFontSize(50);
                     $box->setBox(40, 60, 1000, 1020);
                     $box->setTextAlign('center', 'top');
-                    $box->draw($listing->getTitle());
+                    $box->draw(Strings::trim($listing->getTitle()));
 
                     $options = new QROptions([
                         'outputType' => QRCode::OUTPUT_IMAGE_PNG,
