@@ -166,6 +166,7 @@ final class WebhooksPresenter extends BasePresenter
 
         $qb->select('l')
             ->from(Listing::class, 'l')
+            ->where($qb->expr()->neq('l.jobtitle', ''))
             ->where($qb->expr()->gte('l.inserted', ':date'))
             ->setParameter('date', $date);
 
