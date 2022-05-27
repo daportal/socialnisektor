@@ -43,6 +43,12 @@
                                 </a>
                             </li>
                             <li class="nav-item">
+                                <a class="nav-link {if $active == 'blog'}active{/if}" n:href="Blog:">
+                                    <i class="fal fa-newspaper {if $active == 'blog'}text-primary{else}text-default{/if}"></i>
+                                    <span class="nav-link-text">Blog</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
                                 <a class="nav-link {if $active == 'tfa'}active{/if}" n:href="Dashboard:tfa">
                                     <i class="fal fa-lock-alt {if $active == 'tfa'}text-primary{else}text-default{/if}"></i>
                                     <span class="nav-link-text">2FA setup</span>

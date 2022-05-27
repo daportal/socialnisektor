@@ -1,0 +1,69 @@
+{block content}
+
+<div class="header bg-primary pb-6">
+    <div class="container-fluid">
+        <div class="header-body">
+            <div class="row align-items-center justify-content-between py-4">
+                <div class="col-lg-6 col-7">
+                    <h6 class="h2 text-white d-inline-block mb-0">Blog</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="container-fluid mt--6">
+    <div class="row">
+        <div class="col">
+            <div class="card">
+                <div class="card-header border-0 d-flex align-items-center justify-content-between">
+                    <h3 class="mb-0">Blog</h3>
+                </div>
+                {form edit}
+                    <div class="card-body">
+                        <div class="form-group">
+                            {label slug, class => 'form-label' /}
+                            {input slug, class => 'form-control'}
+                        </div>
+                        <div class="form-group">
+                            {label title, class => 'form-label' /}
+                            {input title, class => 'form-control'}
+                        </div>
+                        <div class="form-group">
+                            {label content, class => 'form-label' /}
+                            {input content, class => 'form-control editor'}
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-primary" type="submit">
+                            Save
+                        </button>
+                    </div>
+                {/form}
+            </div>
+        </div>
+    </div>
+</div>
+
+{/block}
+
+{block scripts}
+    <script src="https://cdn.tiny.cloud/1/wwpy3fwut7ipgqyrm3xe3fuvs1g0unpd39r3gmjjbcv1ckz2/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
+    <script>
+        $(function () {
+            tinymce.init({
+                selector: '.editor',
+                width: '100%',
+                height: 800,
+                plugins: 'print code preview importcss tinydrive searchreplace autolink autosave save directionality visualblocks visualchars fullscreen image link media template codesample table charmap hr pagebreak nonbreaking anchor toc insertdatetime advlist lists wordcount imagetools textpattern noneditable help charmap quickbars emoticons',
+                statusbar: false,
+                menubar: false,
+                toolbar: 'undo redo | formatselect | bold italic | alignleft aligncenter ' +
+                    'alignright alignjustify | bullist numlist outdent indent | removeformat code',
+                language: 'cs',
+                content_css: 'writer'
+            });
+        });
+    </script>
+{/block}

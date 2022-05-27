@@ -1,0 +1,43 @@
+{varType App\Models\Database\Entity\BlogPost[] $blogPosts}
+
+{block title}{_'Blog'}{/block}
+{block desc}
+    {_'Seznam aktualit a článků'}
+{/block}
+
+{block content}
+    <section class="section-header pb-4 pt-7 bg-jobs text-white">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-8 text-center">
+                    <h1 class="display-3 mb-3">{_'Blog'}</h1>
+                    <p class="lead">
+                        {_'Seznam aktualit a článků'}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-soft section-lg pt-5 print-none">
+        <div class="container">
+            <div class="row">
+                {foreach $blogPosts as $blogPost}
+                    <div class="col-12 col-md-6 mb-4">
+                        <div class="card bg-white border-light shadow-soft p-4 rounded">
+                            <div class="card-body p-0">
+                                <a n:href="Blog:detail $blogPost->getSlug()" class="h3 stretched-link">
+                                    {$blogPost->getTitle()}
+                                </a>
+                                <h6 class="text-muted small mt-2">{$blogPost->getCreatedAt()|date:'d. m. Y'}</h6>
+                                <p class="mb-0">
+                                    {$blogPost->getContent()|stripHtml|truncate:150}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                {/foreach}
+            </div>
+        </div>
+    </section>
+{/block}

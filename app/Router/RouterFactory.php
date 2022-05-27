@@ -60,6 +60,11 @@ final class RouterFactory
             ]
         ]);
 
+        $router->addRoute('/blog/<slug>', [
+            'presenter' => 'Blog',
+            'action' => 'detail',
+        ]);
+
         $router->addRoute('/spolecnost/<name>/<ic>', 'Directory:office', $router::ONE_WAY);
 
         $router->addRoute('/advokat-pravnik/<name>/<ic>', [

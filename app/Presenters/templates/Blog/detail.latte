@@ -1,0 +1,33 @@
+{varType App\Models\Database\Entity\BlogPost $blogPost}
+
+{block title}{$blogPost->getTitle()}{/block}
+{block desc}
+    {$blogPost->getContent()|stripHtml|truncate:150}
+{/block}
+
+{block content}
+    <section class="section-header pb-4 pt-7 bg-jobs text-white">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-8 text-center">
+                    <h1 class="display-3 mb-3">{$blogPost->getTitle()}</h1>
+                    <p class="lead">
+                        {$blogPost->getCreatedAt()|date:'d. m. Y'}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-soft section-lg pt-5 print-none">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-8">
+                    {$blogPost->getContent()|noescape}
+
+                    <p class="text-center mt-5"><a n:href="Blog:"><i class="fal fa-arrow-left mr-1"></i> {_'Zpět na seznam článků'}</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+{/block}
