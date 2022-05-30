@@ -153,42 +153,4 @@ final class WebhooksPresenter extends BasePresenter
         die;
     }
 
-    public function actionAds()
-    {
-        $header = ['Job ID', 'Title', 'Final URL', 'Image URL', 'Subtitle', 'Description'];
-
-        $csv = Writer::createFromString();
-        $csv->insertOne($header);
-
-        $date = new \DateTime();
-        $date->sub(new \DateInterval('P45D'));
-
-        $qb = $this->entityManager->createQueryBuilder();
-
-        $qb->select('l')
-            ->from(Listing::class, 'l')
-            ->where($qb->expr()->gte('l.inserted', ':date'))
-            ->setParameter('date', $date);
-
-        $listings = $qb->getQuery()->getResult();
-
-        /** @var Listing $listing */
-        foreach ($listings as $listing) {
-            if (!$listing->getUser()->isVerified()) {
-                continue;
-            }
-
-            $csv->insertOne([
-                $listing->getId(),
-                Strings::truncate(Strings::firstUpper(Strings::lower(Strings::trim($listing->getTitle()))), 90),
-                $this->link('//Homepage:detail', ['id' => $listing->getId(), 'slug' => $listing->getTitle()]),
-                $this->link('//Webhooks:image', ['id' => $listing->getId()]),
-                Strings::truncate($listing->getJobtitle() === '' ? $listing->getSourceCompany() : $listing->getJobtitle(), 90),
-                Strings::truncate($listing->getDescription() === '' ? html_entity_decode(strip_tags($listing->getContent())) : $listing->getDescription(), 90)
-            ]);
-        }
-
-        $this->sendResponse(new TextResponse($csv->toString()));
-    }
-
 }
