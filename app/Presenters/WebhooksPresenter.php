@@ -12,6 +12,7 @@ use chillerlan\QRCode\QROptions;
 use GDText\Box;
 use GDText\Color;
 use League\Csv\Writer;
+use Nette\Application\Responses\FileResponse;
 use Nette\Application\Responses\TextResponse;
 use Nette\DI\Attributes\Inject;
 use Nette\Http\IResponse;
@@ -187,7 +188,9 @@ final class WebhooksPresenter extends BasePresenter
             ]);
         }
 
-        $this->sendResponse(new TextResponse($csv->toString()));
+        $csv->output('ads.csv');
+
+        $this->sendResponse(new FileResponse('ads.csv', 'ads.csv', 'text/csv', false));
     }
 
 }
