@@ -161,7 +161,7 @@ final class WebhooksPresenter extends BasePresenter
         $csv->insertOne($header);
 
         $date = new \DateTime();
-        $date->sub(new \DateInterval('P60D'));
+        $date->sub(new \DateInterval('P30D'));
 
         $qb = $this->entityManager->createQueryBuilder();
 
