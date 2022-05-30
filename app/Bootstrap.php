@@ -13,7 +13,7 @@ class Bootstrap
     {
         $configurator = new Configurator;
 
-        $ips = ['89.177.166.66', '213.29.241.59'];
+        $ips = ['78.45.210.151', '213.29.241.59'];
 
         if (
             isset($_SERVER['HTTP_X_FORWARDED_FOR']) &&
