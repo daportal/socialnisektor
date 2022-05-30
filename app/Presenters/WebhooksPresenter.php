@@ -161,7 +161,7 @@ final class WebhooksPresenter extends BasePresenter
         $csv->insertOne($header);
 
         $date = new \DateTime();
-        $date->sub(new \DateInterval('P30D'));
+        $date->sub(new \DateInterval('P45D'));
 
         $qb = $this->entityManager->createQueryBuilder();
 
@@ -188,9 +188,7 @@ final class WebhooksPresenter extends BasePresenter
             ]);
         }
 
-        $csv->output('ads.csv');
-
-        $this->sendResponse(new FileResponse('ads.csv', 'ads.csv', 'text/csv', false));
+        $this->sendResponse(new TextResponse($csv->toString()));
     }
 
 }
