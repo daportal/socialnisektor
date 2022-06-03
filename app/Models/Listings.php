@@ -27,10 +27,10 @@ final class Listings
     public const TYPES = [
         1 => 'Právníci',
         2 => 'Advokacie',
+        0 => 'Ostatní',
         3 => 'Notářství',
         4 => 'Exekutoři',
         5 => 'Soudnictví',
-        0 => 'Ostatní',
     ];
 
     public const TYPES_LONG = [
