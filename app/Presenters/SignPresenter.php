@@ -655,7 +655,7 @@ Jakub Mocek, PravniPozice.cz';
 
         unset($values->image);
         $user->setCompany($values->company);
-        $user->setIc($values->ic);
+        $user->setIc((string)$values->ic);
         $user->setStreet($values->street);
         $user->setCity($values->city);
         $user->setZip($values->zip);
