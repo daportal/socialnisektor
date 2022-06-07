@@ -389,3 +389,12 @@
 .instagram {
   background: linear-gradient(42deg, #FFD522 -10.92%, #F1000B 48.02%, #B900B3 106.81%);
 }
+
+.instagram-mobile {
+  position: absolute;
+  left: 0;
+  bottom: -40px;
+  width: 100%;
+  font-weight: bold;
+  padding: 7px 0px;
+}

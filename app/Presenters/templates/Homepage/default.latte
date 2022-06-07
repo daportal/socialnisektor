@@ -3,7 +3,7 @@
 {block title}{if isset($activeRegion) && $activeRegion !== false}Nabídky práce {$regions[$activeRegion]} - {/if}Pracovní portál pro advokáty, notáře, koncipienty a další profese z oblasti práva{/block}
 
 {block content}
-    <section class="section section-lg pt-7 pb-5 bg-soft">
+    <section class="section section-lg pt-8 pb-5 bg-soft">
         <div class="container z-2">
             <div class="row mt-0 mt-md-0 mb-3 mb-md-4" data-masonry='{"percentPosition": true }'>
                 {foreach App\Models\Listings::TYPES as $key => $type}
