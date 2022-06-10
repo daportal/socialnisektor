@@ -70,7 +70,6 @@ nettrine.migrations:
 	versionsOrganization: null
 
 services:
-	- App\Models\UnleashContextProvider
 	- App\Models\Notifications
 	- App\Models\Chatwoot
 	elsa: App\Models\Scrapers\Elsa
@@ -86,7 +85,6 @@ services:
 	mailer: App\Models\Mailer
 	translator: App\Models\Translator
 	googleMaps: App\Models\GoogleMaps(%google.maps%)
-	unleash: App\Models\Unleash::create(@App\Models\UnleashContextProvider)
 	router: App\Router\RouterFactory::createRouter
 	-
 	    factory: App\Models\AdminAuthenticator

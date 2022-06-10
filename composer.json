@@ -32,7 +32,6 @@
 		"spatie/icalendar-generator": "^2.3",
 		"stil/gd-text": "^1.1",
 		"chillerlan/php-qrcode": "^4.3",
-		"unleash/client": "^1.2",
 		"symfony/cache": "^6.0",
 		"wildbit/postmark-php": "^4.0",
 		"guzzlehttp/guzzle": "^7.0",

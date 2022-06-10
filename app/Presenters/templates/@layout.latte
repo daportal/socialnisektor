@@ -59,6 +59,11 @@
 								<span class="fal fa-clipboard-list fa-lg"></span><br>{_'Nabídky'}
 							</a>
 						</li>
+						<li class="nav-item animate-up-2">
+							<a n:href="Homepage:dotaznik" class="nav-link text-center pb-4 pb-sm-0 pt-sm-2 {if $active === 'dotaznik'}active{/if}">
+								<span class="fal fa-file-signature fa-lg"></span><br>{_'Dotazník'}
+							</a>
+						</li>
 						{*}
 						<li class="nav-item d-flex align-items-center">
 							<a class="btn btn-md btn-neutral animate-up-2 d-inline-flex align-items-center py-1 px-2" href="https://www.instagram.com/pravnipozice.cz/" target="_blank">
@@ -139,8 +144,8 @@
 							{_'Nabídky práce pro právníky'}
 						</p>
 						<div class="mb-3">
-							<a href="https://www.instagram.com/pravnipozice.cz/" target="_blank" class="mr-2"><i class="fab fa-instagram-square fa-3x"></i></a>
-							<a href="https://www.facebook.com/juristic.jobs" target="_blank"><i class="fab fa-facebook-square fa-3x"></i></a>
+							<a href="https://www.instagram.com/pravnipozice.cz/" target="_blank" class="mr-2"><i class="fab fa-instagram-square fa-3x"></i><span class="sr-only">Instagram</span></a>
+							<a href="https://www.facebook.com/juristic.jobs" target="_blank"><i class="fab fa-facebook-square fa-3x"></i><span class="sr-only">Facebook</span></a>
 						</div>
 					</div>
 					<div class="col-12 col-sm-6 col-lg-4 mb-4 mb-lg-0 text-left">
@@ -189,7 +194,6 @@
 	<script src="https://nette.github.io/resources/js/3/netteForms.min.js"></script>
 	<script src="{$basePath}/js/jquery.min.js"></script>
 	<script src="{$basePath}/js/bootstrap.bundle.min.js"></script>
-	{*}<script src="{$basePath}/js/js.cookie.js"></script>{*}
 	<script src="{$basePath}/js/nette.ajax.js"></script>
 	<script src="{$basePath}/js/headroom.js/dist/headroom.min.js"></script>
 	<script src="{$basePath}/js/front.js?v={$version}"></script>

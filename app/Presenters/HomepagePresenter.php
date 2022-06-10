@@ -41,6 +41,11 @@ final class HomepagePresenter extends BasePresenter
         $this->getSession('paginator')->page = $this->paginator->getPage();
     }
 
+    public function renderDotaznik()
+    {
+        $this->template->active = 'dotaznik';
+    }
+
     public function renderDefault()
     {
         $this->template->types = Listings::TYPES;

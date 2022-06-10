@@ -17,7 +17,6 @@ use App\Models\Translator;
 use Nette\Application\UI\Presenter;
 use Nette\DI\Attributes\Inject;
 use Nette\Security\Passwords;
-use Unleash\Client\Unleash;
 
 abstract class BasePresenter extends Presenter
 {
@@ -47,9 +46,6 @@ abstract class BasePresenter extends Presenter
     public Fakturoid $fakturoid;
 
     #[Inject]
-    public Unleash $unleash;
-
-    #[Inject]
     public EntityManager $entityManager;
 
     #[Inject]
@@ -72,7 +68,7 @@ abstract class BasePresenter extends Presenter
         $latte = $this->template->getLatte();
         $this->cdn->injectMacros($latte);
 
-        $this->template->pushEnabled = $this->unleash->isEnabled('push-notifications');
+        $this->template->pushEnabled = false;
         $this->template->pushNotifications = $this->getSession('push')->state;
     }
 
