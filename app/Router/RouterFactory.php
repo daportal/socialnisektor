@@ -19,6 +19,7 @@ final class RouterFactory
 
         $router->addRoute('sitemap.xml', 'Sitemap:default');
 
+        $router->addRoute('/dotaznik', 'Homepage:dotaznik');
         $router->addRoute('/pricing', 'Homepage:pricing');
         $router->addRoute('/terms', 'Homepage:terms');
         $router->addRoute('/cookies', 'Homepage:cookies');
