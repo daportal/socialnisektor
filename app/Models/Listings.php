@@ -27,7 +27,7 @@ final class Listings
     public const TYPES = [
         1 => 'Právníci',
         2 => 'Advokacie',
-        0 => 'Ostatní',
+        0 => 'Brigády a ostatní',
         3 => 'Notářství',
         4 => 'Exekutoři',
         5 => 'Soudnictví',
@@ -39,7 +39,7 @@ final class Listings
         3 => 'Notářství (notář, notářský koncipient, notářský kandidát, tajemník)',
         4 => 'Exekutoři (exekutor, exekutorský koncipient, exekutorský kandidát)',
         5 => 'Soudnictví (soudce, justiční kandidát, asistent soudce)',
-        0 => 'Ostatní (administrativa, jiné)',
+        0 => 'Brigády a ostatní (studenti, výpomoc, administrativa, jiné)',
     ];
 
     public const REGIONS = [

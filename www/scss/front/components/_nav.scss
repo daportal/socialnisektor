@@ -74,8 +74,11 @@
     .nav-link { 
     	padding: $nav-pills-padding-y $nav-pills-padding-x;
         transition: $transition-base;
-        box-shadow:$nav-link-shadow;
+        box-shadow: $box-shadow-sm;
         border:$nav-pills-border-width solid $nav-pills-border-color;
+        background: white;
+        font-size: 0.9rem;
+        font-weight: $font-weight-bold;
 
         &.avatar-link{
             border:0;
@@ -91,6 +94,7 @@
         color: $nav-pills-link-active-color;
         background-color: $nav-pills-link-active-bg;
         border-color:$nav-pills-link-active-color;
+        font-weight: $font-weight-bolder;
     }
 
     &.rounded{
@@ -132,11 +136,7 @@
 }
 
 @include media-breakpoint-down(sm) {
-    .nav-pills:not(.nav-pills-circle) {
-        .nav-item {
-            padding-right: 0;
-        }
-    }
+
 } 
 
 
