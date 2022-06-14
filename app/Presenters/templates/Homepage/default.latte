@@ -5,17 +5,17 @@
 {block content}
     <section class="section section-lg pt-7 pt-md-8 pb-5 bg-soft">
         <div class="container z-2 d-md-none">
-            <ul class="nav nav-pills my-3">
+            <ul class="nav nav-pills my-3">{dump $shown}
                 {foreach App\Models\Listings::TYPES as $key => $type}
                 <li class="nav-item">
-                    <a class="nav-link d-inline-flex align-items-center {first}active{/first}" href="#listings-{$key}" data-toggle="tab">{$type} <span class="badge badge-primary ml-2">{$counts[$key]}</span></a>
+                    <a class="nav-link d-inline-flex align-items-center {if $shown === $key}active{/if}" href="#listings-{$key}" data-type="{$key}" data-toggle="tab">{$type} <span class="badge badge-primary ml-2">{$counts[$key]}</span></a>
                 </li>
                 {/foreach}
             </ul>
 
             <div class="tab-content" id="listings">
             {foreach App\Models\Listings::TYPES as $key => $type}
-                <div class="tab-pane fade {if $iterator->isFirst()}show active{/if}" id="listings-{$key}">
+                <div class="tab-pane fade {if $shown === $key}show active{/if}" id="listings-{$key}">
                     {if count($listings[$key]) === 0}
                         <p class="mt-4 text-center font-small"><i class="fal fa-comment-alt-times mr-1"></i> Žádné aktuální nabídky. Můžete si zobrazit <a n:href="archive $key, $type">archiv nabídek</a>.</p>
                     {/if}
@@ -120,6 +120,12 @@
                 e.preventDefault();
 
                 window.location = $(this).data('href');
+            });
+
+            $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+                const url = new URL(window.location);
+                url.searchParams.set('type', e.target.dataset['type']);
+                window.history.pushState({}, '', url);
             });
 
             setInterval(function () {

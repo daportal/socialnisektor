@@ -46,9 +46,10 @@ final class HomepagePresenter extends BasePresenter
         $this->template->active = 'dotaznik';
     }
 
-    public function renderDefault()
+    public function renderDefault(int $type = 1)
     {
         $this->template->types = Listings::TYPES;
+        $this->template->shown = $type;
 
         foreach (Listings::TYPES as $key => $type) {
             if ($key === '') $key = null;
