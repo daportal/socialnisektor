@@ -5,7 +5,7 @@
 {block content}
     <section class="section section-lg pt-7 pt-md-8 pb-5 bg-soft">
         <div class="container z-2 d-md-none">
-            <ul class="nav nav-pills my-3">{dump $shown}
+            <ul class="nav nav-pills my-3">
                 {foreach App\Models\Listings::TYPES as $key => $type}
                 <li class="nav-item">
                     <a class="nav-link d-inline-flex align-items-center {if $shown === $key}active{/if}" href="#listings-{$key}" data-type="{$key}" data-toggle="tab">{$type} <span class="badge badge-primary ml-2">{$counts[$key]}</span></a>
