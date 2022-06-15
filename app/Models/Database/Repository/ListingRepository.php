@@ -76,4 +76,17 @@ class ListingRepository extends AbstractRepository
         return $qb->getQuery()->getResult();
     }
 
+    public function findExpired()
+    {
+        $qb = $this->getEntityManager()->createQueryBuilder();
+
+        $qb->select('l')
+            ->from(Listing::class, 'l')
+            ->andWhere($qb->expr()->isNotNull('l.promoted'))
+            ->andWhere($qb->expr()->lt('l.promoted', ':date'))
+            ->setParameter('date', new DateTime());
+
+        return $qb->getQuery()->getResult();
+    }
+
 }

@@ -41,4 +41,15 @@ final class Mailchimp
 		}
 	}
 
+    public function setExpired(string $email): void
+    {
+        try {
+            $this->client->lists->createSegmentMember('2e2d0d92fc', '6250349', [
+                'email_address' => $email
+            ]);
+        } catch (Throwable $ex) {
+            Debugger::log($ex->getMessage(), ILogger::CRITICAL);
+        }
+    }
+
 }

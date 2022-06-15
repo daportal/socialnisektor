@@ -102,6 +102,7 @@ final class Listings
         private Authenticator $authenticator,
         private User $user,
         private Mailer $mailer,
+        private Mailchimp $mailchimp,
         private Settings $settings,
         private Cdn $cdn,
         private LinkGenerator $linkGenerator
@@ -287,6 +288,19 @@ final class Listings
         }
 
         $this->cdn->upload('ads.csv', $csv->toString(), 'text/csv');
+    }
+
+    public function expired(): void
+    {
+        /** @var Listing[] $expired */
+        $expired = $this->entityManager->getListingsRepository()->findExpired();
+
+        foreach ($expired as $listing) {
+            $this->mailchimp->setExpired($listing->getUser()->getEmail());
+            $listing->setPromoted(null);
+        }
+
+        $this->entityManager->flush();
     }
 
 }

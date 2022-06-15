@@ -17,7 +17,7 @@
             {foreach App\Models\Listings::TYPES as $key => $type}
                 <div class="tab-pane fade {if $shown === $key}show active{/if}" id="listings-{$key}">
                     {if count($listings[$key]) === 0}
-                        <p class="mt-4 text-center font-small"><i class="fal fa-comment-alt-times mr-1"></i> Žádné aktuální nabídky. Můžete si zobrazit <a n:href="archive $key, $type">archiv nabídek</a>.</p>
+                        <p class="mt-4 text-center font-small"><i class="fal fa-comment-alt-times mr-1"></i> Žádné promované nabídky. Můžete si zobrazit <a n:href="archive $key, $type">všechny inzeráty</a>.</p>
                     {/if}
 
                     <div class="card bg-white border-light shadow-sm rounded mb-5">
@@ -64,7 +64,7 @@
                                 </a>
 
                                 {if count($listings[$key]) === 0}
-                                    <p class="mt-4 font-small"><i class="fal fa-comment-alt-times mr-1"></i> Žádné aktuální nabídky. Můžete si zobrazit <a n:href="archive $key, $type">archiv nabídek</a>.</p>
+                                    <p class="mt-4 font-small"><i class="fal fa-comment-alt-times mr-1"></i> Žádné promované nabídky. Můžete si zobrazit <a n:href="archive $key, $type">všechny inzeráty</a>.</p>
                                 {/if}
                             </div>
                             <div class="list-group list-group-flush px-3">
