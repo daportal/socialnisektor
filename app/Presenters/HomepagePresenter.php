@@ -143,6 +143,7 @@ final class HomepagePresenter extends BasePresenter
             $this->error();
         }
 
+        $this->template->count = $this->entityManager->getListingsRepository()->countByType($listing->getType());
         $this->template->expired = (new DateTime())->sub(new \DateInterval('P3M'));
     }
 

@@ -33,7 +33,7 @@
                 </div>
                 <div class="col-12">
                     <p class="text-center mb-0">
-                        <a n:href="Homepage:" class="btn btn-sm btn-outline-white"><i class="fal fa-arrow-circle-left mr-2"></i> {_'Zpět na výpis'}</a>
+                        <a n:href="Homepage:archive $listing->getType(), App\Models\Listings::TYPES[$listing->getType()]" class="btn btn-sm btn-outline-white"><i class="fal fa-arrow-circle-left mr-2"></i> Zobrazit dalších <strong>{$count}</strong> z kategorie <strong>{App\Models\Listings::TYPES[$listing->getType()]}</strong></a>
                     </p>
                 </div>
             </div>
