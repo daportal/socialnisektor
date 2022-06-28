@@ -29,16 +29,14 @@ final class Listings
         2 => 'Advokacie',
         0 => 'Studenti',
         3 => 'Notářství',
-        4 => 'Exekutoři',
-        5 => 'Soudnictví',
+        4 => 'Soudnictví a exekutoři',
     ];
 
     public const TYPES_LONG = [
         1 => 'Právníci (firemní, veřejná a státní správa)',
         2 => 'Advokacie (advokáti, koncipienti, odborná praxe)',
         3 => 'Notářství (notář, notářský koncipient, notářský kandidát, tajemník)',
-        4 => 'Exekutoři (exekutor, exekutorský koncipient, exekutorský kandidát)',
-        5 => 'Soudnictví (soudce, justiční kandidát, asistent soudce)',
+        4 => 'Soudnictví a exekutoři (justiční kandidát, asistent soudce, exekutorský koncipient, exekutorský kandidát)',
         0 => 'Studenti (studenti, brigády, praxe, stáže)',
     ];
 
