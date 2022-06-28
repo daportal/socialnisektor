@@ -290,6 +290,11 @@ final class Listings
 
     public function expired(): void
     {
+        $this->database->table('listings')->where([
+            'inserted <= ?' => (new DateTime())->sub(new DateInterval('P2M')),
+            'source_name' => 'jobs.juristic.cz'
+        ])->delete();
+
         /** @var Listing[] $expired */
         $expired = $this->entityManager->getListingsRepository()->findExpired();
 
