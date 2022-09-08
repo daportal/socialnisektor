@@ -477,8 +477,8 @@ Jakub Mocek, PravniPozice.cz';
             $this->redirect('Sign:dashboard');
         } else {
             try {
-                $this->mailchimp->addContact($values->email, $values->place, 'zamestnavatel');
                 $id = $this->listings->create($values);
+                $this->mailchimp->addContact($values->email, $values->place, 'zamestnavatel');
             } catch (UniqueConstraintViolationException) {
                 $this->flashMessage('Tento email je již přiřazen k uživatelskému účtu, pro vytvoření nového inzerátu se prosím přihlašte.', 'danger');
                 $this->redirect('this');
