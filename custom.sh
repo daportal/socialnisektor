@@ -5,11 +5,20 @@
 echo "" > /app/config/local.neon
 echo "parameters:" >> /app/config/local.neon
 echo "  recaptcha:" >> /app/config/local.neon
-echo "    siteKey: '$siteKey'" >> /app/config/local.neon
-echo "    secretKey: '$secretKey'" >> /app/config/local.neon
+echo "    siteKey: '$recaptcha_siteKey'" >> /app/config/local.neon
+echo "    secretKey: '$recaptcha_secretKey'" >> /app/config/local.neon
 echo "  fakturoid:" >> /app/config/local.neon
 echo "    key: 'e8eb710a7fbeb2e06f6a6342bf97e421b5cc0d74'" >> /app/config/local.neon
 echo "    slug: 'testamentor'" >> /app/config/local.neon
+echo "  spaces:" >> /app/config/local.neon
+echo "    bucket: 'verejnasfera-cz'" >> /app/config/local.neon
+echo "    endpoint: 'https://ams3.digitaloceanspaces.com'" >> /app/config/local.neon
+echo "    key: 'EWOEGTTZ36OFGHWVF4I3'" >> /app/config/local.neon
+echo "    secret: '35qj7LlDAH8ZZ76QEE4vg4wKtRaK3ynGMNbNqH9sEMQ'" >> /app/config/local.neon
+echo "    region: 'ams3'" >> /app/config/local.neon
+echo "    cdn_bucket: 'ventuco-europe'" >> /app/config/local.neon
+echo "  google:" >> /app/config/local.neon
+echo "    maps: 'AIzaSyBPkjrWGCcpQU4A91t1746ILmIP4gorzJc'" >> /app/config/local.neon
 echo "" >> /app/config/local.neon
 echo "database:" >> /app/config/local.neon
 echo "  dsn: 'mysql:host=$db_host;dbname=$db_name'" >> /app/config/local.neon
