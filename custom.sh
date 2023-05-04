@@ -26,7 +26,7 @@ echo "  google:" >> /app/config/local.neon
 echo "    maps: 'AIzaSyBPkjrWGCcpQU4A91t1746ILmIP4gorzJc'" >> /app/config/local.neon
 echo "" >> /app/config/local.neon
 echo "database:" >> /app/config/local.neon
-echo "  dsn: 'mysql:host=$db_host;dbname=$db_name'" >> /app/config/local.neon
+echo "  dsn: 'mysql:host=$db_host:$db_port;dbname=$db_name'" >> /app/config/local.neon
 echo "  user: '$db_user'" >> /app/config/local.neon
 echo "  password: '$db_password'" >> /app/config/local.neon
 echo "  options:" >> /app/config/local.neon
