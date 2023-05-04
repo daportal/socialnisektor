@@ -2,21 +2,21 @@
 
 #localedef -v -c -i cs_CZ -f UTF-8 cs_CZ.UTF-8
 
-echo "" > /app/app/config/local.neon
-echo "parameters:" >> /app/app/config/local.neon
-echo "  recaptcha:" >> /app/app/config/local.neon
-echo "    siteKey: '$siteKey'" >> /app/app/config/local.neon
-echo "    secretKey: '$secretKey'" >> /app/app/config/local.neon
-echo "  fakturoid:" >> /app/app/config/local.neon
-echo "    key: 'e8eb710a7fbeb2e06f6a6342bf97e421b5cc0d74'" >> /app/app/config/local.neon
-echo "    slug: 'testamentor'" >> /app/app/config/local.neon
-echo "" >> /app/app/config/local.neon
-echo "database:" >> /app/app/config/local.neon
-echo "  dsn: 'mysql:host=$db_host;dbname=$db_name'" >> /app/app/config/local.neon
-echo "  user: '$db_user'" >> /app/app/config/local.neon
-echo "  password: '$db_password'" >> /app/app/config/local.neon
-echo "  options:" >> /app/app/config/local.neon
-echo "    lazy: false" >> /app/app/config/local.neon
+echo "" > /app/config/local.neon
+echo "parameters:" >> /app/config/local.neon
+echo "  recaptcha:" >> /app/config/local.neon
+echo "    siteKey: '$siteKey'" >> /app/config/local.neon
+echo "    secretKey: '$secretKey'" >> /app/config/local.neon
+echo "  fakturoid:" >> /app/config/local.neon
+echo "    key: 'e8eb710a7fbeb2e06f6a6342bf97e421b5cc0d74'" >> /app/config/local.neon
+echo "    slug: 'testamentor'" >> /app/config/local.neon
+echo "" >> /app/config/local.neon
+echo "database:" >> /app/config/local.neon
+echo "  dsn: 'mysql:host=$db_host;dbname=$db_name'" >> /app/config/local.neon
+echo "  user: '$db_user'" >> /app/config/local.neon
+echo "  password: '$db_password'" >> /app/config/local.neon
+echo "  options:" >> /app/config/local.neon
+echo "    lazy: false" >> /app/config/local.neon
 #echo "    PDO::MYSQL_ATTR_INIT_COMMAND: \"set sql_mode = ''\"" >> /app/app/config/local.neon
 
 #sed -i "s/root.*/root   \/data\/www\/default\/www;/" /etc/nginx/hosts.d/default.conf

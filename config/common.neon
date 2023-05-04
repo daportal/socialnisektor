@@ -92,8 +92,4 @@ services:
 
 scheduler:
     jobs:
-        elsa: { cron: '0 4 * * *', callback: [ @elsa, scrape ] }
-        cuni: { cron: '0 3 * * *', callback: [ @cuni, scrape ] }
-        juristic: { cron: '0 2 * * *', callback: [ @juristic, scrape ] }
-        listings: { cron: '0 */1 * * *', callback: [ @listings, generate ] }
         expired: { cron: '15 */1 * * *', callback: [ @listings, expired ] }
