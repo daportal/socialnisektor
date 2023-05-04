@@ -1,5 +1,5 @@
 // Global settings
-$enable-caret:              true; 
+$enable-caret:              true;
 $enable-rounded:            true;
 $enable-shadows:            true;
 $enable-gradients:          false;
@@ -8,9 +8,9 @@ $enable-grid-classes:       true;
 $enable-print-styles:       true;
 
 // Color scheme
-$default:       #3872d0;
-$primary:       #3872d0;
-$secondary:     #EE5050;
+$default:       #31316A;
+$primary:       #31316A;
+$secondary:     #e79821;
 $tertiary:      #05A677;
 $quaternary:    #fbf6f0;
 
@@ -22,7 +22,7 @@ $pink:    #f3a4b5;
 $red:     #FA5252;
 $orange:  #FF9F89;
 $brown:   #b9a084;
-$yellow:  #f5b759;
+$yellow:  #e79821;
 $green:   #05A677;
 $teal:    #1E90FF;
 $cyan:    #63b1bd;
@@ -34,11 +34,11 @@ $gray-200: #f4f6fc;
 $gray-300: #F0F3F6;
 $gray-400: #eaedf2;
 $gray-500: #b1bcce;
-$gray-600: #93a5be;   
-$gray-700: #66799e;   
-$gray-800: #506690;   
+$gray-600: #93a5be;
+$gray-700: #66799e;
+$gray-800: #506690;
 $gray-900: #4A5073;
-$dark    : #0d1431; 
+$dark    : #0d1431;
 $black   : #24262b;
 
 $grays: ();
@@ -130,7 +130,7 @@ $brand-colors: map-merge((
   "twitch":       $twitch,
   "paypal":       $paypal,
   "behance":      $behance,
-  "reddit" :      $reddit,  
+  "reddit" :      $reddit,
   "github":       $github
 ), $brand-colors);
 
@@ -162,11 +162,11 @@ $section-colors: map-merge((
   "gray":         $gray-400,
   "white":        $white,
   "dark":         $dark,
-  "black":        $black 
+  "black":        $black
 ), $section-colors);
 
 // Links
-$link-color:                $primary;
+$link-color:                $purple;
 $link-decoration:           none;
 $link-hover-color:          darken($link-color, 10%);
 $link-hover-decoration:     none;
@@ -290,7 +290,7 @@ $headings-margin-bottom:      ($spacer / 2);
 $headings-font-family:        inherit;
 $headings-font-weight:        $font-weight-bold;
 $headings-color:              $black;
-$headings-line-height:        1.3; 
+$headings-line-height:        1.3;
 
 $heading-letter-spacing:      .025em;
 $heading-font-size:           .95rem;
@@ -309,7 +309,7 @@ $heading-section-text-transform:      uppercase;
 
 //Large text size
 
-$display-large-text:   $font-size-base * 5;  
+$display-large-text:   $font-size-base * 5;
 
 // Display headings
 $display1-size:               4rem;
@@ -367,9 +367,9 @@ $icon-shape-xs:         2rem;
 $icon-shape-sm:         3rem;
 $icon-shape-lg:         5.5rem;
 $icon-shape-img:        5.5rem;
-$icon-shape-bordered:   5rem; 
+$icon-shape-bordered:   5rem;
 $icon-size:             2rem;
-$icon-size-xs:          .875rem; 
+$icon-size-xs:          .875rem;
 $icon-size-sm:          1.25rem;
 $icon-size-md:          1.875rem;
 $icon-size-lg:          2.75rem;
@@ -545,7 +545,7 @@ $input-group-addon-focus-border-color:        $gray-200;
 
 $custom-control-gutter:                 1.75rem;
 $custom-control-spacer-x:               1rem;
-$custom-control-line-height:            1; 
+$custom-control-line-height:            1;
 $custom-control-indicator-size:         1.25rem;
 
 $custom-control-bg:                     $gray-300;
@@ -575,7 +575,7 @@ $custom-control-label-disabled-color:           $gray-600;
 
 $custom-checkbox-bg:                            $gray-300;
 $custom-checkbox-checked-bg:                    theme-color("primary");
-$custom-checkbox-disabled-checked-bg:           rgba(theme-color("primary"), .7); 
+$custom-checkbox-disabled-checked-bg:           rgba(theme-color("primary"), .7);
 $custom-checkbox-indicator-border-radius:       $border-radius-sm;
 $custom-checkbox-indicator-border-width:        $border-width-md;
 $custom-checkbox-indicator-icon-checked:        $font-awesome-5  ;
@@ -615,7 +615,7 @@ $noui-target-thickness:           5px;
 $noui-target-border-radius:       5px;
 $noui-target-border-color:        0;
 $noui-target-box-shadow:          inset $box-shadow-sm;
-$noui-box-shadow:                 $box-shadow-sm;         
+$noui-box-shadow:                 $box-shadow-sm;
 $noui-slider-connect-bg:          $primary;
 $noui-slider-connect-disabled-bg: $gray-100;
 $noui-handle-width:               15px;
@@ -839,7 +839,7 @@ $pagination-disabled-border-color:  $gray-300;
 
 $card-spacer-y:                     1.25rem;
 $card-spacer-x:                     1.5rem;
-$card-social-padding:               .25rem .375rem; 
+$card-social-padding:               .25rem .375rem;
 $card-border-width:                 $border-width;
 $card-border-radius:                $border-radius;
 $card-border-color:                 rgba($gray-100, .05);
@@ -874,7 +874,7 @@ $timeline-spacer-x:                 2.75rem;
 $step-number-size:                  12rem;
 $step-shape-size:                   7rem;
 $step-border-width:                 $border-width-md;
-$step-icon-size:                    $icon-size-xl; 
+$step-icon-size:                    $icon-size-xl;
 
 // Tooltips
 $tooltip-font-size:                 $font-size-sm;

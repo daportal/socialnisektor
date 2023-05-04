@@ -37,7 +37,7 @@
 		"guzzlehttp/guzzle": "^7.0",
 		"kreait/firebase-php": "^6.0",
 		"nettrine/orm": "^0.8.3",
-		"nettrine/dbal": "^0.7.1",
+		"nettrine/dbal": "^v0.8.1",
 		"nettrine/cache": "^0.3.0",
 		"contributte/console": "^0.9.2",
 		"nettrine/migrations": "^0.8.0",
@@ -56,5 +56,10 @@
 	"autoload": {
 		"classmap": ["app/Bootstrap.php"]
 	},
-	"minimum-stability": "stable"
+	"minimum-stability": "stable",
+	"config": {
+		"platform": {
+			"php": "8.1"
+		}
+	}
 }

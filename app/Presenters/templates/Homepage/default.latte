@@ -1,98 +1,53 @@
 {varType App\Models\Database\Entity\Listing[][] $listings}
 
-{block title}{if isset($activeRegion) && $activeRegion !== false}Nabídky práce {$regions[$activeRegion]} - {/if}Pracovní portál pro advokáty, notáře, koncipienty a další profese z oblasti práva{/block}
+{block title}{if $shown}Nabídky práce kraj {$shown->value} - {/if}{_'Pracovní portál pro advokáty, notáře, koncipienty a další profese z oblasti práva'}{/block}
 
 {block content}
-    <section class="section section-lg pt-7 pt-md-8 pb-5 bg-soft">
-        <div class="container z-2 d-md-none">
+    <section class="section section-lg pt-7 pt-md-7 pb-5 bg-soft">
+        <div class="container z-2">
             <ul class="nav nav-pills my-3">
-                {foreach App\Models\Listings::TYPES as $key => $type}
-                <li class="nav-item">
-                    <a class="nav-link d-inline-flex align-items-center {if $shown === $key}active{/if}" href="#listings-{$key}" data-type="{$key}" data-toggle="tab">{$type} <span class="badge badge-primary ml-2">{$counts[$key]}</span></a>
+                {foreach App\Models\Database\Entity\ListingPlace::cases() as $place}
+                <li class="nav-item mb-3">
+                    <a class="nav-link d-inline-flex align-items-center {if $shown->name === $place->name}active{/if}" href="#listings-{$place->name}" data-type="{$place->name}" data-toggle="tab">{$place->value} <span class="badge badge-primary ml-2">{$counts[$place->name]}</span></a>
                 </li>
                 {/foreach}
             </ul>
 
             <div class="tab-content" id="listings">
-            {foreach App\Models\Listings::TYPES as $key => $type}
-                <div class="tab-pane fade {if $shown === $key}show active{/if}" id="listings-{$key}">
-                    {if count($listings[$key]) === 0}
-                        <p class="mt-4 text-center font-small"><i class="fal fa-comment-alt-times mr-1"></i> Žádné promované nabídky. Můžete si zobrazit <a n:href="archive $key, $type">všechny inzeráty</a>.</p>
+            {foreach App\Models\Database\Entity\ListingPlace::cases() as $place}
+                <div class="tab-pane fade {if $shown->name === $place->name}show active{/if}" id="listings-{$place->name}">
+                    {if count($listings[$place->name]) === 0}
+                        <p class="mt-4 text-center font-small"><i class="fal fa-comment-alt-times mr-1"></i> Žádné promované nabídky. Můžete si zobrazit <a n:href="archive $place->name">všechny inzeráty</a>.</p>
                     {/if}
 
-                    <div class="card bg-white border-light shadow-sm rounded mb-5">
-                        <div class="list-group list-group-flush px-3">
-                        {foreach $listings[$key] as $listing}
-                            <a n:href="Homepage:detail $listing->getTitle(), $listing->getId()" class="list-group-item list-group-item-action">
-                                <h2 class="h6 mb-0">{$listing->getTitle()}</h2>
+                    <div class="row mt-0 mt-md-0 mb-3 mb-md-4" data-masonry='{"percentPosition": true }'>
+                        {foreach $listings[$place->name] as $listing}
+                            <div class="col-lg-4">
+                                <a n:href="Homepage:detail $listing->getTitle(), $listing->getId()" class="card bg-white border-light shadow-sm rounded mb-5">
+                                    <h2 class="h6 mb-0">{$listing->getTitle()}</h2>
 
-                                <div class="mb-2 mt-1 d-flex">
-                                    <span class="badge badge-secondary mr-1"><i class="fal fa-map-marker-alt"></i> {$listing->getPlace()}</span>
-                                    <span class="badge badge-light text-truncate"><i class="fal fa-building"></i> {$listing->getUser()->getCompany()}</span>
-                                </div>
+                                    <div class="mb-2 mt-1 d-flex">
+                                        <span class="badge badge-secondary mr-1"><i class="fal fa-map-marker-alt"></i> {$listing->getPlace()}</span>
+                                        <span class="badge badge-light text-truncate"><i class="fal fa-building"></i> {$listing->getUser()->getCompany()}</span>
+                                    </div>
 
-                                <p class="m-0 font-small">{$listing->getDescription()|truncate:150}</p>
+                                    <p class="m-0 font-small">{$listing->getDescription()|truncate:150}</p>
 
-                                <div class="text-right">
-                                    <span class="font-small font-weight-bold">Zobrazit více <i class="fal fa-arrow-right ml-1"></i></span>
-                                </div>
-                            </a>
+                                    <div class="text-right">
+                                        <span class="font-small font-weight-bold">Zobrazit více <i class="fal fa-arrow-right ml-1"></i></span>
+                                    </div>
+                                </a>
+                            </div>
                         {/foreach}
-                        </div>
-                        <div class="card-footer">
-                            <a n:href="archive $key, $type" class="d-block font-weight-bold font-small text-center">
-                                <i class="fal fa-search mr-1"></i> Zobrazit další ({$counts[$key]})
-                            </a>
-                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <a n:href="archive $place->name" class="btn btn-primary">
+                            <i class="fal fa-search mr-1"></i> Zobrazit další ({$counts[$place->name]})
+                        </a>
                     </div>
                 </div>
             {/foreach}
-            </div>
-        </div>
-
-        <div class="container z-2 d-none d-md-block">
-            <div class="row mt-0 mt-md-0 mb-3 mb-md-4" data-masonry='{"percentPosition": true }'>
-                {foreach App\Models\Listings::TYPES as $key => $type}
-                    <div class="col-lg-4">
-                        <div class="card bg-white border-light shadow-sm rounded mb-5">
-                            <div class="card-header font-weight-bolder">
-                                <a class="d-inline-flex align-items-center" n:href="archive $key, $type">{$type} <span class="badge badge-primary ml-2">{$counts[$key]}</span></a>
-                            </div>
-                            <div class="card-body pt-0">
-                                <a n:href="Sign:create $key" class="d-block p-2 font-weight-bold font-small text-center border-dashed rounded-lg">
-                                    <i class="fal fa-plus mr-1"></i> Vložit inzerát
-                                </a>
-
-                                {if count($listings[$key]) === 0}
-                                    <p class="mt-4 font-small"><i class="fal fa-comment-alt-times mr-1"></i> Žádné promované nabídky. Můžete si zobrazit <a n:href="archive $key, $type">všechny inzeráty</a>.</p>
-                                {/if}
-                            </div>
-                            <div class="list-group list-group-flush px-3">
-                                {foreach $listings[$key] as $listing}
-                                    <a n:href="Homepage:detail $listing->getTitle(), $listing->getId()" class="list-group-item list-group-item-action">
-                                        <h2 class="h6 mb-0">{$listing->getTitle()}</h2>
-
-                                        <div class="mb-2 mt-1 d-flex">
-                                            <span class="badge badge-secondary mr-1"><i class="fal fa-map-marker-alt"></i> {$listing->getPlace()}</span>
-                                            <span class="badge badge-light text-truncate"><i class="fal fa-building"></i> {$listing->getUser()->getCompany()}</span>
-                                        </div>
-
-                                        <p class="m-0 font-small">{$listing->getDescription()|truncate:150}</p>
-
-                                        <div class="text-right">
-                                            <span class="font-small font-weight-bold">Zobrazit více <i class="fal fa-arrow-right ml-1"></i></span>
-                                        </div>
-                                    </a>
-                                {/foreach}
-                            </div>
-                            <div class="card-footer">
-                                <a n:href="archive $key, $type" class="d-block font-weight-bold font-small text-center">
-                                    <i class="fal fa-search mr-1"></i> Zobrazit další ({$counts[$key]})
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                {/foreach}
             </div>
         </div>
     </section>

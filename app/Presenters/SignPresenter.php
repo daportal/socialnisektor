@@ -7,6 +7,10 @@ namespace App\Presenters;
 use App\Models\Chatwoot;
 use App\Models\Database\Entity\Invoice;
 use App\Models\Database\Entity\Listing;
+use App\Models\Database\Entity\ListingContractType;
+use App\Models\Database\Entity\ListingEducation;
+use App\Models\Database\Entity\ListingJobType;
+use App\Models\Database\Entity\ListingPlace;
 use App\Models\Database\Entity\User;
 use App\Models\Database\Entity\UserRecovery;
 use App\Models\Database\Entity\UserVerification;
@@ -38,11 +42,11 @@ final class SignPresenter extends BasePresenter
     #[Inject]
     public Chatwoot $chatwoot;
 
-    public function renderCreate(int $type = 1)
+    public function renderCreate(string $type = '')
     {
         $this->template->price = Fakturoid::BASE_PRICE;
 
-        $this['create']['type']->setDefaultValue($type);
+        //$this['create']['type']->setDefaultValue($type);
     }
 
     public function renderDelete(string $id)
@@ -159,7 +163,7 @@ final class SignPresenter extends BasePresenter
 
     public function handlePayment()
     {
-        $message = 'Dobrý den,
+        $message = $this->translator->translate('Dobrý den,
 
 váháte, jestli za inzerci platit? Pokud nevíte, dovolte mi vysvětlit, co za svoje peníze dostanete.
 
@@ -173,7 +177,7 @@ Pokud potřebujete cokoli vysvětlit, neváhejte mi napsat zde do chatu. Nebo mi
 
 S pozdravem
 
-Jakub Mocek, PravniPozice.cz';
+Jakub Mocek, PravniPozice.cz');
 
         try {
             $this->chatwoot->createMessage($this->getUser()->getIdentity()->email, $message);
@@ -383,8 +387,6 @@ Jakub Mocek, PravniPozice.cz';
         $form->addHidden('id');
         $form->addHidden('token');
 
-        $form->addSelect('type', 'Kategorie', Listings::TYPES_LONG);
-
         $form->addEmail('email', 'Email')
             ->setHtmlAttribute('placeholder', 'email@priklad.cz')
             ->setRequired('Musíte zadat platnou emailovou adresu.')
@@ -397,17 +399,17 @@ Jakub Mocek, PravniPozice.cz';
             ->setHtmlAttribute('placeholder', 'Jan Novák');
 
         $form->addText('title', 'Titulek inzerátu')
-            ->setHtmlAttribute('placeholder', 'Hledáme posilu do přátelského kolektivu renomované AK')
+            ->setHtmlAttribute('placeholder', 'Hledáme posilu do přátelského kolektivu')
             ->setRequired('Musíte zadat titulek inzerátu.')
             ->addRule($form::MAX_LENGTH, 'Maximální délka popisku je %d znaků.', 140);
 
         $form->addText('company', 'Kdo hledá')
-            ->setHtmlAttribute('placeholder', 'Firma s.r.o.')
-            ->setRequired('Musíte zadat název společnosti/organizace.')
+            ->setHtmlAttribute('placeholder', 'Úřad/instituce')
+            ->setRequired('Musíte zadat název instituce/organizace.')
             ->addRule($form::MAX_LENGTH, 'Maximální délka popisku je %d znaků.', 250);
 
         $form->addText('jobtitle', 'Název pozice')
-            ->setHtmlAttribute('placeholder', 'Advokátní koncipient')
+            ->setHtmlAttribute('placeholder', 'Název pozice')
             ->setRequired('Musíte zadat název pozice.')
             ->addRule($form::MAX_LENGTH, 'Maximální délka názvu pozice je %d znaků.', 80);
 
@@ -415,11 +417,22 @@ Jakub Mocek, PravniPozice.cz';
             ->setRequired('Musíte zadat popisek.')
             ->addRule($form::MAX_LENGTH, 'Maximální délka úvodního popisku je %d znaků.', 350);
 
-        $form->addSelect('place', 'Místo výkonu práce')
-            ->setItems(Listings::REGIONS, false)
+        $form->addSelect('place', 'Místo (kraj) výkonu práce')
+            ->setItems(ListingPlace::toArray())
             ->setHtmlAttribute('placeholder', 'Praha')
-            ->setRequired('Musíte uvést místo výkonu práce.')
-            ->addRule($form::MAX_LENGTH, 'Maximální délka místa výkonu práce je %d znaků.', 160);
+            ->setRequired('Musíte uvést kraj výkonu práce.');
+
+        $form->addSelect('job_type', 'Typ pracovního poměru')
+            ->setItems(ListingJobType::toArray())
+            ->setRequired('Musíte uvést typ pracovního poměru.');
+
+        $form->addSelect('education', 'Požadované vzdělání')
+            ->setItems(ListingEducation::toArray())
+            ->setRequired('Musíte uvést minimální požadované vzdělání');
+
+        $form->addSelect('contract_type', 'Typ pracovního úvazku')
+            ->setItems(ListingContractType::toArray())
+            ->setRequired('Musíte uvést typ pracovního úvazku');
 
         $form->addHidden('salary_from', '30000')
             ->setRequired(false)
@@ -464,9 +477,11 @@ Jakub Mocek, PravniPozice.cz';
 
             $listing->setTitle($values->title);
             $listing->setJobtitle($values->jobtitle);
-            $listing->setType($values->type);
+            $listing->setEducation(ListingEducation::tryFromName($values->education));
+            $listing->setContractType(ListingContractType::tryFromName($values->contract_type));
+            $listing->setJobType(ListingJobType::tryFromName($values->job_type));
             $listing->setDescription($values->desc);
-            $listing->setPlace($values->place);
+            $listing->setPlace(ListingPlace::tryFromName($values->place));
             $listing->setSalaryFrom($values->no_salary ? 0 : $values->salary_from);
             $listing->setSalaryTo($values->no_salary ? 0 : $values->salary_to);
             $listing->setHourly($values->hourly);

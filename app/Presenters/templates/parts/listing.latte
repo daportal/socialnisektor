@@ -3,18 +3,21 @@
 <div class="col-12">
     <div class="card {if $item->getInserted() < new Nette\Utils\DateTime('2 months ago')}bg-light{else}bg-white border-light{/if} animate-up-3 text-gray mb-2" itemscope itemtype="https://schema.org/JobPosting">
         <div class="card-body px-3 py-2">
-            <div class="row align-items-center">
+            <div class="row align-items-center justify-content-between">
                 <div class="col-12 col-sm-8 text-sm-center text-md-left">
                     <h6 class="mb-sm-0"><span itemprop="title">{$item->getTitle()}</span><small class="d-none d-md-block">{$item->getJobtitle()}</small></h6>
                     {*}<p class="mb-0 font-small">
                         {$item->desc}
                     </p>{*}
                 </div>
-                <div class="col-6 col-sm-2 text-sm-center position-static">
+                <div class="col-6 col-md-auto text-sm-center position-static">
+                    <p class="mb-0 font-small">
+                        <strong><i class="fa fa-business-time mr-1"></i></strong> {$item->getContractType()->value}
+                    </p>
                     <div class="py-md-0">
                         <span class="sr-only" itemprop="datePosted">{$item->getInserted()|date:'Y-m-d'}</span>
                         <span class="sr-only" n:if="$item->getUser()->getCompany()" itemprop="hiringOrganization" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">{$item->getUser()->getCompany()}</span></span>
-                        <span class="sr-only" itemprop="jobLocation" itemscope itemtype="https://schema.org/Place"><span itemprop="address">{$item->getPlace()}</span></span>
+                        <span class="sr-only" itemprop="jobLocation" itemscope itemtype="https://schema.org/Place"><span itemprop="address">{$item->getPlace()->value}</span></span>
                         <span class="sr-only" itemprop="description">{$item->getDescription()}</span>
 
                         {*}
@@ -43,9 +46,9 @@
                         {*}
                     </div>
                 </div>
-                <div class="col-6 col-sm-2 text-right text-sm-center position-static">
+                <div class="col-6 col-md-auto text-right text-sm-center position-static">
                     <p class="mb-0 font-small">
-                        <strong><i class="fa fa-map-marker mr-1"></i></strong> {$item->getPlace()}
+                        <strong><i class="fa fa-map-marker mr-1"></i></strong> {$item->getPlace()->value}
                     </p>
 
                     <a n:href="Homepage:detail $item->getTitle(), $item->getId()" itemprop="url" class="text-danger text-nowrap stretched-link"></a>

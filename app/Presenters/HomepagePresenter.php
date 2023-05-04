@@ -2,6 +2,9 @@
 
 namespace App\Presenters;
 
+use App\Models\Database\Entity\ListingContractType;
+use App\Models\Database\Entity\ListingJobType;
+use App\Models\Database\Entity\ListingPlace;
 use App\Models\Listings;
 use App\Models\Mailchimp;
 use Nette\Application;
@@ -46,15 +49,19 @@ final class HomepagePresenter extends BasePresenter
         $this->template->active = 'dotaznik';
     }
 
-    public function renderDefault(int $type = 1)
+    public function renderDefault(?string $type = null)
     {
-        $this->template->types = Listings::TYPES;
+        if (!$type) {
+            $type = ListingPlace::PRAHA;
+        } else {
+            $type = ListingPlace::tryFromName($type);
+        }
+
         $this->template->shown = $type;
 
-        foreach (Listings::TYPES as $key => $type) {
-            if ($key === '') $key = null;
-            $counts[$key] = $this->entityManager->getListingsRepository()->countByType($key);
-            $listings[$key] = $this->entityManager->getListingsRepository()->findByType($key, true);
+        foreach (ListingPlace::cases() as $place) {
+            $counts[$place->name] = $this->entityManager->getListingsRepository()->countByType($place);
+            $listings[$place->name] = $this->entityManager->getListingsRepository()->findByType($place, null, null,true);
         }
 
         $this->paginator->setPage(1);
@@ -71,25 +78,28 @@ final class HomepagePresenter extends BasePresenter
         $this->template->active = 'listings';
     }
 
-    public function actionArchive(int $type, string $typeLabel = '', string $order = '', string $region = 'cr')
+    public function actionArchive(?string $region = null, ?string $jobType = null, ?string $contractType = null, string $order = '')
     {
-        if ($region === 'cr') {
-            $count = $this->entityManager->getListingsRepository()->countByType($type);
+        if (!$region) {
+            $region = ListingPlace::PRAHA;
         } else {
-            $count = $this->entityManager->getListingsRepository()->countByType($type, Helpers::falseToNull($region));
+            $region = ListingPlace::tryFromName($region);
         }
+
+        $count = $this->entityManager->getListingsRepository()->countByType($region, ListingJobType::tryFromName($jobType), ListingContractType::tryFromName($contractType));
 
         $this->paginator->setItemCount($count);
 
-        $this->template->activeRegion = array_search($region, Listings::REGIONS);
+        $this->template->activeRegion = $region;
+        $this->template->activeType = ListingJobType::tryFromName($jobType);
+        $this->template->activeContract = ListingContractType::tryFromName($contractType);
         $this->template->paginator = $this->paginator;
         $this->template->regions = Listings::REGIONS;
         $this->template->order = $order;
-        $this->template->type = $type;
-        $this->template->typeLabel = $typeLabel;
+        $this->template->type = $region;
     }
 
-    public function renderArchive(int $type, string $typeLabel = '', string $order = '', string $region = 'cr')
+    public function renderArchive(?string $region = null, ?string $jobType = null, ?string $contractType = null, string $order = '')
     {
         $orderBy = match ($order) {
             'insertedASC' => ['l.inserted', 'ASC'],
@@ -98,16 +108,19 @@ final class HomepagePresenter extends BasePresenter
             default => ['l.inserted', 'DESC'],
         };
 
-        if ($region === 'cr') {
-            $region = null;
+        if (!$region) {
+            $region = ListingPlace::PRAHA;
+        } else {
+            $region = ListingPlace::tryFromName($region);
         }
 
-        $this->template->premium = $this->entityManager->getListingsRepository()->findByType($type, true, Helpers::falseToNull($region));
+        $this->template->premium = $this->entityManager->getListingsRepository()->findByType($region, ListingJobType::tryFromName($jobType), ListingContractType::tryFromName($contractType), true);
 
         $this->template->listings = $listings = $this->entityManager->getListingsRepository()->findByType(
-            $type,
+            $region,
+            ListingJobType::tryFromName($jobType),
+            ListingContractType::tryFromName($contractType),
             false,
-            Helpers::falseToNull($region),
             $orderBy[0],
             $orderBy[1],
             $this->paginator->getItemsPerPage(),
@@ -143,7 +156,7 @@ final class HomepagePresenter extends BasePresenter
             $this->error();
         }
 
-        $this->template->count = $this->entityManager->getListingsRepository()->countByType($listing->getType());
+        $this->template->count = $this->entityManager->getListingsRepository()->countByType($listing->getPlace());
         $this->template->expired = (new DateTime())->sub(new \DateInterval('P3M'));
     }
 

@@ -55,7 +55,7 @@
                                         {/if}
                                     </div>
 
-                                    <div class="row">
+                                    <div class="row mb-3">
                                         <div class="col">
                                             <p class="font-small mb-0">
                                                 <strong><i class="fal fa-fw fa-calendar mr-1"></i> {translate}Vloženo{/translate}:</strong><br>{$item->getInserted()|date:'d. m. Y - H:i'}
@@ -63,12 +63,30 @@
                                         </div>
                                         <div class="col">
                                             <p class="font-small mb-0">
-                                                <strong><i class="fal fa-fw fa-map-marker mr-1"></i> {translate}Místo výkonu{/translate}:</strong><br>{$item->getPlace()}
+                                                <strong><i class="fal fa-fw fa-map-marker mr-1"></i> {translate}Kraj{/translate}:</strong><br>{$item->getPlace()->value}
                                             </p>
                                         </div>
                                         <div class="col">
                                             <p class="font-small mb-0">
                                                 <strong><i class="fal fa-fw fa-money-bill mr-1"></i> {translate}Odměna (rozpětí){/translate}:</strong><br>{$item->getSalaryFrom()|number:0,',',' '} - {$item->getSalaryTo()|number:0,',',' '} Kč
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col">
+                                            <p class="font-small mb-0">
+                                                <strong><i class="fal fa-fw fa-briefcase mr-1"></i> {translate}Pracovní poměr{/translate}:</strong><br>{$item->getJobType()->value}
+                                            </p>
+                                        </div>
+                                        <div class="col">
+                                            <p class="font-small mb-0">
+                                                <strong><i class="fal fa-fw fa-business-time mr-1"></i> {translate}Pracovní úvazek{/translate}:</strong><br>{$item->getContractType()->value}
+                                            </p>
+                                        </div>
+                                        <div class="col">
+                                            <p class="font-small mb-0">
+                                                <strong><i class="fal fa-fw fa-graduation-cap mr-1"></i> {translate}Vzdělání{/translate}:</strong><br>{$item->getEducation()->value}
                                             </p>
                                         </div>
                                     </div>

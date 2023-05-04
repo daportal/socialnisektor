@@ -33,7 +33,7 @@
                 </div>
                 <div class="col-12">
                     <p class="text-center mb-0">
-                        <a n:href="Homepage:archive $listing->getType(), App\Models\Listings::TYPES[$listing->getType()]" class="btn btn-sm btn-outline-white"><i class="fal fa-arrow-circle-left mr-2"></i> Zobrazit dalších <strong>{$count}</strong> z kategorie <strong>{App\Models\Listings::TYPES[$listing->getType()]}</strong></a>
+                        <a n:href="Homepage:archive $listing->getPlace()->name" class="btn btn-sm btn-outline-white"><i class="fal fa-arrow-circle-left mr-2"></i> Zobrazit dalších <strong>{$count}</strong> z kraje <strong>{$listing->getPlace()->value}</strong></a>
                     </p>
                 </div>
             </div>
@@ -68,11 +68,19 @@
                         <span class="sr-only" itemprop="title">{$listing->getTitle()}</span>
                         <span class="sr-only" itemprop="datePosted">{$listing->getInserted()|date:'Y-m-d'}</span>
                         <span class="sr-only" itemprop="hiringOrganization" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">{if $listing->getSourceUrl()}{$listing->getSourceCompany()}{else}{$listing->getUser()->getCompany()}{/if}</span></span>
-                        <span class="sr-only" itemprop="jobLocation" itemscope itemtype="https://schema.org/Place"><span itemprop="address">{$listing->getPlace()}</span></span>
+                        <span class="sr-only" itemprop="jobLocation" itemscope itemtype="https://schema.org/Place"><span itemprop="address">{$listing->getPlace()->value}</span></span>
 
                         <div class="col-md-6">
                             <p>
-                                <strong><i class="fal fa-map-marker mr-1"></i> {_'Místo výkonu práce'}:</strong><br>{$listing->getPlace()}
+                                <strong><i class="fal fa-map-marker mr-1"></i> {_'Kraj'}:</strong><br>{$listing->getPlace()->value}
+                            </p>
+
+                            <p>
+                                <strong><i class="fal fa-briefcase mr-1"></i> {_'Typ pracovního poměru'}:</strong><br>{$listing->getJobType()->value}
+                            </p>
+
+                            <p>
+                                <strong><i class="fal fa-graduation-cap mr-1"></i> {_'Požadované vzdělání'}:</strong><br>{$listing->getEducation()->value}
                             </p>
 
                             {if $listing->getSourceUrl()}
@@ -102,6 +110,9 @@
                                 {else}
                                     <span itemprop="estimatedSalary">{$listing->getSalaryFrom()|number:0,',',' '}</span> - {$listing->getSalaryTo()|number:0,',',' '} <span itemprop="salaryCurrency">Kč</span> {if $listing->isHourly()}/ hod.{/if}
                                 {/if}
+                            </p>
+                            <p>
+                                <strong><i class="fal fa-briefcase mr-1"></i> {_'Typ pracovního úvazku'}:</strong><br>{$listing->getContractType()->value}
                             </p>
                             <p>
                                 <strong><i class="fal fa-envelope mr-1"></i> {_'Kontaktní email'}:</strong><br>

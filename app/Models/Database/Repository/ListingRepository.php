@@ -3,6 +3,9 @@
 namespace App\Models\Database\Repository;
 
 use App\Models\Database\Entity\Listing;
+use App\Models\Database\Entity\ListingContractType;
+use App\Models\Database\Entity\ListingJobType;
+use App\Models\Database\Entity\ListingPlace;
 use Nette\Utils\DateTime;
 
 /**
@@ -15,7 +18,7 @@ use Nette\Utils\DateTime;
 class ListingRepository extends AbstractRepository
 {
 
-    public function countByType(?int $type, ?string $region = null)
+    public function countByType(?ListingPlace $place, ?ListingJobType $jobType = null, ?ListingContractType $contractType = null)
     {
         $qb = $this->getEntityManager()->createQueryBuilder();
 
@@ -23,18 +26,23 @@ class ListingRepository extends AbstractRepository
             ->from(Listing::class, 'l')
             ->join('l.user', 'u')
             ->andWhere($qb->expr()->eq('u.verified', true))
-            ->andWhere($qb->expr()->eq('l.type', ':type'))
-            ->setParameter('type', $type);
+            ->andWhere($qb->expr()->eq('l.place', ':place'))
+            ->setParameter('place', $place);
 
-        if ($region) {
-            $qb->andWhere($qb->expr()->eq('l.place', ':region'))
-                ->setParameter('region', $region);
+        if ($jobType) {
+            $qb->andWhere($qb->expr()->eq('l.type', ':type'))
+                ->setParameter('type', $jobType);
+        }
+
+        if ($contractType) {
+            $qb->andWhere($qb->expr()->eq('l.contractType', ':contract'))
+                ->setParameter('contract', $contractType);
         }
 
         return $qb->getQuery()->getSingleScalarResult();
     }
 
-	public function findByType(?int $type, bool $premium = false, ?string $region = null, string $orderBy = 'l.promoted', string $orderType = 'desc', int $limit = 10, int $offset = 0)
+	public function findByType(?ListingPlace $place, ?ListingJobType $jobType = null, ?ListingContractType $contractType = null, bool $premium = false, string $orderBy = 'l.promoted', string $orderType = 'desc', int $limit = 10, int $offset = 0)
 	{
 		$qb = $this->getEntityManager()->createQueryBuilder();
 
@@ -42,9 +50,9 @@ class ListingRepository extends AbstractRepository
 			->from(Listing::class, 'l')
             ->join('l.user', 'u')
             ->andWhere($qb->expr()->eq('u.verified', true))
-			->andWhere($qb->expr()->eq('l.type', ':type'))
+			->andWhere($qb->expr()->eq('l.place', ':place'))
 			->orderBy($orderBy, $orderType)
-			->setParameter('type', $type)
+			->setParameter('place', $place)
             ->setMaxResults($limit)
             ->setFirstResult($offset);
 
@@ -54,9 +62,14 @@ class ListingRepository extends AbstractRepository
                 ->setParameter('date', new DateTime());
         }
 
-        if ($region) {
-            $qb->andWhere($qb->expr()->eq('l.place', ':region'))
-                ->setParameter('region', $region);
+        if ($jobType) {
+            $qb->andWhere($qb->expr()->eq('l.type', ':type'))
+                ->setParameter('type', $jobType);
+        }
+
+        if ($contractType) {
+            $qb->andWhere($qb->expr()->eq('l.contractType', ':contract'))
+                ->setParameter('contract', $contractType);
         }
 
 		return $qb->getQuery()->getResult();

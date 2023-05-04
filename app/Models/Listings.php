@@ -3,6 +3,10 @@
 namespace App\Models;
 
 use App\Models\Database\Entity\Listing;
+use App\Models\Database\Entity\ListingContractType;
+use App\Models\Database\Entity\ListingEducation;
+use App\Models\Database\Entity\ListingJobType;
+use App\Models\Database\Entity\ListingPlace;
 use App\Models\Database\EntityManager;
 use DateInterval;
 use League\Csv\Writer;
@@ -132,12 +136,14 @@ final class Listings
             ->setJobtitle($values->jobtitle)
             ->setDescription($values->desc)
             ->setContent($values->content)
-            ->setPlace($values->place)
+            ->setPlace(ListingPlace::tryFromName($values->place))
             ->setSalaryFrom($values->no_salary ? 0 : $values->salary_from)
             ->setSalaryTo($values->no_salary ? 0 : $values->salary_to)
             ->setHourly($values->hourly)
             ->setNew(true)
-            ->setType($values->type);
+            ->setEducation(ListingEducation::tryFromName($values->education))
+            ->setContractType(ListingContractType::tryFromName($values->contract_type))
+            ->setJobType(ListingJobType::tryFromName($values->job_type));
 
         $this->entityManager->persist($listing);
         $this->entityManager->flush();

@@ -12,7 +12,6 @@ use Doctrine\ORM\Mapping as ORM;
 use DOMDocument;
 use DOMXPath;
 use Nette\Utils\Random;
-use function Clue\StreamFilter\fun;
 
 #[ORM\Entity(repositoryClass: ListingRepository::class)]
 #[ORM\Table(name: 'listings')]
@@ -24,6 +23,9 @@ class Listing extends AbstractEntity
 
 	#[ORM\Column(type: 'datetime', nullable: false)]
 	protected DateTime $inserted;
+
+    #[ORM\Column(type: 'datetime', nullable: true)]
+    public ?DateTime $validTo;
 
 	#[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'listings')]
 	private User $user;
@@ -40,8 +42,17 @@ class Listing extends AbstractEntity
 	#[ORM\Column(type: 'text', nullable: false)]
 	private string $description = '';
 
-	#[ORM\Column(type: 'string', length: 255, nullable: false)]
-	private string $place = '';
+	#[ORM\Column(type: 'string', length: 255, nullable: false, enumType: ListingPlace::class)]
+	private ListingPlace $place = ListingPlace::PRAHA;
+
+    #[ORM\Column(type: 'string', length: 255, nullable: false, enumType: ListingJobType::class)]
+    private ListingJobType $jobType = ListingJobType::SLUZEBNI_POMER;
+
+    #[ORM\Column(type: 'string', length: 255, nullable: false, enumType: ListingEducation::class)]
+    private ListingEducation $education = ListingEducation::NEZALEZI;
+
+    #[ORM\Column(type: 'string', length: 255, nullable: false, enumType: ListingContractType::class)]
+    private ListingContractType $contractType = ListingContractType::PLNY;
 
 	#[ORM\Column(type: 'integer', nullable: false)]
 	private int $salaryFrom = 0;
@@ -235,17 +246,61 @@ class Listing extends AbstractEntity
 		return $this;
 	}
 
-	public function getPlace(): string
+	public function getPlace(): ListingPlace
 	{
 		return $this->place;
 	}
 
-	public function setPlace(string $place): Listing
+	public function setPlace(ListingPlace $place): Listing
 	{
 		$this->place = $place;
 
 		return $this;
 	}
+
+    public function getValidTo(): ?DateTime
+    {
+        return $this->validTo;
+    }
+
+    public function setValidTo(?DateTime $validTo): Listing
+    {
+        $this->validTo = $validTo;
+        return $this;
+    }
+
+    public function getJobType(): ListingJobType
+    {
+        return $this->jobType;
+    }
+
+    public function setJobType(ListingJobType $jobType): Listing
+    {
+        $this->jobType = $jobType;
+        return $this;
+    }
+
+    public function getEducation(): ListingEducation
+    {
+        return $this->education;
+    }
+
+    public function setEducation(ListingEducation $education): Listing
+    {
+        $this->education = $education;
+        return $this;
+    }
+
+    public function getContractType(): ListingContractType
+    {
+        return $this->contractType;
+    }
+
+    public function setContractType(ListingContractType $contractType): Listing
+    {
+        $this->contractType = $contractType;
+        return $this;
+    }
 
 	public function getSalaryFrom(): int
 	{
