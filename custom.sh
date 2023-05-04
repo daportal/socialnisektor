@@ -4,6 +4,11 @@
 
 echo "" > /app/config/local.neon
 echo "parameters:" >> /app/config/local.neon
+echo "  db_host: '$db_host'" >> /app/config/local.neon
+echo "  db_port: $db_port" >> /app/config/local.neon
+echo "  db_name: '$db_name'" >> /app/config/local.neon
+echo "  db_user: '$db_user'" >> /app/config/local.neon
+echo "  db_password: '$db_password'" >> /app/config/local.neon
 echo "  recaptcha:" >> /app/config/local.neon
 echo "    siteKey: '$recaptcha_siteKey'" >> /app/config/local.neon
 echo "    secretKey: '$recaptcha_secretKey'" >> /app/config/local.neon
