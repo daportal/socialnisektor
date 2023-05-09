@@ -20,7 +20,7 @@
                         <p class="mt-4 text-center font-small"><i class="fal fa-comment-alt-times mr-1"></i> Žádné promované nabídky. Můžete si zobrazit <a n:href="archive $place->name">všechny inzeráty</a>.</p>
                     {/if}
 
-                    <div class="row mt-0 mt-md-0 mb-3 mb-md-4" data-masonry='{"percentPosition": true }'>
+                    <div class="row mt-0 mt-md-0 mb-3 mb-md-4 masonry">
                         {foreach $listings[$place->name] as $listing}
                             <div class="col-lg-4">
                                 <a n:href="Homepage:detail $listing->getTitle(), $listing->getId()" class="card bg-white border-light shadow-sm rounded mb-5">
@@ -79,10 +79,15 @@
                 window.location = $(this).data('href');
             });
 
+            let $grid = $('.masonry').masonry({
+                percentPosition: true
+            });
+
             $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
                 const url = new URL(window.location);
                 url.searchParams.set('type', e.target.dataset['type']);
                 window.history.pushState({}, '', url);
+                $grid.masonry();
             });
 
             setInterval(function () {

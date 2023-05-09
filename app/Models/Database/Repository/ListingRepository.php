@@ -42,7 +42,7 @@ class ListingRepository extends AbstractRepository
         return $qb->getQuery()->getSingleScalarResult();
     }
 
-	public function findByType(?ListingPlace $place, ?ListingJobType $jobType = null, ?ListingContractType $contractType = null, bool $premium = false, string $orderBy = 'l.promoted', string $orderType = 'desc', int $limit = 10, int $offset = 0)
+	public function findByType(?ListingPlace $place, ?ListingJobType $jobType = null, ?ListingContractType $contractType = null, bool $premium = false, string $orderBy = 'l.promoted', string $orderType = 'desc', int $limit = 12, int $offset = 0)
 	{
 		$qb = $this->getEntityManager()->createQueryBuilder();
 
