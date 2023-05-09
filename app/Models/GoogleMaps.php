@@ -27,7 +27,7 @@ final class GoogleMaps
         $response = $this->client->get('findplacefromtext/json', [
             'query' => [
                 'key' => $this->key,
-                'input' => "$name, $street $streetNo, $city $zip",
+                'input' => "$name",
                 'inputtype' => 'textquery',
                 'fields' => 'name,formatted_address,place_id'
             ]
@@ -45,7 +45,7 @@ final class GoogleMaps
                 'key' => $this->key,
                 'place_id' => $place_id,
                 'language' => 'cs',
-                'fields' => 'url,rating,review,user_ratings_total'
+                'fields' => 'url,rating,review,user_ratings_total,address_components'
             ]
         ]);
 
