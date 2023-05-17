@@ -125,7 +125,7 @@ final class ProcessUpcr extends Command
                                     }
                                 }
 
-                                if (in_array('administrative_area_level_2', $component->types)) {
+                                if (in_array('locality', $component->types)) {
                                     $listing->setCity($component->long_name);
                                 }
                             }
