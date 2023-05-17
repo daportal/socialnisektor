@@ -272,6 +272,36 @@
             e = document.getElementById("input-slider-range-value-high"),
             f = [d, e];
 
+        function initMap() {
+            const placeInput = document.getElementById('frm-create-place');
+
+            const options = {
+                componentRestrictions: { country: "cz" },
+                fields: ["address_components", "geometry", "icon", "name"],
+                strictBounds: false,
+                //types: ["establishment"],
+            };
+
+            const autocomplete = new google.maps.places.Autocomplete(placeInput, options);
+
+            autocomplete.addListener("place_changed", () => {
+                const place = autocomplete.getPlace();
+
+                for (const component of place.address_components) {
+                    const componentType = component.types[0];
+
+                    switch (componentType) {
+                        case "administrative_area_level_1":
+                            $('input[name="district"]').val(component.long_name);
+                            break;
+                        case "administrative_area_level_2":
+                            $('input[name="city"]').val(component.long_name);
+                            break;
+                    }
+                }
+            });
+        }
+
         $(function () {
             tinymce.init({
                 selector: '.editor',
@@ -442,4 +472,5 @@
             }
         });
     </script>
+    <script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDC5C0EljU-N_2mYPdXZzubOqAX3CjrHzI&libraries=places&callback=initMap"></script>
 {/block}

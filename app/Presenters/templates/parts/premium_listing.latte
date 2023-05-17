@@ -25,7 +25,7 @@
 
                         <div class="row">
                             <p class="col col-sm-12 mb-2 font-small">
-                                <strong><i class="fa fa-map-marker mr-1"></i> {_'Kraj'}:</strong><br>{$item->getPlace()->value}
+                                <strong><i class="fa fa-map-marker mr-1"></i></strong> {if $item->getCity()}{$item->getCity()}, {/if}{$item->getPlace()->value}
                             </p>
                             <p class="col col-sm-12 mb-2 font-small">
                                 <strong><i class="fa fa-money-bill mr-1"></i> {_'Odměna'}:</strong><br>

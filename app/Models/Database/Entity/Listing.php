@@ -45,6 +45,9 @@ class Listing extends AbstractEntity
 	#[ORM\Column(type: 'string', length: 255, nullable: false, enumType: ListingPlace::class)]
 	private ListingPlace $place = ListingPlace::PRAHA;
 
+    #[ORM\Column(type: 'string', length: 255, nullable: false)]
+    private string $city = '';
+
     #[ORM\Column(type: 'string', length: 255, nullable: false, enumType: ListingJobType::class)]
     private ListingJobType $jobType = ListingJobType::SLUZEBNI_POMER;
 
@@ -134,6 +137,17 @@ class Listing extends AbstractEntity
     public function getInvoices(): Collection
     {
         return $this->invoices;
+    }
+
+    public function getCity(): string
+    {
+        return $this->city;
+    }
+
+    public function setCity(string $city): Listing
+    {
+        $this->city = $city;
+        return $this;
     }
 
     public function get48hStats(): ?int

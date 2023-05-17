@@ -48,7 +48,7 @@
                 </div>
                 <div class="col-6 col-md-auto text-right text-sm-center position-static">
                     <p class="mb-0 font-small">
-                        <strong><i class="fa fa-map-marker mr-1"></i></strong> {$item->getPlace()->value}
+                        <strong><i class="fa fa-map-marker mr-1"></i></strong> {if $item->getCity()}{$item->getCity()}, {/if}{$item->getPlace()->value}
                     </p>
 
                     <a n:href="Homepage:detail $item->getTitle(), $item->getId()" itemprop="url" class="text-danger text-nowrap stretched-link"></a>

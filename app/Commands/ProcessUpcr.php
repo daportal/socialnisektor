@@ -124,6 +124,10 @@ final class ProcessUpcr extends Command
                                             break;
                                     }
                                 }
+
+                                if (in_array('administrative_area_level_2', $component->types)) {
+                                    $listing->setCity($component->long_name);
+                                }
                             }
                         }
 

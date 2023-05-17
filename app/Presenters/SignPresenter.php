@@ -417,10 +417,12 @@ Jakub Mocek, PravniPozice.cz');
             ->setRequired('Musíte zadat popisek.')
             ->addRule($form::MAX_LENGTH, 'Maximální délka úvodního popisku je %d znaků.', 350);
 
-        $form->addSelect('place', 'Místo (kraj) výkonu práce')
-            ->setItems(ListingPlace::toArray())
+        $form->addText('place', 'Místo (kraj) výkonu práce')
             ->setHtmlAttribute('placeholder', 'Praha')
             ->setRequired('Musíte uvést kraj výkonu práce.');
+
+        $form->addHidden('district');
+        $form->addHidden('city');
 
         $form->addSelect('job_type', 'Typ pracovního poměru')
             ->setItems(ListingJobType::toArray())
@@ -475,13 +477,18 @@ Jakub Mocek, PravniPozice.cz');
             /** @var Listing $listing */
             $listing = $this->entityManager->getListingsRepository()->find($values->id);
 
+            $district = str_replace('kraj', '', $values->district);
+            $district = str_replace('Kraj', '', $district);
+            $district = trim($district);
+
             $listing->setTitle($values->title);
             $listing->setJobtitle($values->jobtitle);
             $listing->setEducation(ListingEducation::tryFromName($values->education));
             $listing->setContractType(ListingContractType::tryFromName($values->contract_type));
             $listing->setJobType(ListingJobType::tryFromName($values->job_type));
             $listing->setDescription($values->desc);
-            $listing->setPlace(ListingPlace::tryFromName($values->place));
+            $listing->setPlace(ListingPlace::tryFromName($district));
+            $listing->setCity($values->city);
             $listing->setSalaryFrom($values->no_salary ? 0 : $values->salary_from);
             $listing->setSalaryTo($values->no_salary ? 0 : $values->salary_to);
             $listing->setHourly($values->hourly);
