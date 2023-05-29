@@ -265,8 +265,12 @@ class Listing extends AbstractEntity
 		return $this->place;
 	}
 
-	public function setPlace(ListingPlace $place): Listing
+	public function setPlace(?ListingPlace $place): Listing
 	{
+        if ($place === null) {
+            $place = ListingPlace::PRAHA;
+        }
+
 		$this->place = $place;
 
 		return $this;
