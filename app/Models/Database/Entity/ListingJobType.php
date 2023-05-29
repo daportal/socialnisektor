@@ -14,4 +14,6 @@ enum ListingJobType: string
     case SLUZEBNI_POMER = 'Služební poměr';
     case ZAMESTNANECKY_POMER = 'Zaměstnanecký poměr';
 
+    case JINY = 'Jiný';
+
 }
