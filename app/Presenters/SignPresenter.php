@@ -101,10 +101,10 @@ final class SignPresenter extends BasePresenter
             $this->redirect('Sign:in');
         }
 
-        $periods = [4, 7, 10, 14, 21, 30];
+        $periods = [30];
 
         if (!$period || !in_array($period, $periods)) {
-            $period = 4;
+            $period = 30;
         }
 
         $price = (Fakturoid::BASE_PRICE - (array_search($period, $periods) * 10)) * $period;
