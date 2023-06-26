@@ -548,7 +548,7 @@ Jakub Mocek, PravniPozice.cz');
         $form->addHidden('id');
 
         $form->addRadioList('period', 'Délka propagace')
-            ->setItems([4, 7, 10, 14, 21, 30], false);
+            ->setItems([30], false);
 
         $form->addText('company', 'Název společnosti')
             ->setHtmlAttribute('placeholder', 'Firma s.r.o.')
@@ -589,10 +589,10 @@ Jakub Mocek, PravniPozice.cz');
 
         $this->fakturoid->createContact($user);
 
-        $periods = [4, 7, 10, 14, 21, 30];
+        $periods = [30];
 
         if (!in_array($values->period, $periods)) {
-            $values->period = 4;
+            $values->period = 30;
         }
 
         $price = (Fakturoid::BASE_PRICE - (array_search($values->period, $periods) * 10)) * $values->period;
