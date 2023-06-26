@@ -610,7 +610,7 @@ Jakub Mocek, PravniPozice.cz');
 
         $this->getUser()->login($user->toIdentity());
 
-        $this->flashMessage('Na váš e-mail jsme vám právě zaslali zálohovou fakturu. Po jejím uhrazení dojde k propagaci vašeho inzerátu a zároveň obdržíte řádný daňový doklad (fakturu). Pokud potřebujete interně dodržet jiný postup (nabídka / objednávka) před samotnou úhradou, dejte nám prosím vědět na email info@PravniPozice.cz. Odpovídáme obratem a rádi vám vyhovíme.', 'success');
+        $this->flashMessage('Na váš e-mail jsme vám právě zaslali zálohovou fakturu. Po jejím uhrazení dojde k propagaci vašeho inzerátu a zároveň obdržíte řádný daňový doklad (fakturu). Pokud potřebujete interně dodržet jiný postup (nabídka / objednávka) před samotnou úhradou, dejte nám prosím vědět na email info@verejnysektor.cz. Odpovídáme obratem a rádi vám vyhovíme.', 'success');
         $this->redirect('Sign:dashboard');
     }
 
