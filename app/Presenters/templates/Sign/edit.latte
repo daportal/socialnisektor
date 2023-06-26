@@ -75,15 +75,49 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="form-group">
-                                {label type /}
-                                <div class="input-group input-group-merge input-group-alternative">
-                                    <div class="input-group-prepend">
-                                        <span class="input-group-text"><i class="fal fa-briefcase"></i></span>
+                            <div class="row">
+                                <div class="col-md form-group">
+                                    {label place, class => 'font-weight-bold' /}
+                                    <div class="input-group input-group-merge input-group-alternative">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fal fa-map-marker-alt"></i></span>
+                                        </div>
+                                        {input place, class => 'form-control'}
                                     </div>
-                                    {input type, class => 'form-control'}
+                                    <small class="form-text text-muted">{translate}Zadejte kraj.{/translate}</small>
                                 </div>
-                                <small class="form-text text-muted">{translate}Vyberte kategorii. která nejlépe odpovídá pozici, kterou nabízíte.{/translate}</small>
+                                <div class="col-md form-group">
+                                    {label education, class => 'font-weight-bold' /}
+                                    <div class="input-group input-group-merge input-group-alternative">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fal fa-graduation-cap"></i></span>
+                                        </div>
+                                        {input education, class => 'form-control'}
+                                    </div>
+                                    <small class="form-text text-muted">{translate}Zadejte minimální požadované vzdělání.{/translate}</small>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md form-group">
+                                    {label job_type, class => 'font-weight-bold' /}
+                                    <div class="input-group input-group-merge input-group-alternative">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fal fa-briefcase"></i></span>
+                                        </div>
+                                        {input job_type, class => 'form-control'}
+                                    </div>
+                                    <small class="form-text text-muted">{translate}Zadejte typ pracovního poměru.{/translate}</small>
+                                </div>
+                                <div class="col-md form-group">
+                                    {label contract_type, class => 'font-weight-bold' /}
+                                    <div class="input-group input-group-merge input-group-alternative">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fal fa-business-time"></i></span>
+                                        </div>
+                                        {input contract_type, class => 'form-control'}
+                                    </div>
+                                    <small class="form-text text-muted">{translate}Zadejte typ pracovního úvazku.{/translate}</small>
+                                </div>
                             </div>
                             <div class="form-group">
                                 {label desc /}
