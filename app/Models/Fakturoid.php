@@ -110,7 +110,7 @@ final class Fakturoid
 					'proforma' => true,
 					'enabled_reminders' => false,
 					'lines' => [
-						'name' => 'Propagace inzerátu č. ' . $invoice->getListing()->getId() . ' na ' . $invoice->getPlan() . ' dní',
+						'name' => 'VerejnySektor.cz - Propagace inzerátu č. ' . $invoice->getListing()->getId() . ' na ' . $invoice->getPlan() . ' dní',
 						'quantity' => 1,
 						'unit_price' => $invoice->getPrice(),
 					],

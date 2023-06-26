@@ -16,7 +16,7 @@ final class Chatwoot
 
     const USER_API_KEY = 'RHd7K2g1L2CeeKajw6bPTSos';
 
-    const ACCOUNT_ID = 70832;
+    const ACCOUNT_ID = 83941;
 
     private Client $client;
 

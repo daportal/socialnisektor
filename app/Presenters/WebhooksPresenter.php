@@ -37,8 +37,8 @@ final class WebhooksPresenter extends BasePresenter
             $template->ttfText(
                 32,
                 0,
-                729,
-                944,
+                639,
+                962,
                 $template->colorAllocate(255, 255, 255),
                 'webfonts/Nunito-Bold.ttf',
                 strval($id)
