@@ -561,13 +561,17 @@ Jakub Mocek, PravniPozice.cz');
 
         $form->addText('ic', 'IČ')
             ->setHtmlAttribute('placeholder', '11223344')
+            ->setRequired()
             ->addRule($form::INTEGER, 'IČ musí být číslo.');
 
-        $form->addText('street', 'Ulice');
+        $form->addText('street', 'Ulice')
+            ->setRequired();
 
-        $form->addText('city', 'Město');
+        $form->addText('city', 'Město')
+            ->setRequired();
 
         $form->addText('zip', 'PSČ')
+            ->setRequired()
             ->addRule($form::INTEGER, 'PSČ musí být číslo')
             ->addRule($form::LENGTH, 'PSČ musí mít 5 číslic.', 5);
 
