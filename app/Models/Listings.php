@@ -130,13 +130,17 @@ final class Listings
             $user = $this->entityManager->getUserRepository()->find($this->user->getId());
         }
 
+        $district = str_replace('kraj', '', $values->district);
+        $district = str_replace('Kraj', '', $district);
+        $district = trim($district);
+
         $listing = new Listing();
         $listing->setUser($user)
             ->setTitle($values->title)
             ->setJobtitle($values->jobtitle)
             ->setDescription($values->desc)
             ->setContent($values->content)
-            ->setPlace(ListingPlace::tryFromName($values->place))
+            ->setPlace(ListingPlace::tryFromName($district))
             ->setSalaryFrom($values->no_salary ? 0 : $values->salary_from)
             ->setSalaryTo($values->no_salary ? 0 : $values->salary_to)
             ->setHourly($values->hourly)
