@@ -141,6 +141,7 @@ final class Listings
             ->setDescription($values->desc)
             ->setContent($values->content)
             ->setPlace(ListingPlace::tryFromName($district))
+            ->setCity($values->city)
             ->setSalaryFrom($values->no_salary ? 0 : $values->salary_from)
             ->setSalaryTo($values->no_salary ? 0 : $values->salary_to)
             ->setHourly($values->hourly)
