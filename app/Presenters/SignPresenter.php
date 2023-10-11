@@ -117,8 +117,6 @@ final class SignPresenter extends BasePresenter
         $this->template->listing = $listing;
         $this->template->period = $period;
         $this->template->price = $price;
-
-        $this['order']['period']->setDefaultValue($period);
     }
 
     public function renderEdit($id)
@@ -454,6 +452,9 @@ Jakub Mocek, PravniPozice.cz');
 
         $form->addCheckbox('hourly', 'Hodinová sazba');
 
+        $form->addText('url', 'Externí url adresa')
+            ->setHtmlAttribute('placeholder', $this->translator->translate('https://priklad.cz/adresa'));
+
         $form->addCheckbox('terms')
             ->setRequired('Musíte souhlasit s podmínkami služby.')
             ->addRule($form::EQUAL, 'Bez udělení souhlasu s podmínkami používání a ochrany osobních údajů není možné formulář odeslat.', true);
@@ -485,6 +486,7 @@ Jakub Mocek, PravniPozice.cz');
             $district = str_replace('Kraj', '', $district);
             $district = trim($district);
 
+            $listing->setUrl($values->url !== '' ? $values->url : null);
             $listing->setTitle($values->title);
             $listing->setJobtitle($values->jobtitle);
             $listing->setEducation(ListingEducation::tryFromName($values->education));
@@ -551,8 +553,8 @@ Jakub Mocek, PravniPozice.cz');
 
         $form->addHidden('id');
 
-        $form->addRadioList('period', 'Délka propagace')
-            ->setItems([30], false);
+        $form->addRadioList('period', 'Varianta propagace')
+            ->setItems([0, 1], false);
 
         $form->addText('company', 'Název společnosti')
             ->setHtmlAttribute('placeholder', 'Firma s.r.o.')
@@ -589,36 +591,47 @@ Jakub Mocek, PravniPozice.cz');
 
         /** @var User $user */
         $user = $this->entityManager->getUserRepository()->find($this->getUser()->getId());
-        $user->setCompany($values->company);
-        $user->setIc((string)$values->ic);
-        $user->setStreet($values->street);
-        $user->setCity($values->city);
-        $user->setZip($values->zip);
 
-        $this->fakturoid->createContact($user);
+        if ($values->period === 0) {
+            $user->setCompany($values->company);
+            $user->setIc((string)$values->ic);
+            $user->setStreet($values->street);
+            $user->setCity($values->city);
+            $user->setZip($values->zip);
 
-        $periods = [30];
+            $this->fakturoid->createContact($user);
 
-        if (!in_array($values->period, $periods)) {
-            $values->period = 30;
+            $invoice = new Invoice();
+            $invoice->setUser($user)
+                ->setListing($listing)
+                ->setPlan(5)
+                ->setPrice(Fakturoid::BASE_PRICE);
+
+            $this->entityManager->persist($invoice);
+
+            $this->fakturoid->createInvoice($invoice);
+
+            $this->flashMessage('Na váš e-mail jsme vám právě zaslali zálohovou fakturu. Po jejím uhrazení dojde k propagaci vašeho inzerátu a zároveň obdržíte řádný daňový doklad (fakturu). Pokud potřebujete interně dodržet jiný postup (nabídka / objednávka) před samotnou úhradou, dejte nám prosím vědět na email info@verejnysektor.cz. Odpovídáme obratem a rádi vám vyhovíme.', 'success');
+        } else {
+            if ($user->getSlots() < 1) {
+                $this->error();
+            }
+
+            $user->setSlots($user->getSlots() - 1);
+
+            $listing->setPromoted((new \DateTime())->add(new \DateInterval('P30D')));
+
+            $this->mailer->sendEmail('jakub@ventuco.com', 'demand', [
+                'id' => $listing->getId()
+            ]);
+
+            $this->flashMessage('Propagace je aktivována.', 'success');
         }
 
-        $price = (Fakturoid::BASE_PRICE - (array_search($values->period, $periods) * 10)) * $values->period;
-
-        $invoice = new Invoice();
-        $invoice->setUser($user)
-            ->setListing($listing)
-            ->setPlan($values->period)
-            ->setPrice($price);
-
-        $this->entityManager->persist($invoice);
         $this->entityManager->flush();
-
-        $this->fakturoid->createInvoice($invoice);
 
         $this->getUser()->login($user->toIdentity());
 
-        $this->flashMessage('Na váš e-mail jsme vám právě zaslali zálohovou fakturu. Po jejím uhrazení dojde k propagaci vašeho inzerátu a zároveň obdržíte řádný daňový doklad (fakturu). Pokud potřebujete interně dodržet jiný postup (nabídka / objednávka) před samotnou úhradou, dejte nám prosím vědět na email info@verejnysektor.cz. Odpovídáme obratem a rádi vám vyhovíme.', 'success');
         $this->redirect('Sign:dashboard');
     }
 

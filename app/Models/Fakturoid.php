@@ -16,7 +16,7 @@ final class Fakturoid
 
 	use SmartObject;
 
-    const BASE_PRICE = 150;
+    const BASE_PRICE = 30000;
 
 	private Client $client;
 
@@ -110,7 +110,7 @@ final class Fakturoid
 					'proforma' => true,
 					'enabled_reminders' => false,
 					'lines' => [
-						'name' => 'VerejnySektor.cz - Propagace inzerátu č. ' . $invoice->getListing()->getId() . ' na ' . $invoice->getPlan() . ' dní',
+						'name' => 'VerejnySektor.cz - Balíček propagace 5 inzerátů',
 						'quantity' => 1,
 						'unit_price' => $invoice->getPrice(),
 					],

@@ -1,11 +1,11 @@
 {block title}Nabídky práce kraj {$activeRegion->value} - {_'Pracovní portál pro advokáty, notáře, koncipienty a další profese z oblasti práva'}{/block}
 
 {block content}
-    <section class="section section-lg pt-8 bg-soft">
+    <section class="section section-lg pt-7 pt-md-8 bg-soft">
         <div class="container z-2">
             <div class="row align-items-center justify-content-end mt-0 mt-md-0 mb-3 mb-md-4">
-                <div class="col-12 d-flex d-md-block text-right justify-content-between">
-                    <div class="dropdown d-inline-block">
+                <div class="col-12 d-flex flex-wrap d-md-block text-right justify-content-between">
+                    <div class="dropdown d-inline-block mb-2 mb-md-0">
                         <a class="btn btn-link btn-sm dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             <i class="fal fa-map-marker mr-2"></i> {_'Kraj'} {$activeRegion->value} <i class="fas fa-angle-down dropdown-arrow ml-1"></i>
                         </a>
@@ -17,7 +17,7 @@
                         </div>
                     </div>
 
-                    <div class="dropdown d-inline-block">
+                    <div class="dropdown d-inline-block mb-2 mb-md-0">
                         <a class="btn btn-link btn-sm dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             <i class="fal fa-briefcase mr-2"></i> {_'Typ pracovního poměru'} <i class="fas fa-angle-down dropdown-arrow ml-1"></i>
                         </a>
@@ -55,35 +55,6 @@
                             <h6 class="dropdown-header">Odměna</h6>
                             <a class="dropdown-item {if $order == 'salaryASC'}active{/if}" n:href="archive, $type->name, 'salaryASC'">{_'Od nejnižší odměny'}</a>
                             <a class="dropdown-item {if $order == 'salaryDESC'}active{/if}" n:href="archive, $type->name, 'salaryDESC'">{_'Od nejvyšší odměny'}</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card shadow-softt bg-gradient-primary border-indigo text-white mb-3">
-                <div class="card-body px-3 px-md-3 py-2">
-                    <div class="row align-items-center justify-content-center">
-                        <div class="col-md-5 col-6">
-                            <h6 class="m-0">
-                                {translate}
-                                    Nezmeškejte už žádnou novou nabídku.
-                                    <small class="d-block">Stačí zadat email a obdržíte pravidelný týdenní přehled nových nabídek.</small>
-                                    <small class="d-block">Zadáním e-mailu souhlasíte se <a class="font-weight-bold" href="{$basePath}/privacy-policy">zásadami zpracování osobních údajů</a>.</small>
-                                {/translate}
-                            </h6>
-                        </div>
-                        <div class="col-md-7 text-center text-md-left">
-                            {form newsletterForm, class => "d-flex flex-column ajax"}
-                                <div class="form-row">
-                                    <div class="col-md-auto flex-fill">
-                                        {input email, class => 'form-control'}
-                                    </div>
-                                    <div class="col-md-auto">
-                                        <button n:name="save" class="btn btn-outline-white mt-3 mt-md-0 btn-block" type="submit"><i class="fal fa-bell pt-1 pb-2 mr-2"></i> {translate}Nastavit upozornění{/translate}</button>
-                                    </div>
-                                </div>
-                                {input region, value => $activeRegion->name}
-                            {/form}
                         </div>
                     </div>
                 </div>

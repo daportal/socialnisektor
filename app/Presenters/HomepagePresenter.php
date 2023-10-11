@@ -208,29 +208,4 @@ final class HomepagePresenter extends BasePresenter
         $this->redrawControl('contact');
     }
 
-    protected function createComponentNewsletterForm() : Form
-    {
-        $form = new Form();
-
-        $form->addHidden('region');
-
-        $form->addText('email', 'Email')
-            ->setHtmlAttribute('placeholder', 'Váš email')
-            ->setRequired('Musíte vyplnít Váš email.')
-            ->addRule(Form::EMAIL, 'Musíte vyplnit platnou emailovou adresu.');
-
-        $form->addSubmit('save');
-
-        $form->onSuccess[] = [$this, 'newsletterSubmitted'];
-        return $form;
-    }
-
-    public function newsletterSubmitted(Form $form, $values) : void
-    {
-        $this->mailchimp->addContact($values->email, $values->region);
-
-        $this->template->formSuccess = true;
-        $this->redrawControl('newsletter');
-    }
-
 }

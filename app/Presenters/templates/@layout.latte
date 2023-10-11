@@ -22,7 +22,7 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;600;800&display=swap" rel="stylesheet">
 	<link rel="preload" as="font" type="font/woff2" href="{$basePath}/webfonts/fa-light-300.woff2" crossorigin>
-	<link href="{$basePath}/css/styles.css?v=2.5" rel="stylesheet">
+	<link href="{$basePath}/css/styles.css?v=3.5" rel="stylesheet">
 
 	<meta name="msapplication-TileColor" content="#3872d0">
 	<meta name="theme-color" content="#3872d0">
@@ -192,6 +192,46 @@
 		</footer>
 	</main>
 
+	<div class="modal fade" id="exitModal" tabindex="-1" role="dialog" aria-labelledby="exitModal" aria-hidden="true">
+		<div class="modal-dialog modal-danger modal-dialog-centered modal-" role="document">
+			<div class="modal-content bg-gradient-danger">
+				<div class="modal-header align-items-center">
+					<h6 class="modal-title" id="exitModalTitle">{_'Nepropásněte žádnou nabídku'}</h6>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">×</span>
+					</button>
+				</div>
+				<div class="modal-body" n:snippet="newsletter">
+					{ifset $formSuccess}
+						<h4 class="text-white text-center mt-0">{_'Děkujeme, úspěčně jsme Vás přihlásili k odběru novinek.'}</h4>
+					{else}
+						{form newsletterForm, class => 'ajax'}
+						<div class="py-3 text-center">
+							<h4 class="text-white mt-0">{_'Chcete dostávat čerstvé nabídky do emailu?'}</h4>
+							<p>{_'Vyberte si, z kterého kraje Vás nabídky zajímají a budete pravidelně dostávat jejich souhrn e-mailem.'}</p>
+
+							{input email, class => 'form-control form-control-alternative'}
+
+							<div class="row mt-3 mb-4">
+							{foreach $form[districts]->getItems() as $key => $label}
+								<div class="col-4">
+									<div class="form-check text-left">
+										<input type="checkbox" class="form-check-input" n:name="districts:$key">
+										<label class="form-check-label form-check-sign-white text-white" n:name="districts:$key">{$label}</label>
+									</div>
+								</div>
+							{/foreach}
+							</div>
+
+							<button type="submit" class="btn btn-white">{_'Odebírat novinky'}</button>
+						</div>
+						{/form}
+					{/ifset}
+				</div>
+			</div>
+		</div>
+	</div>
+
 	{*include parts/notifications.latte*}
 
 	<script src="https://nette.github.io/resources/js/3/netteForms.min.js"></script>
@@ -199,6 +239,7 @@
 	<script src="{$basePath}/js/bootstrap.bundle.min.js"></script>
 	<script src="{$basePath}/js/nette.ajax.js"></script>
 	<script src="{$basePath}/js/headroom.js/dist/headroom.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/ouibounce/0.0.12/ouibounce.min.js" integrity="sha512-3YT22Fw1AUW4I3ww7mROUxleX/WhHY1uh6ZbWL5bRyqDNc8UE8UQf4otTicqtpzXEeSa2Ct3aZ/8gpjVcsz9LQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 	<script src="{$basePath}/js/front.js?v={$version}"></script>
 	<script>
 		window.dataLayer = window.dataLayer || [];
@@ -215,6 +256,10 @@
 
 	{if $user->isLoggedIn()}
 		<script>
+			window.chatwootSettings = {
+				showPopoutButton: true,
+			};
+
 			window.addEventListener("chatwoot:ready", function () {
 				window.$chatwoot.setUser({$user->getId()}, {
 					email: {$user->getIdentity()->email},

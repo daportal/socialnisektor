@@ -99,6 +99,9 @@ class Listing extends AbstractEntity
     #[ORM\Column(type: 'string', length: 255, nullable: true)]
     private ?string $sourcePhone;
 
+    #[ORM\Column(type: 'string', length: 255, nullable: true)]
+    private ?string $url = null;
+
     #[ORM\OneToMany(mappedBy: 'listing', targetEntity: Invoice::class)]
     private Collection $invoices;
 
@@ -121,6 +124,17 @@ class Listing extends AbstractEntity
 	{
 		$this->inserted = new DateTime();
 	}
+
+    public function getUrl(): ?string
+    {
+        return $this->url;
+    }
+
+    public function setUrl(?string $url): Listing
+    {
+        $this->url = $url;
+        return $this;
+    }
 
     public function hasUnpaidInvoice(): bool
     {

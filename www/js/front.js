@@ -100,5 +100,10 @@ $(document).ready(function () {
         event.preventDefault();
     });
 
+    ouibounce(false, {
+        callback: () => {
+            $('#exitModal').modal('show');
+        }
+    });
 });
 

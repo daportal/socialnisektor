@@ -136,6 +136,7 @@ final class Listings
 
         $listing = new Listing();
         $listing->setUser($user)
+            ->setUrl($values->url !== '' ? $values->url : null)
             ->setTitle($values->title)
             ->setJobtitle($values->jobtitle)
             ->setDescription($values->desc)

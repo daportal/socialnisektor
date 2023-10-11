@@ -61,6 +61,12 @@
                                 {/if}
                             {/if}
 
+                            {if $listing->getUrl()}
+                                <div class="text-center my-2">
+                                    <a href="{$listing->getUrl()}" class="btn btn-warning" target="_blank">{_'Více podrobností'}</a>
+                                </div>
+                            {/if}
+
                             <hr class="w-100">
                         </div>
 

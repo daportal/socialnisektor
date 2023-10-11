@@ -6,6 +6,7 @@ namespace App\Presenters;
 
 use App\Models\Authenticator;
 use App\Models\Cdn;
+use App\Models\Database\Entity\ListingPlace;
 use App\Models\Database\EntityManager;
 use App\Models\Fakturoid;
 use App\Models\Listings;
@@ -14,6 +15,7 @@ use App\Models\Notifications;
 use App\Models\Recaptcha;
 use App\Models\Settings;
 use App\Models\Translator;
+use Nette\Application\UI\Form;
 use Nette\Application\UI\Presenter;
 use Nette\DI\Attributes\Inject;
 use Nette\Security\Passwords;
@@ -59,7 +61,7 @@ abstract class BasePresenter extends Presenter
         parent::beforeRender();
 
         $this->template->setTranslator($this->translator);
-        $this->template->version = '3.4';
+        $this->template->version = '3.5';
         $this->template->websiteName = $this->settings['websiteName'];
         $this->template->websiteEmail = $this->settings['websiteEmail'];
         $this->template->recaptchaSitekey = $this->settings['recaptchaSiteKey'];
@@ -103,6 +105,33 @@ abstract class BasePresenter extends Presenter
 
         $this->flashMessage('Ověřovací e-mail byl odeslán na Vaši adresu, zkontrolujte prosím svou schránku.', 'success');
         $this->redirect('this');
+    }
+
+    protected function createComponentNewsletterForm() : Form
+    {
+        $form = new Form();
+
+        $form->addHidden('region');
+
+        $form->addText('email', 'Email')
+            ->setHtmlAttribute('placeholder', 'Váš email')
+            ->setRequired('Musíte vyplnít Váš email.')
+            ->addRule(Form::EMAIL, 'Musíte vyplnit platnou emailovou adresu.');
+
+        $form->addCheckboxList('districts', 'Kraje', ListingPlace::toArray());
+
+        $form->addSubmit('save');
+
+        $form->onSuccess[] = [$this, 'newsletterSubmitted'];
+        return $form;
+    }
+
+    public function newsletterSubmitted(Form $form, $values) : void
+    {
+        $this->mailchimp->addContact($values->email, $values->region);
+
+        $this->template->formSuccess = true;
+        $this->redrawControl('newsletter');
     }
 
 }

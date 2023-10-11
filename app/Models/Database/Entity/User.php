@@ -63,6 +63,9 @@ class User extends AbstractEntity
 	#[ORM\Column(type: 'boolean', nullable: false)]
 	private bool $image = false;
 
+    #[ORM\Column(type: 'integer', nullable: false)]
+    private int $slots = 0;
+
 	#[ORM\Column(type: 'datetime', nullable: true)]
 	private ?DateTime $scraped = null;
 
@@ -80,6 +83,17 @@ class User extends AbstractEntity
         $this->password = $password;
         $this->company = $company;
 	}
+
+    public function getSlots(): int
+    {
+        return $this->slots;
+    }
+
+    public function setSlots(int $slots): User
+    {
+        $this->slots = $slots;
+        return $this;
+    }
 
 	public function getRegistered(): DateTime
 	{
@@ -306,7 +320,8 @@ class User extends AbstractEntity
                 'desc' => $this->description,
                 'web' => $this->web,
                 'linkedin' => $this->linkedin,
-                'contact' => $this->contact
+                'contact' => $this->contact,
+                'slots' => $this->slots
 			]
 		);
 	}

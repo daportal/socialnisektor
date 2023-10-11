@@ -71,20 +71,25 @@
                         </div>
 
                         <div class="text-center mt-3">
-                            <div class="btn-group btn-group-toggle d-flex mb-5" id="period-picker" data-toggle="buttons">
-                                {foreach $form[period]->items as $key => $label}
-                                    <label class="btn btn-outline-secondary pb-3 {if $key === $period}active{/if}" n:name="period:$key">
-                                        <h5 class="">{$label} dní</h5>
-                                        <p class="font-small m-0">{App\Models\Fakturoid::BASE_PRICE - ($iterator->getCounter0() * 10)} Kč / den</p>
-                                        <p class="font-weight-bold mb-0">{(App\Models\Fakturoid::BASE_PRICE - ($iterator->getCounter0() * 10)) * $label} Kč</p>
-                                        <input type="radio" {if $key === $period}checked{/if} n:name="period:$key">
-                                        <span></span>
-                                    </label>
-                                {/foreach}
+                            <div class="btn-group btn-group-toggle d-flex mb-3" id="period-picker" data-toggle="buttons">
+                                <label class="btn btn-outline-secondary pb-3 w-50 active" n:name="period:0">
+                                    <h5 class="">5 inzerátů / {App\Models\Fakturoid::BASE_PRICE|number:0,'',' '} Kč</h5>
+                                    <p class="font-small m-0">{_'Základní balíček'}</p>
+                                    <input type="radio" checked n:name="period:0">
+                                    <span></span>
+                                </label>
+                                <label class="btn btn-outline-secondary pb-3 w-50 {if $user->getIdentity()->slots < 1}disabled{/if}" n:name="period:1">
+                                    <h5 class="">Čerpám balíček (zbývá {$user->getIdentity()->slots} inzerátů)</h5>
+                                    <p class="font-small m-0">{_'Balíček zakoupených / vyjednaných inzerátů'}</p>
+                                    <input type="radio" n:name="period:1" {if $user->getIdentity()->slots < 1}disabled{/if}>
+                                    <span></span>
+                                </label>
                             </div>
 
+                            <a href="#" onclick="window.$chatwoot.popoutChatWindow();" class="btn btn-primary animate-up-2 mb-5">{_'Chci dojednat lepší cenu'}</a>
+
                             <div class="alert bg-info text-white font-weight-bold">
-                                {_}Pokud víte, že budete v následujících 12 měsících zadávat více inzerátů, kontaktujte nás na <a href="mailto:info@verejnysektor.cz">info@verejnysektor.cz</a> nebo +420 732 985 992 a domluvíme se na zvýhodněném balíčku inzerce. {/_}
+                                {translate}Pokud víte, že budete v následujících 12 měsících zadávat více inzerátů, kontaktujte nás na <a href="mailto:info@verejnysektor.cz">info@verejnysektor.cz</a> nebo +420 732 985 992 a domluvíme se na zvýhodněném balíčku inzerce. {/translate}
                             </div>
 
                             <button type="submit" n:name="save" class="btn btn-secondary animate-up-2"><i class="fal fa-check-circle mr-2"></i> {translate}Objednat inzerci{/translate}</button>
