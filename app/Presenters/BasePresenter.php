@@ -131,7 +131,7 @@ abstract class BasePresenter extends Presenter
         $this->mailchimp->addContact($values->email, $values->region);
 
         $this->template->formSuccess = true;
-        $this->redrawControl('newsletter');
+        $this->redrawControl('newsletterForm');
     }
 
 }
