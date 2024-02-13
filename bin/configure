@@ -4,8 +4,8 @@ echo "    recaptcha:" >> /workspace/config/local.neon
 echo "        siteKey: $recaptcha_siteKey" >> /workspace/config/local.neon
 echo "        secretKey: $recaptcha_secretKey" >> /workspace/config/local.neon
 echo "    fakturoid:" >> /workspace/config/local.neon
-echo "        key: $fakturoid_key" >> /workspace/config/local.neon
-echo "        slug: $fakturoid_slug" >> /workspace/config/local.neon
+echo "        key: 'e8eb710a7fbeb2e06f6a6342bf97e421b5cc0d74'" >> /workspace/config/local.neon
+echo "        slug: 'testamentor'" >> /workspace/config/local.neon
 echo "    spaces:" >> /workspace/config/local.neon
 echo "        bucket: $spaces_bucket" >> /workspace/config/local.neon
 echo "        endpoint: $spaces_endpoint" >> /workspace/config/local.neon
@@ -14,4 +14,4 @@ echo "        secret: $spaces_secret" >> /workspace/config/local.neon
 echo "        region: $spaces_region" >> /workspace/config/local.neon
 echo "        cdn_bucket: $spaces_cdn_bucket" >> /workspace/config/local.neon
 echo "    google:" >> /workspace/config/local.neon
-echo "        maps: $google_maps" >> /workspace/config/local.neon
+echo "        maps: 'AIzaSyBPkjrWGCcpQU4A91t1746ILmIP4gorzJc'" >> /workspace/config/local.neon
