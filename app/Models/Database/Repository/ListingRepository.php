@@ -127,7 +127,7 @@ class ListingRepository extends AbstractRepository
         $qb->select('SUM(s.views)')
             ->from(ListingStat::class, 's')
             ->andWhere($qb->expr()->eq('s.listing', ':listing'))
-            ->andWhere($qb->expr()->gte('date', ':date'))
+            ->andWhere($qb->expr()->gte('s.date', ':date'))
             ->setParameter('listing', $listing)
             ->setParameter('date', $date);
 
@@ -146,7 +146,7 @@ class ListingRepository extends AbstractRepository
         $qb->select('SUM(s.views)')
             ->from(ListingStat::class, 's')
             ->andWhere($qb->expr()->eq('s.listing', ':listing'))
-            ->andWhere($qb->expr()->gte('date', ':date'))
+            ->andWhere($qb->expr()->gte('s.date', ':date'))
             ->setParameter('listing', $listing)
             ->setParameter('date', $date);
 
@@ -165,7 +165,7 @@ class ListingRepository extends AbstractRepository
         $qb->select('SUM(s.views)')
             ->from(ListingStat::class, 's')
             ->andWhere($qb->expr()->eq('s.listing', ':listing'))
-            ->andWhere($qb->expr()->gte('date', ':date'))
+            ->andWhere($qb->expr()->gte('s.date', ':date'))
             ->setParameter('listing', $listing)
             ->setParameter('date', $date);
 
