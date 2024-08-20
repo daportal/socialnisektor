@@ -107,10 +107,12 @@ class ListingRepository extends AbstractRepository
     {
         $qb = $this->getEntityManager()->createQueryBuilder();
 
+        $listing = $this->getEntityManager()->getRepository(Listing::class)->find($listingId);
+
         $qb->select('SUM(s.views)')
             ->from(ListingStat::class, 's')
-            ->andWhere($qb->expr()->eq('s.listing_id', ':listingId'))
-            ->setParameter('listingId', $listingId);
+            ->andWhere($qb->expr()->eq('s.listing', ':listing'))
+            ->setParameter('listing', $listing);
 
         return intval($qb->getQuery()->getSingleScalarResult());
     }
