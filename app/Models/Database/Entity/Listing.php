@@ -105,7 +105,7 @@ class Listing extends AbstractEntity
     #[ORM\OneToMany(mappedBy: 'listing', targetEntity: Invoice::class)]
     private Collection $invoices;
 
-    #[ORM\OneToMany(mappedBy: 'listing', targetEntity: ListingStat::class)]
+    #[ORM\OneToMany(mappedBy: 'listing', targetEntity: ListingStat::class, fetch: "EXTRA_LAZY")]
     private Collection $stats;
 
     public function __construct()
