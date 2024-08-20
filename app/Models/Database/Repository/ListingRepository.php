@@ -6,6 +6,7 @@ use App\Models\Database\Entity\Listing;
 use App\Models\Database\Entity\ListingContractType;
 use App\Models\Database\Entity\ListingJobType;
 use App\Models\Database\Entity\ListingPlace;
+use App\Models\Database\Entity\ListingStat;
 use Nette\Utils\DateTime;
 
 /**
@@ -104,7 +105,14 @@ class ListingRepository extends AbstractRepository
 
     public function getStats(int $listingId): ?int
     {
-        return 0;
+        $qb = $this->getEntityManager()->createQueryBuilder();
+
+        $qb->select('SUM(s.views)')
+            ->from(ListingStat::class, 's')
+            ->andWhere($qb->expr()->eq('s.listing_id', ':listingId'))
+            ->setParameter('listingId', $listingId);
+
+        return $qb->getQuery()->getSingleScalarResult();
     }
 
     public function get48hStats(int $listingId): ?int
