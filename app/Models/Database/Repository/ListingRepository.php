@@ -117,17 +117,59 @@ class ListingRepository extends AbstractRepository
 
     public function get48hStats(int $listingId): ?int
     {
-        return 0;
+        $qb = $this->getEntityManager()->createQueryBuilder();
+
+        $listing = $this->getEntityManager()->getRepository(Listing::class)->find($listingId);
+
+        $date = new DateTime();
+        $date->sub(new \DateInterval('PT48H'));
+
+        $qb->select('SUM(s.views)')
+            ->from(ListingStat::class, 's')
+            ->andWhere($qb->expr()->eq('s.listing', ':listing'))
+            ->andWhere($qb->expr()->gte('date', ':date'))
+            ->setParameter('listing', $listing)
+            ->setParameter('date', $date);
+
+        return $qb->getQuery()->getSingleScalarResult();
     }
 
     public function get3dStats(int $listingId): ?int
     {
-        return 0;
+        $qb = $this->getEntityManager()->createQueryBuilder();
+
+        $listing = $this->getEntityManager()->getRepository(Listing::class)->find($listingId);
+
+        $date = new DateTime();
+        $date->sub(new \DateInterval('P3D'));
+
+        $qb->select('SUM(s.views)')
+            ->from(ListingStat::class, 's')
+            ->andWhere($qb->expr()->eq('s.listing', ':listing'))
+            ->andWhere($qb->expr()->gte('date', ':date'))
+            ->setParameter('listing', $listing)
+            ->setParameter('date', $date);
+
+        return $qb->getQuery()->getSingleScalarResult();
     }
 
     public function get7dStats(int $listingId): ?int
     {
-        return 0;
+        $qb = $this->getEntityManager()->createQueryBuilder();
+
+        $listing = $this->getEntityManager()->getRepository(Listing::class)->find($listingId);
+
+        $date = new DateTime();
+        $date->sub(new \DateInterval('P7D'));
+
+        $qb->select('SUM(s.views)')
+            ->from(ListingStat::class, 's')
+            ->andWhere($qb->expr()->eq('s.listing', ':listing'))
+            ->andWhere($qb->expr()->gte('date', ':date'))
+            ->setParameter('listing', $listing)
+            ->setParameter('date', $date);
+
+        return $qb->getQuery()->getSingleScalarResult();
     }
 
 }
