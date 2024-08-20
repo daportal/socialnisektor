@@ -112,7 +112,7 @@ class ListingRepository extends AbstractRepository
             ->andWhere($qb->expr()->eq('s.listing_id', ':listingId'))
             ->setParameter('listingId', $listingId);
 
-        return $qb->getQuery()->getSingleScalarResult();
+        return intval($qb->getQuery()->getSingleScalarResult());
     }
 
     public function get48hStats(int $listingId): ?int
@@ -131,7 +131,7 @@ class ListingRepository extends AbstractRepository
             ->setParameter('listing', $listing)
             ->setParameter('date', $date);
 
-        return $qb->getQuery()->getSingleScalarResult();
+        return intval($qb->getQuery()->getSingleScalarResult());
     }
 
     public function get3dStats(int $listingId): ?int
@@ -150,7 +150,7 @@ class ListingRepository extends AbstractRepository
             ->setParameter('listing', $listing)
             ->setParameter('date', $date);
 
-        return $qb->getQuery()->getSingleScalarResult();
+        return intval($qb->getQuery()->getSingleScalarResult());
     }
 
     public function get7dStats(int $listingId): ?int
@@ -169,7 +169,7 @@ class ListingRepository extends AbstractRepository
             ->setParameter('listing', $listing)
             ->setParameter('date', $date);
 
-        return $qb->getQuery()->getSingleScalarResult();
+        return intval($qb->getQuery()->getSingleScalarResult());
     }
 
 }
