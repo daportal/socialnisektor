@@ -102,4 +102,24 @@ class ListingRepository extends AbstractRepository
         return $qb->getQuery()->getResult();
     }
 
+    public function getStats(int $listingId): ?int
+    {
+        return 0;
+    }
+
+    public function get48hStats(int $listingId): ?int
+    {
+        return 0;
+    }
+
+    public function get3dStats(int $listingId): ?int
+    {
+        return 0;
+    }
+
+    public function get7dStats(int $listingId): ?int
+    {
+        return 0;
+    }
+
 }

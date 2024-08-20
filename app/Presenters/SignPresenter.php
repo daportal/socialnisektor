@@ -161,6 +161,19 @@ final class SignPresenter extends BasePresenter
         }
 
         $this->template->listings = $this->entityManager->getListingsRepository()->findBy(['user' => $this->getUser()->getId()]);
+
+        $this->template->getStats = function (int $listingId) {
+            return $this->entityManager->getListingsRepository()->getStats($listingId);
+        };
+        $this->template->get48hStats = function (int $listingId) {
+            return $this->entityManager->getListingsRepository()->get48hStats($listingId);
+        };
+        $this->template->get3dStats = function (int $listingId) {
+            return $this->entityManager->getListingsRepository()->get3dStats($listingId);
+        };
+        $this->template->get7dStats = function (int $listingId) {
+            return $this->entityManager->getListingsRepository()->get7dStats($listingId);
+        };
     }
 
     public function handlePayment()

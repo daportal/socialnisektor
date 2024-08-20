@@ -103,19 +103,19 @@
                                     </tr>
                                     <tr>
                                         <th class="text-right">24 hodin</th>
-                                        <td class="text-center">{$item->get48hStats()}x</td>
+                                        <td class="text-center">{$get48hStats($item->getId())}x</td>
                                     </tr>
                                     <tr>
                                         <th class="text-right">3 dny</th>
-                                        <td class="text-center">{$item->get3dStats()}x</td>
+                                        <td class="text-center">{$get3dStats($item->getId())}x</td>
                                     </tr>
                                     <tr>
                                         <th class="text-right">7 dní</th>
-                                        <td class="text-center">{$item->get7dStats()}x</td>
+                                        <td class="text-center">{$get7dStats($item->getId())}x</td>
                                     </tr>
                                     <tr>
                                         <th class="text-right">Celkem</th>
-                                        <td class="text-center">{$item->getStats()}x</td>
+                                        <td class="text-center">{$getStats($item->getId())}x</td>
                                     </tr>
                                 </table>
                             </div>
