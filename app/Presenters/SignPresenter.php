@@ -101,6 +101,8 @@ final class SignPresenter extends BasePresenter
             $this->redirect('Sign:in');
         }
 
+        $this->redirect('Sign:dashboard');
+
         $periods = [30];
 
         if (!$period || !in_array($period, $periods)) {
