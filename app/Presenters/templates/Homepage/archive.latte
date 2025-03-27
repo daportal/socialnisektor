@@ -17,19 +17,6 @@
                         </div>
                     </div>
 
-                    <div class="dropdown d-inline-block mb-2 mb-md-0">
-                        <a class="btn btn-link btn-sm dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <i class="fal fa-briefcase mr-2"></i> {_'Typ pracovního poměru'} <i class="fas fa-angle-down dropdown-arrow ml-1"></i>
-                        </a>
-
-                        <div class="dropdown-menu dropdown-menu-left dropdown-menu-md-right" aria-labelledby="dropdownMenuLink">
-                            <a class="dropdown-item" n:href="archive, $activeRegion?->name, null, $activeContract?->name, $order">{_'Vše'}</a>
-                            {foreach App\Models\Database\Entity\ListingJobType::cases() as $jobType}
-                                <a class="dropdown-item {if $activeType?->name == $jobType->name}active{/if}" n:href="archive, $activeRegion?->name, $jobType->name, $activeContract?->name, $order">{$jobType->value}</a>
-                            {/foreach}
-                        </div>
-                    </div>
-
                     <div class="dropdown d-inline-block">
                         <a class="btn btn-link btn-sm dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             <i class="fal fa-business-time mr-2"></i> {_'Typ pracovního úvazku'} <i class="fas fa-angle-down dropdown-arrow ml-1"></i>

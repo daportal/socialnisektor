@@ -441,10 +441,6 @@ Jakub Mocek, PravniPozice.cz');
         $form->addHidden('district');
         $form->addHidden('city');
 
-        $form->addSelect('job_type', 'Typ pracovního poměru')
-            ->setItems(ListingJobType::toArray())
-            ->setRequired('Musíte uvést typ pracovního poměru.');
-
         $form->addSelect('education', 'Požadované vzdělání')
             ->setItems(ListingEducation::toArray())
             ->setRequired('Musíte uvést minimální požadované vzdělání');
@@ -506,7 +502,7 @@ Jakub Mocek, PravniPozice.cz');
             $listing->setJobtitle($values->jobtitle);
             $listing->setEducation(ListingEducation::tryFromName($values->education));
             $listing->setContractType(ListingContractType::tryFromName($values->contract_type));
-            $listing->setJobType(ListingJobType::tryFromName($values->job_type));
+            $listing->setJobType(ListingJobType::ZAMESTNANECKY_POMER);
             $listing->setDescription($values->desc);
             $listing->setPlace(ListingPlace::tryFromName($district));
             $listing->setCity($values->city);
