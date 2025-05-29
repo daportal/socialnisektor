@@ -48,8 +48,8 @@ class Listing extends AbstractEntity
     #[ORM\Column(type: 'string', length: 255, nullable: false)]
     private string $city = '';
 
-    #[ORM\Column(type: 'string', length: 255, nullable: false, enumType: ListingJobType::class)]
-    private ListingJobType $jobType = ListingJobType::SLUZEBNI_POMER;
+    #[ORM\Column(type: 'string', length: 255, nullable: true, enumType: ListingJobType::class)]
+    private ?ListingJobType $jobType = ListingJobType::SLUZEBNI_POMER;
 
     #[ORM\Column(type: 'string', length: 255, nullable: false, enumType: ListingEducation::class)]
     private ListingEducation $education = ListingEducation::NEZALEZI;
@@ -301,12 +301,12 @@ class Listing extends AbstractEntity
         return $this;
     }
 
-    public function getJobType(): ListingJobType
+    public function getJobType(): ?ListingJobType
     {
         return $this->jobType;
     }
 
-    public function setJobType(ListingJobType $jobType): Listing
+    public function setJobType(?ListingJobType $jobType): Listing
     {
         $this->jobType = $jobType;
         return $this;
